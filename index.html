@@ -1388,9 +1388,10 @@ const CHANGE_TYPES={
   description:{label:'Описание/характеристики', metric:'cr2', metricLabel:'CR корзина→заказ'},
   price:{label:'Цена', metric:'cr2', metricLabel:'CR корзина→заказ'},
   ads:{label:'Реклама/ставка', metric:'drr', metricLabel:'ДРР'},
+  funnel_swap:{label:'Замена воронки', metric:'crf', metricLabel:'CR клик→заказ'},   // полная замена инфографики: стиль, цвета, офферы (26.11.2026)
   other:{label:'Другое', metric:'crf', metricLabel:'CR клик→заказ'}
 };
-const EVAL_WINDOWS={ photo_main:1, title:3, photo_order:3, description:5, price:1, ads:1, other:3 };
+const EVAL_WINDOWS={ photo_main:1, title:3, photo_order:3, description:5, price:1, ads:1, funnel_swap:3, other:3 };
 const CHANGE_ANALYSIS={
   photo_main:{primary:'ctr', secondary:'cr1', label:'CTR', secLabel:'CR клик→корзина', goodUp:true},
   title:{primary:'ctr', secondary:'impressions', label:'CTR', secLabel:'Показы', goodUp:true},
@@ -1398,6 +1399,7 @@ const CHANGE_ANALYSIS={
   description:{primary:'cr2', secondary:'impressions', label:'CR корзина→заказ', secLabel:'Показы', goodUp:true},
   price:{primary:'cr2', secondary:'drr', label:'CR корзина→заказ', secLabel:'ДРР', goodUp:true},
   ads:{primary:'drr', secondary:'orders', label:'ДРР', secLabel:'Заказы', goodUp:false},
+  funnel_swap:{primary:'crf', secondary:'cr1', label:'CR клик→заказ', secLabel:'CR клик→корзина', goodUp:true},
   other:{primary:'crf', secondary:null, label:'CR клик→заказ', goodUp:true}
 };
 const state={ products:[] };
@@ -4647,6 +4649,13 @@ function journalOutcomeText(type, primaryDir, secondaryDir, priceDir){
     }
     return 'Заметного влияния на конверсию изменение цены не дало.';
   }
+  if(type==='funnel_swap'){
+    if(primaryDir==='up' && secondaryDir==='up') return 'Новая воронка (инфографика) убеждает лучше: покупатели чаще кладут товар в корзину и оформляют заказ — замену можно считать успешной.';
+    if(primaryDir==='up') return 'После замены воронки покупатели чаще оформляют заказ.';
+    if(primaryDir==='down' && secondaryDir==='down') return 'Новая воронка хуже прежней: товар реже кладут в корзину и реже заказывают — стиль, подача или офферы могли не попасть в ожидания покупателей.';
+    if(primaryDir==='down') return 'После замены воронки итоговая конверсия в заказ снизилась.';
+    return 'Заметного эффекта на конверсию в заказ замена воронки не дала.';
+  }
   if(type==='ads'){
     if(primaryDir==='down' && secondaryDir!=='down') return 'ДРР снизился без потери заказов — реклама стала эффективнее.';
     if(primaryDir==='down' && secondaryDir==='down') return 'ДРР снизился, но и заказы просели — экономия на рекламе могла стоить части продаж.';
@@ -7155,6 +7164,7 @@ async function computeDecisions(){
     description:{t:'Доработать описание', steps:['Вернуть прежнее описание или переписать его под возражения покупателей','Проверить индексацию ключевых слов']},
     price:{t:'Пересмотреть цену', steps:['Сравнить цену с конкурентами','Вернуть прежнюю цену или подобрать промежуточную']},
     ads:{t:'Пересмотреть изменения в рекламе', steps:['Вернуть прежние ставки и настройки кампании или найти неэффективные запросы']},
+    funnel_swap:{t:'Вернуть прежнюю воронку или доработать новую', steps:['Сравнить новую инфографику с прежней: стиль, цветовая гамма, офферы — что могло оттолкнуть покупателей','Вернуть прежнюю воронку или доработать слабые слайды новой','Проверить, не появилось ли после замены негативных отзывов и вопросов']},
     other:{t:'Разобраться с последствиями изменения', steps:['Вернуть изменение или доработать его']}};
   for(const p of prods){
     const dm=dms[p.id]; const fe=enrichEntries(dm, p.mp); if(!fe.length) continue;
