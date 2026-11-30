@@ -4025,7 +4025,7 @@ const API_MP_LABEL={wb:'Wildberries', ozon:'Ozon', ym:'Яндекс Маркет
 // поля API, которые всё равно можно править вручную: цену могут поменять в течение дня, а загрузка — раз в сутки (решение Ольги 28.10.2026)
 const API_EDITABLE=new Set(['priceLK']);
 // поля API, которые можно исправить вручную и закрепить: загрузка их больше не меняет (day.manual), очистить ячейку — снова по API
-const API_LOCKABLE=new Set(['orders','ordersRub']);
+const API_LOCKABLE=new Set(['orders','ordersRub','promo']);   // promo — «Участие в акции» (Ozon по API с 30.11.2026): ручной выбор закрепляется ✎
 const dayManual=(day,f)=>!!(day && Array.isArray(day.manual) && day.manual.includes(f));
 
 // поля «Ежедневных данных» в рублях — показываются с «₽»
@@ -4185,7 +4185,7 @@ function renderDailyTableLocal(){
     {label:'CPO, ₽', get:e=>e?.cpo, fmt:v=>v!=null?fmt(v)+' ₽':'', aggType:'cpo'},
     ...bidLabels.map((label,i)=>({label, get:e=>e?.adBids?.[i]?.value, fmt:v=>v!=null?v:'', isEditableBid:true, bidIndex:i})),
     {section:'Акции'},
-    {label:'Участие в акции', get:e=>e?.promo??'', fmt:v=>v==='yes'?'Участвую':v==='no'?'Не участвую':'', isEditablePromo:true},
+    {label:'Участие в акции', get:e=>e?.promo??'', fmt:v=>v==='yes'?'Участвую':v==='no'?'Не участвую':'', isEditablePromo:true, apiField:'promo'},
     {section:'Изменения'},
     {label:'Тип изменения', get:e=>e?.changeTypes || (e?.changeType?[e.changeType]:[]), isEditableChangeType:true},
     {label:'Комментарий', get:e=>e?.changeNote, fmt:v=>v||'', isText:true, isEditableComment:true}
@@ -4276,12 +4276,13 @@ function renderDailyTableLocal(){
       }
       if(r.isEditablePromo){
         if(!e && d>today) return `<td></td>`;
-        const cur=val||'';
-        return `<td><select class="promo-edit-input${dirtyCls(d,'promo','')}" data-notedate="${d}" style="border:none;background:transparent;font-family:inherit;font-size:inherit;color:inherit;padding:2px;">
-          <option value=""${cur===''?' selected':''}>—</option>
+        const cur=val||'', promoApi=apiF.has('promo');
+        const pMark = promoApi && dayManual(e,'promo') ? `<span class="man-mark" title="Выбрано вручную — загрузка API это значение не меняет. Выберите «—», чтобы вернуть значение из API (со следующей загрузки)">✎</span>` : '';
+        return `<td style="white-space:nowrap;"><select class="promo-edit-input${dirtyCls(d,'promo','')}" data-notedate="${d}" style="border:none;background:transparent;font-family:inherit;font-size:inherit;color:inherit;padding:2px;">
+          <option value=""${cur===''?' selected':''}>${promoApi?'— (по API)':'—'}</option>
           <option value="yes"${cur==='yes'?' selected':''}>Участвую</option>
           <option value="no"${cur==='no'?' selected':''}>Не участвую</option>
-        </select></td>`;
+        </select>${pMark}</td>`;
       }
       if(r.editField && apiF.has(r.editField) && !API_EDITABLE.has(r.editField) && !API_LOCKABLE.has(r.editField)) return `<td class="api-cell">${dayNumShow(val, r.editField)}</td>`;
       const lockMark = r.editField && apiF.has(r.editField) && API_LOCKABLE.has(r.editField) && dayManual(e, r.editField) ? `<span class="man-mark" title="Исправлено вручную — загрузка API это число не меняет. Очистите ячейку, чтобы вернуть число из API (со следующей загрузки)">✎</span>` : '';
@@ -4306,7 +4307,8 @@ function renderDailyTableLocal(){
       if(r.aggType==='drr' && val!=null && drrOver(val)) return `<td title="ДРР выше предела ${fmt1(drrLimit())}%"><span class="pl pl-bad">${out}</span></td>`;
       return `<td>${out}</td>`;
     }).join('');
-    const isApiRow = !!(r.editField && apiF.has(r.editField));
+    const apiKey = r.editField || r.apiField;
+    const isApiRow = !!(apiKey && apiF.has(apiKey));
     const isEditableRow = !!(r.editField || r.isEditableBid || r.isEditableChangeType || r.isEditableComment || r.isEditablePromo);
     const rowClass = (isApiRow ? 'row-api ' : '') + (r.highlight ? 'row-highlight' : (isEditableRow ? 'row-editable' : ''));
     const aggRaw = computeAggregateRaw(r);
@@ -4315,7 +4317,7 @@ function renderDailyTableLocal(){
     const aggCell = `<td class="sticky2 txt"${aggIsHighDrr?' style="color:var(--neg);"':''}>${aggText}${wowHtml(r)}</td>`;
     const labelCell = r.isEditableBid
       ? `<td class="sticky txt"><input type="text" class="bidlabel-edit-input" data-bidindex="${r.bidIndex}" value="${(r.label||'').replace(/"/g,'&quot;')}" style="border:none;background:transparent;font-family:inherit;font-weight:600;font-size:inherit;color:inherit;padding:2px;width:100%;"></td>`
-      : `<td class="sticky txt">${r.label}${isApiRow ? `<sup class="api-tag" title="Заполняется автоматически из API ${API_MP_LABEL[product.mp]||''}${apiAt ? ', обновлено '+apiAt : ''}${API_EDITABLE.has(r.editField) ? '. Можно поправить вручную в течение дня (цену поменяли после утренней загрузки) — завтра загрузка поставит цену на завтрашний день' : API_LOCKABLE.has(r.editField) ? '. Можно исправить вручную: исправленное число помечается ✎ и загрузка его больше не меняет; очистите ячейку, чтобы вернуть число из API' : '. Вручную не правится'}">API</sup>` : ''}</td>`;
+      : `<td class="sticky txt">${r.label}${isApiRow ? `<sup class="api-tag" title="Заполняется автоматически из API ${API_MP_LABEL[product.mp]||''}${apiAt ? ', обновлено '+apiAt : ''}${API_EDITABLE.has(r.editField) ? '. Можно поправить вручную в течение дня (цену поменяли после утренней загрузки) — завтра загрузка поставит цену на завтрашний день' : apiKey==='promo' ? ': «Участвую», если товар хоть в одной акции Ozon (включая «Эластичный бустинг»), — на день загрузки. Можно выбрать вручную: выбор помечается ✎ и загрузка его больше не меняет; выберите «— (по API)», чтобы вернуть значение из API' : API_LOCKABLE.has(r.editField) ? '. Можно исправить вручную: исправленное число помечается ✎ и загрузка его больше не меняет; очистите ячейку, чтобы вернуть число из API' : '. Вручную не правится'}">API</sup>` : ''}</td>`;
     return `<tr class="${rowClass}">${labelCell}${aggCell}<td class="sticky2 sticky3">${sparkHtml(r)}</td>${cells}</tr>`;
   }).join('');
 
@@ -4360,7 +4362,16 @@ function renderDailyTableLocal(){
   });
   wrap.querySelectorAll('.promo-edit-input').forEach(sel=>{
     sel.addEventListener('change', ()=>{
-      recordDailyOp({kind:'promo', date:sel.dataset.notedate, value: sel.value===''? null : sel.value});
+      const d=sel.dataset.notedate, lp=dailyWork && state.products.find(p=>p.id===dailyWork.productId);
+      if(lp && apiFieldsFor(lp.mp).has('promo')){   // «Участие в акции» по API: ручной выбор закрепляется ✎, «— (по API)» снимает закрепление
+        if(sel.value===''){
+          if(dayManual(dailyWork.local[d],'promo')){ recordDailyOp({kind:'manual', date:d, field:'promo', value:false}); homeToast('Ручной выбор снят — значение вернётся из API со следующей загрузки'); }
+          rerenderDailyLocalKeepFocus(); return;
+        }
+        recordDailyOp({kind:'promo', date:d, value:sel.value}); recordDailyOp({kind:'manual', date:d, field:'promo', value:true});
+        rerenderDailyLocalKeepFocus(); return;
+      }
+      recordDailyOp({kind:'promo', date:d, value: sel.value===''? null : sel.value});
       rerenderDailyLocalKeepFocus();
     });
   });
