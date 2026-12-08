@@ -6782,7 +6782,7 @@ function sugCardHtml(x){
   const ps=(x.pids||[]).map(id=>state.products.find(p=>p.id===id)).filter(Boolean);
   const rep=x.firstDate && x.firstDate!==x.reportDate ? ` · совет повторяется, впервые ${sugDate(x.firstDate)}` : '';
   return `<div class="sug-c p-${x.prio||'mid'}" data-sug="${hmEsc(x.id)}">
-    <div class="sug-h"><span class="tk-pr-${x.prio||'mid'}">${SUG_PRIO[x.prio]||SUG_PRIO.mid}</span><span>· ${hmEsc(x.sourceName||x.source)}${x.brand?' · '+hmEsc(x.brand):''} · ${sugDate(x.reportDate)}${rep}</span>${x.block?`<span>· ${hmEsc(x.block)}</span>`:''}</div>
+    <div class="sug-h"><span class="tk-pr-${x.prio||'mid'}">${SUG_PRIO[x.prio]||SUG_PRIO.mid}</span>${x.block?`<span>· ${hmEsc(x.block)}</span>`:''}${rep?`<span>${rep}</span>`:''}</div>
     <div class="sug-t">${hmEsc(x.title)}</div>
     ${x.text && x.text!==x.title?`<div class="sug-x" title="Нажмите, чтобы прочитать полностью">${hmEsc(x.text)}</div>`:''}
     <div class="sug-m">${ps.length?'Товары: '+ps.map(p=>hmEsc(p.name)+' ('+MP_LABEL[p.mp]+')').join(', '):''}${x.conf?`${ps.length?' · ':''}уверенность: ${hmEsc(x.conf)}`:''}${x.reportUrl?`${ps.length||x.conf?' · ':''}<a href="${hmEsc(x.reportUrl)}" target="_blank" rel="noopener">Открыть отчёт</a>`:''}</div>
@@ -6794,7 +6794,7 @@ const sugGroupsOpen=new Set();   // раскрытые группы (отчёт�
 // группы по отчётам (решение Ольги 08.12.2026): источник + бренд + дата отчёта; сверху — где больше срочных, потом свежие
 function sugGroups(){
   const g=new Map();
-  (sugCache||[]).forEach(x=>{ const k=(x.sourceName||x.source)+'|'+(x.brand||'')+'|'+(x.reportDate||''); if(!g.has(k)) g.set(k,{k, name:x.sourceName||x.source, brand:x.brand||'', date:x.reportDate||'', items:[]}); g.get(k).items.push(x); });
+  (sugCache||[]).forEach(x=>{ const k=x.reportNo || ((x.sourceName||x.source)+'|'+(x.brand||'')+'|'+(x.reportDate||'')); if(!g.has(k)) g.set(k,{k, no:x.reportNo||'', name:x.sourceName||x.source, brand:x.brand||'', date:x.reportDate||'', items:[]}); g.get(k).items.push(x); });
   return [...g.values()].sort((a,b)=>b.items.filter(x=>x.prio==='high').length-a.items.filter(x=>x.prio==='high').length || b.date.localeCompare(a.date) || a.name.localeCompare(b.name,'ru') || a.brand.localeCompare(b.brand));
 }
 function sugBlockHtml(){
@@ -6802,7 +6802,7 @@ function sugBlockHtml(){
   const groups=sugGroups();
   return `<details class="panel sug" id="sugBox"${sugOpen?' open':''}><summary>Предложено <span class="sug-n">${sugCache.length}</span><span class="sug-hint">из отчётов «Аналитики МП» — по отчётам; примите в работу или отклоните</span></summary>
     <div class="sug-list">${groups.map(g=>{ const nh=g.items.filter(x=>x.prio==='high').length;
-      return `<details class="sug-g" data-sugg="${hmEsc(g.k)}"${sugGroupsOpen.has(g.k)?' open':''}><summary>${hmEsc(g.name)}${g.brand?' · '+hmEsc(g.brand):''} <span class="sug-gm">отчёт за период по ${sugDate(g.date)} · ${g.items.length} шт.</span>${nh?`<span class="sug-gh">срочно: ${nh}</span>`:''}</summary>
+      return `<details class="sug-g" data-sugg="${hmEsc(g.k)}"${sugGroupsOpen.has(g.k)?' open':''}><summary>${hmEsc(g.name)}${g.brand?' · '+hmEsc(g.brand):''} <span class="sug-gm">${g.no ? 'отчёт № '+hmEsc(g.no) : 'отчёт за период по '+sugDate(g.date)} · ${g.items.length} шт.</span>${nh?`<span class="sug-gh">срочно: ${nh}</span>`:''}</summary>
         <div class="sug-gl">${g.items.map(sugCardHtml).join('')}</div></details>`; }).join('')}</div></details>`;
 }
 function sugAccept(id){
