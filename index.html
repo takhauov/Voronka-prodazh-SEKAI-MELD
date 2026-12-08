@@ -614,6 +614,9 @@
   .sug>summary::-webkit-details-marker{display:none;} .sug>summary::before{content:'▸';color:var(--tx3);transition:transform .15s;} .sug[open]>summary::before{transform:rotate(90deg);}
   .sug-n{font-size:11px;font-weight:700;color:#fff;background:var(--grad);border-radius:10px;padding:1px 8px;} .sug-hint{font-weight:400;font-size:12px;color:var(--tx3);}
   .sug-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .sug-g{border:1px solid var(--line);border-radius:10px;background:var(--panel-sub);} .sug-g>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;font-size:13px;font-weight:600;color:var(--tx);}
+  .sug-g>summary::-webkit-details-marker{display:none;} .sug-g>summary::before{content:'▸';color:var(--tx3);transition:transform .15s;} .sug-g[open]>summary::before{transform:rotate(90deg);}
+  .sug-g .sug-gm{font-weight:400;font-size:12px;color:var(--tx3);} .sug-g .sug-gh{font-size:11.5px;font-weight:700;color:var(--neg);} .sug-g>.sug-gl{display:flex;flex-direction:column;gap:10px;padding:0 10px 10px;}
   .sug-c{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--card);}
   .sug-c.p-high{border-left-color:var(--neg);} .sug-c.p-mid{border-left-color:var(--amber);} .sug-c.p-low{border-left-color:var(--blue);}
   .sug-h{font-size:11.5px;color:var(--tx3);display:flex;flex-wrap:wrap;gap:6px;align-items:center;} .sug-t{font-weight:600;color:var(--tx);margin:4px 0;}
@@ -6787,16 +6790,32 @@ function sugCardHtml(x){
   </div>`;
 }
 let sugOpen=true;
+const sugGroupsOpen=new Set();   // раскрытые группы (отчёты) — пока открыта страница
+// группы по отчётам (решение Ольги 08.12.2026): источник + бренд + дата отчёта; сверху — где больше срочных, потом свежие
+function sugGroups(){
+  const g=new Map();
+  (sugCache||[]).forEach(x=>{ const k=(x.sourceName||x.source)+'|'+(x.brand||'')+'|'+(x.reportDate||''); if(!g.has(k)) g.set(k,{k, name:x.sourceName||x.source, brand:x.brand||'', date:x.reportDate||'', items:[]}); g.get(k).items.push(x); });
+  return [...g.values()].sort((a,b)=>b.items.filter(x=>x.prio==='high').length-a.items.filter(x=>x.prio==='high').length || b.date.localeCompare(a.date) || a.name.localeCompare(b.name,'ru') || a.brand.localeCompare(b.brand));
+}
 function sugBlockHtml(){
   if(!sugCache || !sugCache.length) return '';
-  return `<details class="panel sug" id="sugBox"${sugOpen?' open':''}><summary>Предложено <span class="sug-n">${sugCache.length}</span><span class="sug-hint">из отчётов «Аналитики МП» — примите в работу или отклоните</span></summary>
-    <div class="sug-list">${sugCache.map(sugCardHtml).join('')}</div></details>`;
+  const groups=sugGroups();
+  return `<details class="panel sug" id="sugBox"${sugOpen?' open':''}><summary>Предложено <span class="sug-n">${sugCache.length}</span><span class="sug-hint">из отчётов «Аналитики МП» — по отчётам; примите в работу или отклоните</span></summary>
+    <div class="sug-list">${groups.map(g=>{ const nh=g.items.filter(x=>x.prio==='high').length;
+      return `<details class="sug-g" data-sugg="${hmEsc(g.k)}"${sugGroupsOpen.has(g.k)?' open':''}><summary>${hmEsc(g.name)}${g.brand?' · '+hmEsc(g.brand):''} <span class="sug-gm">отчёт за период по ${sugDate(g.date)} · ${g.items.length} шт.</span>${nh?`<span class="sug-gh">срочно: ${nh}</span>`:''}</summary>
+        <div class="sug-gl">${g.items.map(sugCardHtml).join('')}</div></details>`; }).join('')}</div></details>`;
 }
 function sugAccept(id){
   const x=(sugCache||[]).find(s=>s.id===id); if(!x) return;
   const src=`Из отчёта «${x.sourceName||x.source}»${x.brand?', '+x.brand:''}, ${fmtRuDate(x.reportDate)}`;
-  const desc=(x.text && x.text!==x.title ? x.text+'\n\n' : '')+src+(x.reportUrl?'\nОтчёт: '+x.reportUrl:'');
-  openTaskEditor(null, {title:x.title, desc, prio:x.prio||'mid', pids:x.pids||[], src:'analytics', sugId:x.id, reportUrl:x.reportUrl||'', sugSource:src});
+  // текст совета уже заканчивается отсылкой «Подробнее — отчёт …»; источник ещё раз — только в подписи окна задачи
+  const desc=(x.text && x.text!==x.title ? x.text : '')+(x.reportUrl?'\nОтчёт: '+x.reportUrl:'');
+  // исполнители — как в Центре решений: сотрудники площадки совета (у отчёта или у товара), иначе тот, кто принимает
+  const mp=x.mp || ((state.products.find(p=>(x.pids||[]).includes(p.id))||{}).mp) || '';
+  const byMp=mp ? staffCache.filter(s=>(s.mps||[]).includes(mp) && s.email).map(s=>s.email.toLowerCase()) : [];
+  const preset={title:x.title, desc, prio:x.prio||'mid', pids:x.pids||[], src:'analytics', sugId:x.id, reportUrl:x.reportUrl||'', sugSource:src};
+  if(byMp.length) preset.assignees=byMp.map(e=>({email:e, status:'todo', doneAt:null}));
+  openTaskEditor(null, preset);
 }
 async function sugDecide(id, status, taskId){
   const r=await mutateStoreValue('tasksug:'+id, ()=>null, f=>{ if(!f) return; f.status=status; f.decidedBy=myEmail(); f.decidedAt=new Date().toISOString(); if(taskId) f.taskId=taskId; });
@@ -6933,7 +6952,7 @@ async function moveTask(id, status, pe){
 }
 (function initTasksEvents(){
   const body=document.getElementById('tasksBody');
-  body.addEventListener('toggle', e=>{ if(e.target.id==='sugBox') sugOpen=e.target.open; }, true);
+  body.addEventListener('toggle', e=>{ if(e.target.id==='sugBox') sugOpen=e.target.open; const g=e.target.dataset && e.target.dataset.sugg; if(g!==undefined){ if(e.target.open) sugGroupsOpen.add(g); else sugGroupsOpen.delete(g); } }, true);
   body.addEventListener('click', async e=>{
     const sx=e.target.closest('.sug-x'); if(sx && !sx.classList.contains('full')){ sx.classList.add('full'); sx.removeAttribute('title'); return; }
     const ok=e.target.closest('[data-sugok]'); if(ok){ sugAccept(ok.dataset.sugok); return; }
