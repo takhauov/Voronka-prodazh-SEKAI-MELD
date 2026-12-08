@@ -609,6 +609,17 @@
   .pgtable td.pg-acts{white-space:nowrap;text-align:right;} .pgtable td.pg-acts .btn{padding:4px 10px;font-size:12px;} .tke-ckr .tk-chk{flex:1;}
   .tke-ckr button{border:0;background:transparent;color:var(--tx3);cursor:pointer;font-size:15px;padding:0 4px;} .tke-ckr button:hover{color:var(--neg);}
   .tk-src{margin-top:6px;font-size:11.5px;color:var(--section-tx);}
+  /* «Предложено» — задачи из отчётов «Аналитики МП» (07.12.2026) */
+  .sug{margin-bottom:14px;} .sug>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--tx-strong);}
+  .sug>summary::-webkit-details-marker{display:none;} .sug>summary::before{content:'▸';color:var(--tx3);transition:transform .15s;} .sug[open]>summary::before{transform:rotate(90deg);}
+  .sug-n{font-size:11px;font-weight:700;color:#fff;background:var(--grad);border-radius:10px;padding:1px 8px;} .sug-hint{font-weight:400;font-size:12px;color:var(--tx3);}
+  .sug-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .sug-c{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--card);}
+  .sug-c.p-high{border-left-color:var(--neg);} .sug-c.p-mid{border-left-color:var(--amber);} .sug-c.p-low{border-left-color:var(--blue);}
+  .sug-h{font-size:11.5px;color:var(--tx3);display:flex;flex-wrap:wrap;gap:6px;align-items:center;} .sug-t{font-weight:600;color:var(--tx);margin:4px 0;}
+  .sug-x{font-size:12.5px;color:var(--tx2);line-height:1.45;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;} .sug-x.full{display:block;cursor:auto;} .sug-m{font-size:11.5px;color:var(--tx3);margin-top:6px;} .sug-m a{color:var(--blue);}
+  .sug-a{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;} .sug-a .btn{padding:5px 14px;font-size:12.5px;}
+  .tke-sug{font-size:12.5px;line-height:1.45;background:var(--panel-sub);border-radius:10px;padding:8px 10px;white-space:pre-line;} .tke-sug a{color:var(--blue);}
   .tk-dl dd.tk-rep{white-space:normal;line-height:1.35;} .tke-rep{display:flex;flex-direction:column;gap:8px;font-size:13px;max-height:200px;overflow:auto;}
   .tk-owner{display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--info-bg);border-radius:10px;padding:1px 9px;margin-bottom:6px;}
   .tk-prog{font-size:11.5px;color:var(--tx3);} .tk-prog.ok{color:var(--pos);}
@@ -1254,7 +1265,7 @@
       <p><b>По площадке</b> — общие цифры плана/факта по всем товарам одного маркетплейса сразу.</p>
       <p><b>По товару</b> — план и факт конкретного товара. План вводится вручную раз в месяц (в ₽ и шт.) либо считается кнопкой «Рассчитать автоматически» — по среднему темпу продаж за последние месяцы с поправкой на рост и на остаток товара на складе (с учётом даты поступления новой партии).</p>
       <p><b>Остатки в плане</b> — для текущего и будущих месяцев: «Остаток на МП» подтягивается сам из «Остатков и динамики» (последнее сохранённое значение по этой площадке; для группы плана — сумма по карточкам группы), «Остаток на ФФ» — сколько товара на своём складе раскидано под эту площадку: подставляется сам — план поставок площадки из «Поставок по площадкам» за этот месяц (подпись «план поставок»); если план на будущий месяц, а плана поставок в нём ещё нет, — текущий месяц (подпись «план поставок за октябрь» и т. п.). При наведении — сколько всего на своём складе, сколько уже отгружено на площадку и сколько осталось; в проверку плана идёт «осталось». При наведении на поле — подсказка «На своём складе всего N шт» — весь товар на рабочих складах, общий для всех площадок (в план площадки целиком не идёт, чтобы не посчитать его трижды). Значение можно поправить вручную (подпись «вручную»; очистите поле — снова резерв). Для расчёта и предупреждения «план превышает остаток» берётся МП + ФФ + поступление (если заполнено). Если остаток на ФФ пуст (нет ни резерва, ни ручного значения), предупреждение не тревожит, а лишь напоминает. Для прошедших месяцев поля остатков не показываются. Рядом с планом показан факт за прошлый месяц.</p>
-      <p><b>Факт за прошлый месяц</b> показан в блоке расчёта плана, рядом с кнопкой «Рассчитать автоматически» (шт и ₽) — как ориентир при выборе нового плана.</p>
+      <p><b>План/факт за прошлый месяц</b> показан в блоке расчёта плана, рядом с кнопкой «Рассчитать автоматически»: сначала план, потом факт (шт и ₽) — как ориентир при выборе нового плана. Если плана на прошлый месяц не было — «плана не было».</p>
       <p><b>Факт и выполнение плана по площадке</b> — только по товарам, у которых есть план на этот месяц. Товары без плана, по которым были продажи, показаны внизу таблицы серым («Без плана на этот месяц») и отдельной плашкой «Без плана» — в факт, «Осталось до плана» и Run-rate они не входят.</p>
       <p><b>Run-rate</b> — прогноз, куда придём к концу месяца, если ничего не менять (факт шт/день × дни в месяце). Показывается только для текущего месяца.</p>
       <p><b>Темп за 7 дней</b> — средняя скорость продаж за последнюю неделю и сравнение с неделей до неё — быстрее реагирует на изменения, чем Run-rate.</p>
@@ -1307,7 +1318,7 @@
       <p>Учёт товара на своих складах — вместо МоегоСклада. Пять вкладок: <b>Остатки</b>, <b>Остатки и динамика</b> (недельный ввод остатков WB / Ozon / ЯМ — раньше отдельный раздел меню), <b>Движения</b>, <b>В пути</b>, <b>Справочник</b>. Кнопка <b>«+ Движение»</b> (в одном движении можно указать несколько товаров — «+ Ещё товар»; каждый товар запишется отдельной строкой журнала) — внести приёмку, отгрузку (на площадку или «Сайт/Другое» — продажи с сайта и прочие отгрузки не на маркетплейс: уменьшают склад, резерв в «Поставках по площадкам» не трогают; с 30.10.2026), возврат (склад выбирается: основной или брак), перемещение между складами, списание или корректировку.</p>
       <p><b>Итого по отбору</b> (вкладка «Движения») — выберите движение, например «Отгрузка», склад и даты: над журналом появится таблица штук по товарам и площадкам. Считаются все строки отбора. Кнопка «Скопировать» переносит её в Excel или Google Таблицы, например для сверки счёта.</p>
       <p><b>Остаток считается из движений</b>, отдельно по каждому складу: приёмки и возвраты прибавляют, отгрузки и списания вычитают, перемещение переносит с одного склада на другой, корректировка добавляет или убирает (например, по итогам пересчёта). Стартовые остатки перенесены из МоегоСклада. Остаток рабочих складов («Свой склад») используют «Распределение товара» и Центр решений; отгрузки на площадки дают «Отгружено» в «Поставках по площадкам», а «→» у резерва в поставках открывает это же окно движения. Отгрузить больше, чем есть на складе, нельзя — сначала внесите корректировку. Движение можно исправить (✎) или удалить (×) — остатки пересчитаются. Журнал можно отфильтровать по периоду, товару, виду движения, складу (откуда или куда) и площадке. Отгружать можно и товары без аналитики (расходники, микрофоны и т. п.).</p>
-      <p><b>Остатки</b> — над таблицей выбор склада («Все рабочие склады», отдельный склад или «Все склады, включая брак») и галочка «Скрыть товары с нулевым остатком». Если выбран склад, над таблицей появляется «Итого по отбору» — как в «Движениях»: штуки по товарам на этом складе (и резерв со свободным остатком, если он есть) и «Всего»; кнопка «Скопировать» переносит таблицу в Excel или Google Таблицу. Две группы: «Основные товары» (по ним аналитика и распределение) и «Дополнительные товары» (расходники и пр.), внутри — по алфавиту. «Свой склад» — сумма рабочих складов (тип «Рабочий (ФФ)»), под ним — сколько едет от поставщиков («в пути», из оцифровки — см. ниже). WB, Ozon, Я.Маркет — из последних сохранённых недель «Остатков и динамики» (Ozon и ЯМ — по API каждое утро: Ozon — FBO, ЯМ — FBY, WB — «Склад WB РФ»; WB — вручную, пока не подключён его API); под числом — на сколько дней хватит запаса на площадке (красным — меньше «Запас мало»). «Продаж в день» — заказы за 14 дней по последний заполненный день каждой карточки ÷ 14, все площадки. «Хватит на» — (свой склад + площадки) ÷ продажи в день. <b>Статус</b>: «Везти на …» — на площадке меньше «Запас мало» дней, а на своём складе товар есть; «Мало на …» — на своём складе его нет (обе пометки — только если в «Поставках по площадкам» текущего месяца у товара «Остаток» больше нуля); «Норма» — всё в порядке. Под «Своим складом» — резерв под ближайшие отгрузки (из «Поставок по площадкам» текущего месяца) и свободный остаток; красным и со знаком ⚠ — если резерва больше, чем товара (на каком складе — в подсказке и при раскрытии товара). Нажмите на товар — остаток и резерв по каждому складу (включая брак и «другое»); ✎ — изменить название, связь с товаром дашборда и «основной».</p>
+      <p><b>Остатки</b> — над таблицей выбор склада («Все рабочие склады», отдельный склад или «Все склады, включая брак») и галочка «Скрыть товары с нулевым остатком». Если выбран склад, над таблицей появляется «Итого по отбору» — как в «Движениях»: штуки по товарам на этом складе (и резерв со свободным остатком, если он есть) и «Всего»; кнопка «Скопировать» переносит таблицу в Excel или Google Таблицу. Две группы: «Основные товары» (по ним аналитика и распределение) и «Дополнительные товары» (расходники и пр.), внутри — по алфавиту. «Свой склад» — сумма рабочих складов (тип «Рабочий (ФФ)»), под ним — сколько едет от поставщиков («в пути», из оцифровки — см. ниже). WB, Ozon, Я.Маркет — из последних сохранённых недель «Остатков и динамики» (по API каждое утро: Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)); под числом — на сколько дней хватит запаса на площадке (красным — меньше «Запас мало»). «Продаж в день» — заказы за 14 дней по последний заполненный день каждой карточки ÷ 14, все площадки. «Хватит на» — (свой склад + площадки) ÷ продажи в день. <b>Статус</b>: «Везти на …» — на площадке меньше «Запас мало» дней, а на своём складе товар есть; «Мало на …» — на своём складе его нет (обе пометки — только если в «Поставках по площадкам» текущего месяца у товара «Остаток» больше нуля); «Норма» — всё в порядке. Под «Своим складом» — резерв под ближайшие отгрузки (из «Поставок по площадкам» текущего месяца) и свободный остаток; красным и со знаком ⚠ — если резерва больше, чем товара (на каком складе — в подсказке и при раскрытии товара). Нажмите на товар — остаток и резерв по каждому складу (включая брак и «другое»); ✎ — изменить название, связь с товаром дашборда и «основной».</p>
       <p><b>Закуп ведётся в оцифровке (с 04.11.2026).</b> Заказы поставщикам, оплаты и себестоимость — в «Календаре заказов» оцифровки; раздела «Планирование закупа» в Воронке больше нет. <b>Приёмку товара от поставщика проводят в оцифровке</b>: она сама записывает в Воронку движение «Приёмка» на выбранный склад, остаток растёт сразу. Такие приёмки — в «Движениях» с примечанием из оцифровки. Если нужно исправить — исправляют в оцифровке (она удалит и запишет приёмку заново). Ручная приёмка в Воронке остаётся — для возвратов, найденного товара и т.п.; в оцифровке она попадёт в «Приёмки без цены», цену укажут там. Новый код товара, которого нет в «Справочнике», оцифровка заводит сама — останется привязать его к товару дашборда.</p>
       <p><b>В пути</b> — заказы поставщикам из оцифровки, которые ещё не приехали (этапы «Производство» и «В пути»): товар, штуки, этап, следующий шаг, трек. Только просмотр, суммы и оплаты не показываются; данные берутся из оцифровки при каждом открытии. Товар определяется по коду: у заказа в оцифровке выбран товар из её справочника, а его код совпадает с кодом в «Справочнике» Воронки. Иначе — «товар не определён»: выберите товар в форме заказа в оцифровке или добавьте товар склада с этим кодом. Эти штуки показываются в «Остатках» под «Своим складом» («+N в пути»). Когда приёмку проведут в оцифровке, заказ уйдёт из списка.</p>
       <p><b>Справочник</b>: товары склада (код — из МоегоСклада, по нему товар узнают оцифровка и приёмки; у товаров, заведённых только в Воронке, кода нет — «—») (название товара — можно поправить прямо в строке, изменённые названия подсвечиваются жёлтым и сохраняются кнопкой «Сохранить»; какому товару дашборда соответствует; основной ли; «+ Товар» — новый), артикулы на площадках — по площадкам, раскрываются нажатием (к какой карточке дашборда относится артикул МП — по нему найдут свою карточку данные из API; «не ведём» — аналоги и архивные карточки; товар склада) и склады (название, тип; можно добавить новый). Всё сохраняется сразу. Если есть артикулы без карточки, сверху — жёлтый блок «Новые артикулы»: выберите карточку или нажмите «Не вести».</p>
@@ -1348,6 +1359,7 @@
     </div></details>
     <details class="panel help-sec"><summary><h2>Задачи</h2></summary><div class="help-body">
       <p>Общая доска задач команды: «К выполнению», «В работе», «Готово». Карточку можно перетащить мышкой в другую колонку или нажать «←» / «→» на ней. Щелчок по карточке открывает задачу: название, описание, приоритет, срок, <b>товары</b> (можно несколько: найдите по названию и добавьте карточку или сразу «все карточки» товара; убрать — × на плашке) и <b>исполнители</b> (из «Настроек» → «Сотрудники») — их может быть несколько, у каждого свой статус; там же «Удалить». Под описанием — кнопки «Разобрать в «Спросить»» (подходящий готовый вопрос по товару задачи) и «Открыть товар» (его «Ежедневные данные»; только если в задаче один товар); у задач без товара из Центра решений — «Открыть раздел». Срок показывается как «сегодня», «завтра», «до дд.мм» или «просрочено N дн.» (красным).</p>
+      <p><b>Предложено</b> — советы из отчётов «Аналитики МП» (Деньги товара, РНП Ozon и Маркета, реклама WB, SEO Ozon). Видны только руководителю, над доской. «Принять» открывает окно задачи с готовым текстом и товарами: выберите исполнителя и срок. «Отклонить» убирает совет, он не вернётся 30 дней. Если тот же совет пришёл в следующем отчёте, дубля не будет: обновится текст, а у принятой задачи появится строка «Совет повторился». Советы, которых в свежем отчёте нет, убираются сами. В меню у «Задач» после «+» — сколько советов ждёт решения.</p>
       <p><b>Отчёт при закрытии задачи</b>, <b>запись в «Ежедневные данные»</b>: у задачи с товаром в окне «Что сделано?» есть галочка «Записать в «Ежедневные данные»» — выберите тип изменения (обязательно), день (по умолчанию сегодня) и карточки (заранее отмечены площадки исполнителя из «Настроек» → «Сотрудники»). В этот день карточки запишется тип изменения, а текст отчёта станет комментарием (пустой отчёт — название задачи); уже заполненные тип и комментарий не перезаписываются. Дня ещё нет — он создаётся черновиком, утренняя загрузка дозаполнит показатели. Так изменение попадает в «Журнал изменений» и анализ. Если менять ничего на карточке не пришлось — снимите галочку. У руководителя и сотрудников без площадок в «Настройках» → «Сотрудники» галочка изначально выключена (общая работа, например анализ товара) — включите её, если меняли карточку.</p>
       <p>При переносе в «Готово» (кнопкой, перетаскиванием или статусом в окне задачи) дашборд спросит «Что сделано?»: коротко опишите, что сделано по задаче. Если это уже отмечено в «Ежедневных данных» (тип изменения или комментарий), поле можно оставить пустым — тогда на карточке будет «без отчёта». На карточке в «Готово» видно, что сделано, кто и когда закрыл и сколько задача была в работе; «⚡» — закрыта меньше чем через 10 минут после «В работе» или сразу из «К выполнению», такой отчёт стоит проверить.</p>
       <p>Задачи с решением по каждому заказу (самовыкупы, склад FBS) закрываются сами, когда решено по всем заказам.</p>
@@ -2461,7 +2473,7 @@ async function renderStockChannelCard(c){
       const safeLabel=(label||'').replace(/"/g,'&quot;');
       return `<tr>
         <td class="sticky txt"><input type="text" class="${isFF?'ffrow-name-input':'stocklabel-input'}" data-rowkey="${rd.rowKey}" ${isFF?`data-ffid="${rd.ffId}"`:''} value="${safeLabel}" placeholder="${isFF?'Название':''}" style="border:none;background:transparent;font-family:inherit;font-weight:600;font-size:inherit;color:inherit;padding:2px;width:150px;"></td>
-        <td>${rowApi(rd) ? `<span class="api-cell" title="Остаток на складах площадки по API (Ozon — FBO, ЯМ — FBY, WB — «Склад WB РФ»), вручную не правится">${stockVal===''?'—':fmt(stockVal)}</span>` : `<input type="number" min="0" class="num-edit-input stock-cell-input${draft.touched && draft.touched.has(rd.rowKey) ? ' cell-dirty' : ''}" data-ch="${c.ch}" data-rowkey="${rd.rowKey}" value="${stockVal}" style="width:70px;border:none;background:transparent;font-family:inherit;font-size:inherit;color:inherit;padding:2px;">`}</td>
+        <td>${rowApi(rd) ? `<span class="api-cell" title="Остаток на складах площадки по API (Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)), вручную не правится">${stockVal===''?'—':fmt(stockVal)}</span>` : `<input type="number" min="0" class="num-edit-input stock-cell-input${draft.touched && draft.touched.has(rd.rowKey) ? ' cell-dirty' : ''}" data-ch="${c.ch}" data-rowkey="${rd.rowKey}" value="${stockVal}" style="width:70px;border:none;background:transparent;font-family:inherit;font-size:inherit;color:inherit;padding:2px;">`}</td>
         ${showVelocity? `<td>${velocity!=null? fmt1(velocity)+' шт/день' : '<span title="Считается только когда все 7 дней прошлой календарной недели полностью заполнены">— (неделя не закрыта)</span>'}</td>` : ''}
         ${isFF? `<td><button class="btn danger" data-delete-ffrow="${rd.ffId}" style="padding:3px 8px;font-size:11px;">× Удалить</button></td>` : ''}
       </tr>`;
@@ -2474,7 +2486,7 @@ async function renderStockChannelCard(c){
   return `<div class="panel" style="flex:1 1 420px;min-width:340px;display:flex;flex-direction:column;" data-channel-card="${c.ch}">
     <div class="row" style="justify-content:space-between;align-items:center;">
       <h2 style="margin:0;">${c.label}</h2>
-      ${isApi ? `<span class="badge" style="background:var(--pos-bg);color:var(--pos);" title="Остаток на складах площадки (Ozon — FBO, ЯМ — FBY, WB — «Склад WB РФ»)">по API · ${stockApiAtText(c.ch)||'ещё не загружено'}</span>`
+      ${isApi ? `<span class="badge" style="background:var(--pos-bg);color:var(--pos);" title="Остаток на складах площадки (Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам))">по API · ${stockApiAtText(c.ch)||'ещё не загружено'}</span>`
         : `<span class="badge" style="background:${draft.filled?'var(--pos-bg)':'var(--bg)'};color:${draft.filled?'var(--pos)':'var(--ink-3)'};">${draft.filled?'внесено':'не внесено'}</span>`}
     </div>
     ${isFF? `<p class="hint">Текущий остаток товаров на ФФ.</p>` : ''}
@@ -3396,7 +3408,7 @@ async function renderPlanTab(){
     <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
       <div class="field"><label>Рост к среднему факту, %</label><input id="plan_growth_pct" type="number" value="10"></div>
       <button class="btn secondary" id="autoPlanBtn">Рассчитать автоматически</button>
-      <div style="margin:0 0 0 6px;padding:9px 0;border:1px solid transparent;font-family:var(--font-body);font-size:13px;font-weight:500;line-height:normal;color:var(--ink);white-space:nowrap;">Факт за прошлый месяц (${prevMonth}): ${fmt(prevFact.factUnits)} шт / ${fmt(prevFact.factRub)} ₽</div>
+      <div style="margin:0 0 0 6px;padding:9px 0;border:1px solid transparent;font-family:var(--font-body);font-size:13px;font-weight:500;line-height:normal;color:var(--ink);white-space:nowrap;">План/факт за прошлый месяц (${prevMonth}): ${(()=>{ const pp=planMap[prevMonth]||{}, has=v=>v!==undefined&&v!==null&&v!==''; return (has(pp.planUnits)||has(pp.planRub)) ? `${has(pp.planUnits)?fmt(+pp.planUnits):'—'} шт - ${has(pp.planRub)?fmt(+pp.planRub):'—'} ₽` : 'плана не было'; })()} / ${fmt(prevFact.factUnits)} шт - ${fmt(prevFact.factRub)} ₽</div>
     </div>
     <div class="note" id="autoPlanNote"></div>
     </div>`;
@@ -5755,7 +5767,7 @@ async function renderHomeTab(){
   : `<div class="panel hm-card"><div class="hm-h">Запас на площадках<a class="hm-more" data-go="stock">Остатки и динамика</a></div>
     ${stockList.length ? `<div class="hm-list">${stockList.map(r=>`<div><span class="badge ${r.ch}">${MP_LABEL[r.ch]}</span><span class="hm-name">${hmEsc(r.name)}${r.stale?' <span title="Остаток по API не обновлялся больше суток">⚠</span>':''}</span><span class="muted sm">${fmt(r.stock)} шт · ${fmt1(r.v)}/день</span><span class="hm-r ${r.days<lowDays/2?'neg':r.days<lowDays?'amb':'pos'}">${r.days>=999?'999+':fmt1(r.days)} дн.</span></div>`).join('')}</div>`
       : '<div class="empty">Нет данных: сохраните остатки на «Остатки и динамика» и заполните продажи в «Ежедневных данных»</div>'}
-    <div class="note">Остаток — по API, каждое утро (склады площадки: Ozon — FBO, ЯМ — FBY, WB — «Склад WB РФ»), скорость — средние заказы в день за 14 дней по вчера. ${['wb','ozon','ym'].filter(c=>!readyCh.includes(c)).map(c=>MP_LABEL[c]).join(' и ')||''}${readyCh.length<3?' — появятся после подключения их API.':''}</div></div>`;
+    <div class="note">Остаток — по API, каждое утро (склады площадки: Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)), скорость — средние заказы в день за 14 дней по вчера. ${['wb','ozon','ym'].filter(c=>!readyCh.includes(c)).map(c=>MP_LABEL[c]).join(' и ')||''}${readyCh.length<3?' — появятся после подключения их API.':''}</div></div>`;
 
   // Поставки на МП со статусами — появятся вместе с API / разделом «Склад и поставки»
   // поставки по API: ещё не сданы (резерв на складе) и сданы, но не приняты складом площадки
@@ -5995,7 +6007,7 @@ async function renderAnalyticsTab(){
   const wasHtml=(v,unit)=>`<span class="an-was" title="За период для сравнения">было ${fmt(v)}${unit}</span>`;
   const MARK={ok:['ok','В норме'], bad:['bad','Выше предела'], none:['none','Нет заказов'], off:['off','Нет рекламы']};
   const thead=`${th('name','Товар')}${th('rub','Заказано, ₽',1)}${th('trend','Тренд, ₽',1)}${th('units','Заказано, шт',1)}${th('trendU','Тренд, шт',1)}${th('ad','Расход на рекламу, ₽',1)}${th('drr','ДРР',1)}${buyReady ? `<th class="an-sort num${anState.sort==='drrS'?' on':''}" data-ansort="drrS" title="Расход на рекламу ÷ выкупленная сумма за период. Выкуплено — «цена продавца» по дате начисления, как «Финансы → Детализация начислений», тип «Выручка». Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней">ДРР от продаж${anState.sort==='drrS'?(anState.dir<0?' ▼':' ▲'):''}</th>` : soonTh}${th('cpo','CPO, ₽',1)}${th('cpc','CPC, ₽',1)}${th('mark','Оценка')}${stockReady
-    ? `<th class="num" title="Остаток на складах площадки по API (Ozon — FBO, ЯМ — FBY, WB — «Склад WB РФ»), обновлён ${stockApiAtText(mp)}. У товаров группы плана — общий остаток группы">Остаток</th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней (по вчера)">Хватит на</th>`
+    ? `<th class="num" title="Остаток на складах площадки по API (Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)), обновлён ${stockApiAtText(mp)}. У товаров группы плана — общий остаток группы">Остаток</th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней (по вчера)">Хватит на</th>`
     : `<th class="num" title="Появится вместе с API: остатки будут обновляться ежедневно по каждой карточке. Сейчас остаток вносится раз в неделю, и расчёт был бы неточным.">Остаток<span class="an-soon-h">СКОРО</span></th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней. Появится вместе с ежедневными остатками из API.">Хватит на<span class="an-soon-h">СКОРО</span></th>`}<th></th>`;
   const nameTd=r=>{
     // «Все площадки»: название товара не открывает «Ежедневные данные» и не подсвечивается
@@ -6511,6 +6523,9 @@ function updateTasksBadge(){
   const mine=list.filter(t=>open(personStatus(t, me))).length;
   const all=list.reduce((n,t)=>{ const ps=taskPeople(t); return n+(ps.length ? ps.filter(p=>open(p.status)).length : (open(t.status)?1:0)); },0);
   const b=document.querySelector('#tabs [data-tab="tasks"]'); if(!b) return;
+  const ns=(sugCache||[]).length;
+  if(ns){ const base=inStaff && myScope()==='own' ? String(mine) : inStaff ? `${mine} | ${all}` : String(all);
+    b.dataset.count=`${base} +${ns}`; b.title=`Задачи — к выполнению и в работе: ${base}; предложено из «Аналитики МП»: ${ns}`; return; }
   if(inStaff && myScope()==='own') return setNavCount('tasks', mine, 'ваши к выполнению и в работе');
   if(!inStaff) return setNavCount('tasks', all, 'к выполнению и в работе');
   if(!(mine||all)){ delete b.dataset.count; b.title='Задачи'; return; }
@@ -6520,6 +6535,7 @@ function updateDecisionsBadge(){ if(dcCache) setNavCount('decisions', dcItems().
 // при входе — посчитать в фоне (ошибки не мешают работе)
 async function refreshNavCounts(){
   try{ await loadStaff(); await loadTasks(); }catch(e){ console.error('Счётчик задач: не удалось загрузить', e); }
+  try{ await loadSuggestions(); }catch(e){ console.error('Предложения: не удалось загрузить', e); }
   try{ if(!dcCache && !dcBusy) await renderDecisionsTab(); }catch(e){ console.error('Счётчик решений: не удалось посчитать', e); }
 }
 function myEmail(){ return (document.getElementById('userEmailLabel').textContent||'').trim().toLowerCase(); }
@@ -6744,10 +6760,53 @@ function openModal(html, wide){
 }
 
 /* --- вкладка «Задачи» --- */
+/* «Предложено» (решение Ольги 07.12.2026): пункты «что сделать» из отчётов «Аналитики МП» приходят на сервер
+   (POST /api/v1/tasks/suggest, server/tasks_api.js) документами tasksug:<id>. Это ещё не задачи: в счётчики, «Просроченные»,
+   поиск и Центр решений не попадают. Руководитель «Принять» — окно новой задачи с готовым текстом → задача src:'analytics';
+   «Отклонить» — совет не возвращается 30 дней. Повторы одного совета сервер сам склеивает. */
+let sugCache=null;   // предложения со статусом new
+const SUG_PRIO={high:'срочно', mid:'важно', low:'можно позже'};
+async function loadSuggestions(){
+  if(!canSettings()){ sugCache=[]; return sugCache; }
+  const docs=await storeListDocs('tasksug:');
+  sugCache=Object.values(docs).filter(x=>x && x.id && x.status==='new')
+    .sort((a,b)=>({high:0,mid:1,low:2}[a.prio]??1)-({high:0,mid:1,low:2}[b.prio]??1) || (b.reportDate||'').localeCompare(a.reportDate||'') || (a.title||'').localeCompare(b.title||'','ru'));
+  updateTasksBadge();
+  return sugCache;
+}
+const sugDate=d=>d?fmtRuDate(d).slice(0,5):'';
+function sugCardHtml(x){
+  const ps=(x.pids||[]).map(id=>state.products.find(p=>p.id===id)).filter(Boolean);
+  const rep=x.firstDate && x.firstDate!==x.reportDate ? ` · совет повторяется, впервые ${sugDate(x.firstDate)}` : '';
+  return `<div class="sug-c p-${x.prio||'mid'}" data-sug="${hmEsc(x.id)}">
+    <div class="sug-h"><span class="tk-pr-${x.prio||'mid'}">${SUG_PRIO[x.prio]||SUG_PRIO.mid}</span><span>· ${hmEsc(x.sourceName||x.source)}${x.brand?' · '+hmEsc(x.brand):''} · ${sugDate(x.reportDate)}${rep}</span>${x.block?`<span>· ${hmEsc(x.block)}</span>`:''}</div>
+    <div class="sug-t">${hmEsc(x.title)}</div>
+    ${x.text && x.text!==x.title?`<div class="sug-x" title="Нажмите, чтобы прочитать полностью">${hmEsc(x.text)}</div>`:''}
+    <div class="sug-m">${ps.length?'Товары: '+ps.map(p=>hmEsc(p.name)+' ('+MP_LABEL[p.mp]+')').join(', '):''}${x.conf?`${ps.length?' · ':''}уверенность: ${hmEsc(x.conf)}`:''}${x.reportUrl?`${ps.length||x.conf?' · ':''}<a href="${hmEsc(x.reportUrl)}" target="_blank" rel="noopener">Открыть отчёт</a>`:''}</div>
+    <div class="sug-a"><button type="button" class="btn" data-sugok="${hmEsc(x.id)}">Принять</button><button type="button" class="btn secondary" data-sugno="${hmEsc(x.id)}">Отклонить</button></div>
+  </div>`;
+}
+let sugOpen=true;
+function sugBlockHtml(){
+  if(!sugCache || !sugCache.length) return '';
+  return `<details class="panel sug" id="sugBox"${sugOpen?' open':''}><summary>Предложено <span class="sug-n">${sugCache.length}</span><span class="sug-hint">из отчётов «Аналитики МП» — примите в работу или отклоните</span></summary>
+    <div class="sug-list">${sugCache.map(sugCardHtml).join('')}</div></details>`;
+}
+function sugAccept(id){
+  const x=(sugCache||[]).find(s=>s.id===id); if(!x) return;
+  const src=`Из отчёта «${x.sourceName||x.source}»${x.brand?', '+x.brand:''}, ${fmtRuDate(x.reportDate)}`;
+  const desc=(x.text && x.text!==x.title ? x.text+'\n\n' : '')+src+(x.reportUrl?'\nОтчёт: '+x.reportUrl:'');
+  openTaskEditor(null, {title:x.title, desc, prio:x.prio||'mid', pids:x.pids||[], src:'analytics', sugId:x.id, reportUrl:x.reportUrl||'', sugSource:src});
+}
+async function sugDecide(id, status, taskId){
+  const r=await mutateStoreValue('tasksug:'+id, ()=>null, f=>{ if(!f) return; f.status=status; f.decidedBy=myEmail(); f.decidedAt=new Date().toISOString(); if(taskId) f.taskId=taskId; });
+  if(r && sugCache) sugCache=sugCache.filter(s=>s.id!==id);
+  return r;
+}
 async function renderTasksTab(){
   const body=document.getElementById('tasksBody');
   if(!tasksCache) body.innerHTML='<div class="panel"><div class="empty">Загрузка…</div></div>';
-  try{ await Promise.all([loadTasks(), loadStaff()]); }
+  try{ await Promise.all([loadTasks(), loadStaff(), loadSuggestions().catch(e=>{ console.error('Предложения: не удалось загрузить', e); sugCache=sugCache||[]; })]); }
   catch(e){
     console.error('Задачи: не удалось загрузить', e);
     body.innerHTML='<div class="panel"><div class="empty">Не удалось загрузить задачи — проверьте соединение и откройте вкладку ещё раз.</div></div>';
@@ -6802,7 +6861,7 @@ function taskCardHtml(c, colIdx){
         <dt>Закрыл(а)</dt><dd>${hmEsc(staffName(ci.by)||'')}${ci.at?', '+fmtRuDate(ci.at.slice(0,10)).slice(0,5):''} · <span class="${ci.fast?'amb':'muted'}" title="${ci.fast?'Закрыта сразу после взятия в работу или минуя «В работе» — проверьте отчёт':''}">${ci.fast?'⚡ ':''}${ci.dur}</span></dd>${taskDailyHtml(t, c.pe)}`; })()}
       ${t.kind==='selfbuy' || t.kind==='fbsstore' || t.kind==='siteorder'?`<dt>Заказы</dt><dd>решено ${(t.items||[]).filter(x=>x.verdict).length} из ${(t.items||[]).length}</dd>`:''}
     </dl>
-    ${t.src==='decision'?'<div class="tk-src">из Центра решений</div>':t.src==='api'?'<div class="tk-src">создана загрузкой API</div>':''}
+    ${t.src==='decision'?'<div class="tk-src">из Центра решений</div>':t.src==='api'?'<div class="tk-src">создана загрузкой API</div>':t.src==='analytics'?`<div class="tk-src">из «Аналитики МП»${t.sugLast?' · совет повторился '+sugDate(t.sugLast.date):''}</div>`:''}
     <div class="tk-mv">${colIdx>0?`<button type="button" data-tkmove="-1">← ${TASK_COLS[colIdx-1][1]}</button>`:'<span></span>'}${colIdx<2?`<button type="button" data-tkmove="1">${TASK_COLS[colIdx+1][1]} →</button>`:''}</div>
   </div>`;
 }
@@ -6838,7 +6897,7 @@ function paintTasks(){
   const cards=boardCards(f);
   const mcol=taskUi.col||TASK_COLS[0][0];
   const emails=[...new Set([...staffCache.map(s=>(s.email||'').toLowerCase()).filter(Boolean), ...all.flatMap(t=>taskPeople(t).map(p=>p.email)).filter(Boolean)])];
-  body.innerHTML=`<div class="tk-cnt">
+  body.innerHTML=`${sugBlockHtml()}<div class="tk-cnt">
       <div class="panel tk-c"><b>${open.length}</b><span>открыто задач</span></div>
       <div class="panel tk-c tk-cf${taskUi.due==='today'?' on':''}" data-tkdue="today" title="Показать задачи на сегодня"><b class="${nToday?'amb':''}">${nToday}</b><span>на сегодня</span></div>
       <div class="panel tk-c tk-cf${taskUi.due==='over'?' on':''}" data-tkdue="over" title="Показать просроченные задачи"><b class="${nOver?'neg':''}">${nOver}</b><span>просрочено</span></div>
@@ -6874,7 +6933,12 @@ async function moveTask(id, status, pe){
 }
 (function initTasksEvents(){
   const body=document.getElementById('tasksBody');
-  body.addEventListener('click', e=>{
+  body.addEventListener('toggle', e=>{ if(e.target.id==='sugBox') sugOpen=e.target.open; }, true);
+  body.addEventListener('click', async e=>{
+    const sx=e.target.closest('.sug-x'); if(sx && !sx.classList.contains('full')){ sx.classList.add('full'); sx.removeAttribute('title'); return; }
+    const ok=e.target.closest('[data-sugok]'); if(ok){ sugAccept(ok.dataset.sugok); return; }
+    const no=e.target.closest('[data-sugno]');
+    if(no){ no.disabled=true; const r=await sugDecide(no.dataset.sugno, 'declined'); if(!r){ no.disabled=false; homeToast('Не удалось сохранить — проверьте соединение'); return; } paintTasks(); updateTasksBadge(); homeToast('Отклонено — этот совет не вернётся 30 дней'); return; }
     const cf=e.target.closest('[data-tkdue]');
     if(cf){ taskUi.due = taskUi.due===cf.dataset.tkdue ? '' : cf.dataset.tkdue; paintTasks(); return; } // повторный клик — снять фильтр
     const cb=e.target.closest('[data-tkcol]');
@@ -6928,7 +6992,7 @@ function openTaskEditor(t, preset){
     const hideIt = !isNew && people.length && !p;
     return `<div class="tke-p${hideIt?' tke-more':''}"${hideIt?' hidden':''}><label class="tk-chk"><input type="checkbox" data-pe="${hmEsc(e)}"${p?' checked':''}> ${hmEsc(staffName(e))}</label>
       <select data-ps="${hmEsc(e)}"${p?'':' disabled'}>${TASK_COLS.map(([k,l])=>`<option value="${k}"${(p?p.status:'todo')===k?' selected':''}>${l}</option>`).join('')}</select></div>`; };
-  const m=openModal(`<h2>${isNew?'Новая задача':'Задача'}</h2>
+  const m=openModal(`<h2>${isNew?(v.sugId?'Принять в работу':'Новая задача'):'Задача'}</h2>
     <div class="md-f"><label>Что сделать</label><input id="tkeTitle" value="${hmEsc(v.title)}" placeholder="Например, проверить ставки после акции"></div>
     <div class="md-f"><label>Описание</label><textarea id="tkeDesc" rows="2">${hmEsc(v.desc||'')}</textarea></div>
     ${isNew || v.src==='api' ? '' : taskLinksHtml(v)}
@@ -6954,8 +7018,9 @@ function openTaskEditor(t, preset){
       ${emails.length ? `<div class="tke-people">${emails.map(personRow).join('')}</div>${!isNew && people.length && emails.length>people.length ? '<button type="button" class="tke-addp" id="tkeAddP">+ Добавить исполнителя</button>' : ''}` : '<p class="note" style="margin:0;">Список сотрудников заполняется в «Настройках» → «Сотрудники».</p>'}
       ${!emails.length && !isNew ? `<select id="tkeStatus">${TASK_COLS.map(([k,l])=>`<option value="${k}"${v.status===k?' selected':''}>${l}</option>`).join('')}</select>` : ''}
     </div>
+    ${v.sugLast ? `<div class="md-f"><label>Совет повторился ${sugDate(v.sugLast.date)}</label><div class="tke-sug">${hmEsc(v.sugLast.text||v.sugLast.title||'')}${v.sugLast.reportUrl?`\n<a href="${hmEsc(v.sugLast.reportUrl)}" target="_blank" rel="noopener">Открыть свежий отчёт</a>`:''}</div></div>` : ''}
     ${(v.reports||[]).length ? `<div class="md-f"><label>Отчёты о выполнении</label><div class="tke-rep">${v.reports.slice().reverse().map(r=>`<div><b>${hmEsc(staffName(r.by)||r.by||'')}</b> <span class="muted">${r.at?fmtRuDate(r.at.slice(0,10))+' '+r.at.slice(11,16):''}${(r.for||[]).length && !(r.for.length===1 && r.for[0]===r.by) ? ' · за '+hmEsc(r.for.map(staffName).join(', ')) : ''}</span><br>${hmEsc(r.text)}</div>`).join('')}</div></div>` : ''}
-    ${isNew?'':`<p class="note">${v.src==='decision'?'Создана из Центра решений. ':v.src==='api'?'Создана загрузкой API. ':''}${v.createdBy?'Создал: '+hmEsc(staffName(v.createdBy))+(v.createdAt?', '+fmtRuDate(v.createdAt.slice(0,10)):''):''}</p>`}
+    ${isNew?'':`<p class="note">${v.src==='decision'?'Создана из Центра решений. ':v.src==='api'?'Создана загрузкой API. ':v.src==='analytics'?hmEsc(v.sugSource||'Создана из «Аналитики МП»')+'. ':''}${v.createdBy?'Создал: '+hmEsc(staffName(v.createdBy))+(v.createdAt?', '+fmtRuDate(v.createdAt.slice(0,10)):''):''}</p>`}
     <div class="md-err neg" id="tkeErr"></div>
     <div class="row md-acts">
       <button class="btn" id="tkeSave">Сохранить</button>
@@ -7084,7 +7149,9 @@ function openTaskEditor(t, preset){
     let r;
     if(isNew){
       const id=newId('t');
-      r=await patchTask(id, {id, ...patch, src:(preset&&preset.src)||'', decisionKey:(preset&&preset.decisionKey)||'', createdBy:myEmail(), createdAt:now});
+      const sug=preset&&preset.sugId ? {sugId:preset.sugId, reportUrl:preset.reportUrl||'', sugSource:preset.sugSource||''} : {};
+      r=await patchTask(id, {id, ...patch, src:(preset&&preset.src)||'', decisionKey:(preset&&preset.decisionKey)||'', ...sug, createdBy:myEmail(), createdAt:now});
+      if(r && sug.sugId && !(await sugDecide(sug.sugId, 'accepted', id))) homeToast('Задача создана, но предложение не отметилось принятым — обновите страницу');
     } else {
       r=await mutateStoreValue('task:'+v.id, ()=>({id:v.id}), f=>{ Object.assign(f, patch); delete f.who; delete f.pid; if(f.status==='done' || (f.assignees||[]).some(p=>p.status==='done')) fbsKaravanRest(f); });
       if(r && tasksCache) tasksCache[v.id]=r;
