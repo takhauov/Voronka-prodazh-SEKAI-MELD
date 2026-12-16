@@ -602,7 +602,14 @@
   .cal-ic{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
   .cal-ic span{font-size:12px;color:var(--tx);border-radius:6px;padding:1px 7px;white-space:nowrap;}
   .cal-ic .ci-chg{background:rgba(139,92,246,.16);} .cal-ic .ci-sup{background:var(--info-bg);}
-  :root:not([data-theme="light"]) .cal-ic .ci-chg{background:rgba(139,92,246,.32);}   /* тёмная тема: сиреневый ярче, чтобы не путать с синими поставками */
+  /* тёмная тема: фоновые --*-bg слишком тёмные — заливка ярче (замечание Ольги 16.12.2026) */
+  :root:not([data-theme="light"]) .cal-t{background:rgba(255,184,77,.30);}
+  :root:not([data-theme="light"]) .cal-t.p-high{background:rgba(255,77,106,.32);}
+  :root:not([data-theme="light"]) .cal-t.p-low{background:rgba(46,229,157,.26);}
+  :root:not([data-theme="light"]) .cal-t.done{background:rgba(154,162,199,.14);}
+  :root:not([data-theme="light"]) .cal-t.over{color:#ff8a9c;}
+  :root:not([data-theme="light"]) .cal-ic .ci-chg{background:rgba(139,92,246,.42);}
+  :root:not([data-theme="light"]) .cal-ic .ci-sup{background:rgba(79,140,255,.36);}
   .cal-agenda .cal-ad{padding:10px 12px;margin-bottom:8px;cursor:pointer;}
   .cal-agenda .cal-ad h4{margin:0 0 6px;font-size:13px;}
   .cal-sec{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);}
@@ -7073,7 +7080,9 @@ function calEvents(tasks, from, to){
   if(L.tasks) tasks.forEach(t=>{
     if(!t.due) return;
     const st=taskViewStatus(t); if(st==='done' && !calUi.done) return;
-    const ps=taskProds(t); if(calUi.mp && ps.length && !ps.some(p=>p.mp===calUi.mp)) return; // задача без товара видна при любой площадке
+    // площадка: по товарам задачи; без товара — по площадкам исполнителей («Сотрудники»); ни того ни другого — не показываем (замечание Ольги 16.12.2026)
+    if(calUi.mp){ const ps=taskProds(t);
+      if(ps.length ? !ps.some(p=>p.mp===calUi.mp) : !taskPeople(t).some(pe=>((staffCache.find(s=>(s.email||'').toLowerCase()===String(pe.email||'').toLowerCase())||{}).mps||[]).includes(calUi.mp))) return; }
     add(t.due, {k:'task', t, st});
   });
   if(calData && L.changes) activeProducts().filter(pOk).forEach(p=>{
