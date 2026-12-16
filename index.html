@@ -3693,6 +3693,8 @@ function dayBefore(dateStr){ const [y,m,day]=dateStr.split('-').map(Number); con
 // {lastDate, baseFrom, baseTo, baseDays, list:[текст], items:[{text, score}]} или null, если данных нет;
 // baseDays<3 — сравнивать не с чем.
 const ANOMALY_MIN={impressions:300, clicks:20, carts:10, adRub:500};
+// «Реклама без заказов», «ДРР выше предела», «Рост ДРР»: минимум заполненных дней из 7 (проверка пропусков 16.12.2026)
+const DC_AD_MIN_DAYS=5;
 const ANOMALY_RULES={imprUp:1.5, imprDown:0.5, ctrDrop:0.30, cr1Drop:0.30, cr2Drop:0.30, drrUp:1.5, posWorse:1.5};
 function computeAnomalies(dm, product){
   // показы/клики/корзины, которые у площадки вносятся вручную (не по API): день, где все они ещё нули, — «не заполнен»,
@@ -5581,9 +5583,11 @@ async function renderHomeTab(){
   const srcP=renderHomeSources();   // журнал загрузки нужен и «Подсказкам» — дождёмся его перед ними
   const body=document.getElementById('homeBody');
   const today=todayISO(), yest=yesterdayISO();
-  const month=monthNow(), dayN=new Date().getDate(), dim=daysInMonth(month);
+  // период — по вчера включительно: сегодняшний день ещё идёт, а в прошлом месяце тот же день полный (проверка пропусков 16.12.2026).
+  // 1-го числа вчерашних дней этого месяца нет — берём сегодняшний (как раньше)
+  const month=monthNow(), dayN=new Date().getDate()>1 ? new Date().getDate()-1 : 1, dim=daysInMonth(month);
   const prevM=prevMonthStr(month), prevLastDay=Math.min(dayN, daysInMonth(prevM));
-  const curFrom=month+'-01', prevFrom=prevM+'-01', prevTo=prevM+'-'+pad2(prevLastDay);
+  const curFrom=month+'-01', curTo=month+'-'+pad2(dayN), prevFrom=prevM+'-01', prevTo=prevM+'-'+pad2(prevLastDay);
   const mIdx=+month.slice(5)-1, pmIdx=+prevM.slice(5)-1;
   document.getElementById('homePeriodLabel').textContent=`1–${dayN} ${MONTHS_GEN[mIdx]} · сравнение с 1–${prevLastDay} ${MONTHS_GEN[pmIdx]}`;
   const all=state.products, active=activeProducts();
@@ -5630,7 +5634,7 @@ async function renderHomeTab(){
   let forecastRub=0;
   for(const p of all){
     const dm=dmById[p.id];
-    const rub=sumDays(dm,curFrom,today,'ordersRub'), units=sumDays(dm,curFrom,today,'orders'), ad=sumDays(dm,curFrom,today,'adspend');
+    const rub=sumDays(dm,curFrom,curTo,'ordersRub'), units=sumDays(dm,curFrom,curTo,'orders'), ad=sumDays(dm,curFrom,curTo,'adspend');
     tot.rub+=rub; tot.units+=units; tot.ad+=ad;
     tot.pRub+=sumDays(dm,prevFrom,prevTo,'ordersRub'); tot.pUnits+=sumDays(dm,prevFrom,prevTo,'orders'); tot.pAd+=sumDays(dm,prevFrom,prevTo,'adspend');
     if(byMp[p.mp]){ byMp[p.mp].rub+=rub; byMp[p.mp].ad+=ad; byMp[p.mp].units+=units; }
@@ -5647,7 +5651,7 @@ async function renderHomeTab(){
   const pExecPct = pPlanRub>0 ? tot.pPlanned/pPlanRub*100 : null;
   const unplanned = tot.rub-tot.planned;   // продажи товаров без плана на этот месяц
   const forecastPct = planRub>0 ? forecastRub/planRub*100 : null;
-  const daysLeft=dim-dayN;
+  const daysLeft=dim-dayN;   // дней до конца месяца, считая сегодняшний (dayN — дней по вчера)
   const needPerDay = (planRub>0 && daysLeft>0) ? Math.max(0,planRub-tot.planned)/daysLeft : null;
   const curPerDay = tot.rub/dayN;
 
@@ -5724,10 +5728,11 @@ async function renderHomeTab(){
   // ДРР товаров и падение заказов — не в «Подсказках», а полными списками в «Требуют внимания»
   // 7 дней по последний заполненный день карточки против 7 дней перед ними; «свежая» — заполнена не раньше чем 5 дней назад (ЯМ приходит с задержкой)
   const win7=dm=>{ const P=askPeriod(7,dm), ok=d=>dm[d] && !dm[d].draft;
-    return {P, full:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.to,i))), fresh:ok(P.to) && P.to>=dateMinusDays(today,5),
+    return {P, full:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.to,i))), pfull:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.pTo,i))),
+      days:[0,1,2,3,4,5,6].filter(i=>ok(dateMinusDays(P.to,i))).length, fresh:ok(P.to) && P.to>=dateMinusDays(today,5),
       w1:sumDays(dm,P.from,P.to,'orders'), w0:sumDays(dm,P.pFrom,P.pTo,'orders'), ad1:sumDays(dm,P.from,P.to,'adspend')}; };
   perProduct.forEach(x=>{ x.k=win7(dmById[x.p.id]); });
-  const fallList=perProduct.filter(x=>x.k.full && x.k.fresh && x.k.w0>=5 && x.k.w1<=x.k.w0*0.7).sort((a,b)=>(a.k.w1/a.k.w0)-(b.k.w1/b.k.w0));
+  const fallList=perProduct.filter(x=>x.k.full && x.k.pfull && x.k.fresh && x.k.w0>=5 && x.k.w1<=x.k.w0*0.7).sort((a,b)=>(a.k.w1/a.k.w0)-(b.k.w1/b.k.w0));
   SYNC_SOURCES.forEach(s=>{ const log=homeSyncLogs[s.ch], k=syncState(log); if(!k || k.ok) return;
     ins.push({lvl:'high', tab:'home', t:`⚠ Загрузка ${s.label} по API: ${k.keyOnly&&!k.stale?'истекает ключ':k.errs.length?'ошибка':'давно не приходила'}`, d: k.errs.length ? k.errs.join('; ') : `Последняя загрузка — ${syncWhen(log.finished||log.at)||'неизвестно когда'}. Данные могут быть устаревшими`}); });
   apiStaleCh.forEach(c=>{ const lbl=STOCK_CHANNELS.find(s=>s.ch===c).label, at=stockApiAtText(c); ins.push({lvl:'mid', tab:'stock', t:`⚠ Остатки ${lbl} устарели (больше суток)`, d: at ? `Загрузка по API последний раз обновила остаток ${at}` : 'Загрузка по API ещё не присылала остаток'}); });
@@ -5752,13 +5757,13 @@ async function renderHomeTab(){
 
   // --- требуют внимания
   // реклама без заказов: за 7 дней расход от 500 ₽, заказов 0
-  const adNoOrders=perProduct.filter(x=>x.k.fresh && x.k.w1===0 && x.k.ad1>=ANOMALY_MIN.adRub).sort((a,b)=>b.k.ad1-a.k.ad1);
+  const adNoOrders=perProduct.filter(x=>x.k.fresh && x.k.days>=DC_AD_MIN_DAYS && x.k.w1===0 && x.k.ad1>=ANOMALY_MIN.adRub).sort((a,b)=>b.k.ad1-a.k.ad1);
   // отстают от плана: прогноз Run-rate по строке плана (товар или группа плана) меньше 85% плана месяца
   const planLag=[];
   { const byKey={}; active.forEach(p=>{ (byKey[planKeyFor(p)]=byKey[planKeyFor(p)]||[]).push(p); });
     for(const [k,ps] of Object.entries(byKey)){
       const plan=+((planByKey[k]||{})[month]||{}).planRub||0; if(!(plan>0)) continue;
-      let fact=0, fc=0; ps.forEach(p=>{ const dm=dmById[p.id], u=sumDays(dm,curFrom,today,'orders'); fact+=sumDays(dm,curFrom,today,'ordersRub'); fc+=(u/dayN)*dim*(p.currentPriceLK||0); });
+      let fact=0, fc=0; ps.forEach(p=>{ const dm=dmById[p.id], u=sumDays(dm,curFrom,curTo,'orders'); fact+=sumDays(dm,curFrom,curTo,'ordersRub'); fc+=(u/dayN)*dim*(p.currentPriceLK||0); });
       const pct=fc/plan*100; if(pct<85) planLag.push({ps, name:ps[0].planGroup||ps[0].name, plan, fact, pct});
     }
     planLag.sort((a,b)=>a.pct-b.pct); }
@@ -5852,7 +5857,7 @@ async function renderHomeTab(){
   const attList=(items, lbl)=> !items.length ? att(0, lbl, 'home') : `<details class="hm-attd"><summary class="hm-att"><span>${lbl}</span><span class="hm-attv"><b class="neg">${items.length}</b><i class="hm-chev"></i></span></summary><div class="hm-attl">${items.map(it=>`<a data-go="${it.go}" data-pid="${it.pid}"><span class="hm-attb">${it.badge}</span><span class="hm-attn"><span>${hmEsc(it.name)}</span><small>${it.r}</small></span></a>`).join('')}</div></details>`;
   const pItem=(x, go, r)=>({pid:x.p.id, go, badge:mpBadges([x.p]), name:x.p.name, r});
   const fallItems=fallList.map(x=>pItem(x,'daily',`за 7 дн. ${fmt(x.k.w1)} шт против ${fmt(x.k.w0)} шт · <b class="neg">${fmt1((x.k.w1-x.k.w0)/x.k.w0*100)}%</b>`));
-  const adItems=adNoOrders.map(x=>pItem(x,'daily',`расход за 7 дн. <b class="neg">${fmt(x.k.ad1)} ₽</b> · заказов 0`));
+  const adItems=adNoOrders.map(x=>pItem(x,'daily',`расход за ${x.k.days===7?'7 дн.':x.k.days+' заполн. дн. из 7'} <b class="neg">${fmt(x.k.ad1)} ₽</b> · заказов 0`));
   const drrItems=highDrrProducts.map(x=>pItem(x,'daily',`ДРР <b class="neg">${fmt1(x.ad/x.rub*100)}%</b> · расход ${fmt(x.ad)} ₽`));
   const planItems=planLag.map(g=>({pid:g.ps[0].id, go:'plan', badge:mpBadges(g.ps), name:g.name, r:`прогноз <b class="neg">${fmt1(g.pct)}%</b> плана · факт ${fmt(g.fact)} из ${fmt(g.plan)} ₽`}));
   const stockItems=lowStock.map(r=>({pid:'', go:'stock', badge:`<span class="badge ${r.ch}">${MP_LABEL[r.ch]}</span>`, name:r.name, r:`хватит на <b class="neg">${fmt1(r.days)} дн.</b> · остаток ${fmt(r.stock)} шт`}));
@@ -6231,9 +6236,14 @@ const ASK_CALC={
   // 1. Почему изменились заказы: заказы = показы × CTR × клик→корзина × корзина→заказ — вклад каждого множителя
   async orders(p){
     const dm=await getDailyMap(p.id), P=askPeriod(askState.days, dm), oz=p.mp==='ozon';
-    const a=askAgg(dm,P.from,P.to,oz), b=askAgg(dm,P.pFrom,P.pTo,oz);
+    let a=askAgg(dm,P.from,P.to,oz), b=askAgg(dm,P.pFrom,P.pTo,oz);
     const title=`Почему изменились заказы — ${askPLabel(p)}`;
     if(a.days===0||b.days===0) return {title, lead:'Недостаточно заполненных дней для сравнения.', html:''};
+    // в периодах заполнено разное число дней — суммы сравнивать нельзя, сравниваем в среднем за день (проверка пропусков 16.12.2026).
+    // Доли (CTR, конверсии) от этого не меняются; средняя цена заказа — тоже
+    const perDay=a.days!==b.days;
+    if(perDay){ const pd=x=>({...x, base:x.base/x.days, impr:x.impr/x.days, orders:x.orders/x.days, rub:x.rub/x.days}); a=pd(a); b=pd(b); }
+    const fq=v=>perDay ? fmt1(v) : fmt(v), unit=perDay ? ' шт/день' : ' шт';
     const dO=askPct(a.orders,b.orders), dR=askPct(a.rub,b.rub);
     const parts=[['Показы',a.base,b.base,'impr'],['CTR',a.ctr,b.ctr,'ctr'],['Клик→корзина',a.cr1,b.cr1,'cr1'],['Корзина→заказ',a.cr2,b.cr2,'cr2']];
     // вклад в логарифмах: ln(О1/О0) = Σ ln(множитель1/множитель0)
@@ -6245,28 +6255,29 @@ const ASK_CALC={
       cr2:'цену в корзине, сроки и стоимость доставки, наличие на складе МП, способы оплаты'};
     let lead;
     if(b.orders===0 && a.orders===0) lead='Заказов не было ни в одном из периодов.';
-    else if(!valid.length || a.orders===0 || b.orders===0) lead=`Заказы: ${fmt(b.orders)} → ${fmt(a.orders)} шт. Разложить на причины нельзя — в одном из периодов нет кликов, корзин или заказов.`;
+    else if(!valid.length || a.orders===0 || b.orders===0) lead=`Заказы${perDay?' в день':''}: ${fq(b.orders)} → ${fq(a.orders)}${unit}. Разложить на причины нельзя — в одном из периодов нет кликов, корзин или заказов.`;
     else {
       const total=Math.log(a.orders/b.orders);
       const main=valid.slice().sort((x,y)=> total<0 ? x.v-y.v : y.v-x.v)[0];
       const dir = a.orders<b.orders ? 'упали' : a.orders>b.orders ? 'выросли' : 'не изменились';
-      lead = a.orders===b.orders ? `Заказы не изменились: ${fmt(a.orders)} шт.` :
-        `Заказы ${dir} на ${fmt1(Math.abs(dO))}% (${fmt(b.orders)} → ${fmt(a.orders)} шт). Главная причина — <b>${main.n.toLowerCase()}</b>.` +
+      lead = a.orders===b.orders ? `Заказы${perDay?' в день':''} не изменились: ${fq(a.orders)}${unit}.` :
+        `Заказы${perDay?' в день':''} ${dir} на ${fmt1(Math.abs(dO))}% (${fq(b.orders)} → ${fq(a.orders)}${unit}). Главная причина — <b>${main.n.toLowerCase()}</b>.` +
         (a.orders<b.orders ? ` Проверьте ${tips[main.k]}.` : '');
     }
     const rows=[
-      ['Показы'+(oz && a.base!==a.impr?' (уник. посетители)':''), fmt(b.base), fmt(a.base), `<span class="${askCls(askPct(a.base,b.base))}">${askSgn(askPct(a.base,b.base))}%</span>`],
+      ['Показы'+(oz && a.base!==a.impr?' (уник. посетители)':'')+(perDay?' в день':''), fq(b.base), fq(a.base), `<span class="${askCls(askPct(a.base,b.base))}">${askSgn(askPct(a.base,b.base))}%</span>`],
       ['CTR', b.ctr!==null?fmt1(b.ctr)+'%':'—', a.ctr!==null?fmt1(a.ctr)+'%':'—', `<span class="${askCls(askPct(a.ctr,b.ctr))}">${askSgn(askPct(a.ctr,b.ctr))}%</span>`],
       ['Клик→корзина', b.cr1!==null?fmt1(b.cr1)+'%':'—', a.cr1!==null?fmt1(a.cr1)+'%':'—', `<span class="${askCls(askPct(a.cr1,b.cr1))}">${askSgn(askPct(a.cr1,b.cr1))}%</span>`],
       ['Корзина→заказ', b.cr2!==null?fmt1(b.cr2)+'%':'—', a.cr2!==null?fmt1(a.cr2)+'%':'—', `<span class="${askCls(askPct(a.cr2,b.cr2))}">${askSgn(askPct(a.cr2,b.cr2))}%</span>`],
-      ['<b>Заказы, шт</b>', fmt(b.orders), fmt(a.orders), `<span class="${askCls(dO)}">${askSgn(dO)}%</span>`],
+      [perDay?'<b>Заказы, шт/день</b>':'<b>Заказы, шт</b>', fq(b.orders), fq(a.orders), `<span class="${askCls(dO)}">${askSgn(dO)}%</span>`],
       ['Средняя цена заказа', b.price?fmt(b.price)+' ₽':'—', a.price?fmt(a.price)+' ₽':'—', `${askSgn(askPct(a.price,b.price))}%`],
-      ['<b>Заказано, ₽</b>', fmt(b.rub)+' ₽', fmt(a.rub)+' ₽', `<span class="${askCls(dR)}">${askSgn(dR)}%</span>`],
+      [perDay?'<b>Заказано, ₽/день</b>':'<b>Заказано, ₽</b>', fmt(b.rub)+' ₽', fmt(a.rub)+' ₽', `<span class="${askCls(dR)}">${askSgn(dR)}%</span>`],
     ];
     const contribHtml = valid.length && a.orders>0 && b.orders>0 && a.orders!==b.orders ? `<div class="ask-note">Вклад в изменение заказов: ${contrib.map(c=>`${c.n} ${c.v===null?'—':askSgn((Math.exp(c.v)-1)*100)+'%'}`).join(' · ')}. Заказы = показы × CTR × клик→корзина × корзина→заказ, поэтому самый сильно изменившийся множитель и есть главная причина.</div>` : '';
     const startS = a.orders<b.orders ? findDropStart(dm, P.pFrom, P.to) : null;   // «с какого дня началось» (27.11.2026)
     const startHtml = startS ? `<div class="ask-note"><b>С какого дня началось:</b> ${hmEsc(dropStartText(startS))}</div>` : '';
-    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>${askTable(['', 'Было', 'Стало', 'Изменение'], rows)}${startHtml}${contribHtml}`, links:[['daily','Ежедневные данные',p.id],['funnel','Воронка и точки роста',p.id]]};
+    const daysNote = perDay ? `<div class="ask-note">Заполнено дней: ${b.days} до и ${a.days} после — поэтому показы, заказы и сумма сравниваются в среднем за день.</div>` : '';
+    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>${askTable(['', 'Было', 'Стало', 'Изменение'], rows)}${daysNote}${startHtml}${contribHtml}`, links:[['daily','Ежедневные данные',p.id],['funnel','Воронка и точки роста',p.id]]};
   },
   // 2. Как изменение цены повлияло: последняя смена цены в ЛК за 60 дней, 7 дней до против 7 дней после
   async price(p, opt={}){
@@ -7485,8 +7496,9 @@ async function computeDecisions(){
   const out=[];
   const win=p=>{ // 7 дней по последний заполненный день карточки против 7 дней перед ними
     const dm=dms[p.id], P=askPeriod(7, dm), ok=d=>dm[d] && !dm[d].draft, oz=p.mp==='ozon';
-    return {P, full:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.to,i))), fresh:ok(P.to) && P.to>=dateMinusDays(today,5),
-      a:askAgg(dm,P.from,P.to,oz), b:askAgg(dm,P.pFrom,P.pTo,oz)};
+    // pfull — прошлая неделя тоже заполнена целиком: иначе её сумма занижена и сравнение врёт (проверка пропусков 16.12.2026)
+    return {P, full:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.to,i))), pfull:[0,1,2,3,4,5,6].every(i=>ok(dateMinusDays(P.pTo,i))),
+      fresh:ok(P.to) && P.to>=dateMinusDays(today,5), a:askAgg(dm,P.from,P.to,oz), b:askAgg(dm,P.pFrom,P.pTo,oz)};
   };
   const W={}; prods.forEach(p=>{ W[p.id]=win(p); });
   // скорость продаж карточек, шт/день: 14 дней по последний заполненный день каждой карточки (ЯМ приходит с задержкой)
@@ -7525,7 +7537,7 @@ async function computeDecisions(){
     const r=stockComp.find(c=>(c.members||[]).some(m=>m.id===p.id)); if(!r || !(r.stockFilled||{})[p.mp]) return null; return r.stockByCh[p.mp]; }catch(e){ return null; } };
   const SIG=15;   // значимое изменение этапа, %
   for(const p of prods){
-    const w=W[p.id]; if(!w.full || !w.fresh) continue;
+    const w=W[p.id]; if(!w.full || !w.pfull || !w.fresh) continue;
     const {a,b}=w;
     const sea=seaOf([p]), exp = sea ? seaAvg(sea,w.P.from,w.P.to)/seaAvg(sea,w.P.pFrom,w.P.pTo) : 1; // во сколько раз неделя должна измениться по сезону
     if(b.orders<5 || a.orders>b.orders*exp*(1-dropPct/100)) continue;
@@ -7554,26 +7566,28 @@ async function computeDecisions(){
   for(const p of prods){
     const w=W[p.id]; if(!w.fresh) continue;
     const {a,b}=w;
+    if(a.days<DC_AD_MIN_DAYS) continue;   // мало заполненных дней — «за 7 дней» было бы неправдой (16.12.2026)
+    const per=a.days===7 ? 'За 7 дней' : `За ${a.days} заполненных дн. из 7`;
     if(a.ad>=ANOMALY_MIN.adRub && a.orders===0){
       out.push({key:'adnone:'+p.id, area:'ads', urg:'high', pid:p.id, ask:'ads',
         title:`Отключить неэффективную рекламу: ${plbl(p)}`,
-        situation:`За 7 дней (по ${fmtRuDate(w.P.to).slice(0,5)}) на рекламу потрачено ${fmt(a.ad)} ₽, заказов — 0.`,
+        situation:`${per} (по ${fmtRuDate(w.P.to).slice(0,5)}) на рекламу потрачено ${fmt(a.ad)} ₽, заказов — 0.`,
         why:'Реклама приводит показы и клики, но не заказы — деньги уходят впустую.',
         steps:['Приостановить или снизить ставки','Проверить карточку','Проверить запросы и добавить минус-слова','Проверить остатки','Перезапустить после правок'],
-        effect:Math.round(a.ad*30/7), dueDays:1, metric:'Расход без заказов — 0 ₽ за 7 дней'});
+        effect:Math.round(a.ad*30/a.days), dueDays:1, metric:'Расход без заказов — 0 ₽ за 7 дней'});
       continue;
     }
     if(a.ad>=ANOMALY_MIN.adRub && a.rub>0 && drrOver(a.drr)){
       const over=a.ad-a.rub*lim/100;
       out.push({key:'drr:'+p.id, area:'ads', urg: a.drr>lim*1.5?'high':'mid', pid:p.id, ask:'ads',
         title:`Оптимизировать рекламу: ${plbl(p)}`,
-        situation:`За 7 дней (по ${fmtRuDate(w.P.to).slice(0,5)}) ДРР ${fmt1(a.drr)}% при пределе ${fmt1(lim)}%: реклама ${fmt(a.ad)} ₽ на заказы ${fmt(a.rub)} ₽.`,
+        situation:`${per} (по ${fmtRuDate(w.P.to).slice(0,5)}) ДРР ${fmt1(a.drr)}% при пределе ${fmt1(lim)}%: реклама ${fmt(a.ad)} ₽ на заказы ${fmt(a.rub)} ₽.`,
         why:`Сверх предела потрачено ${fmt(over)} ₽ за неделю.`,
         steps:[`Проанализировать текущие РК: снизить ставки в дорогих кампаниях, отключить неэффективные запросы, перезапустить РК с лимитом ставки и ДРР ≤ ${fmt1(lim)}%`,'Перенести бюджет в кампании с лучшей конверсией','Через 7 дней проверить ДРР'],
         effect:Math.round(over*30/7), dueDays:2, metric:`ДРР за 7 дней — не выше ${fmt1(lim)}%`});
       continue;
     }
-    if(a.ad>=ANOMALY_MIN.adRub && a.drr!==null && b.drr!==null && b.drr>0 && a.drr>=b.drr*(1+growthPct/100)){
+    if(a.ad>=ANOMALY_MIN.adRub && b.days>=DC_AD_MIN_DAYS && a.drr!==null && b.drr!==null && b.drr>0 && a.drr>=b.drr*(1+growthPct/100)){
       const extra=a.ad-a.rub*b.drr/100;
       out.push({key:'drrup:'+p.id, area:'ads', urg:'mid', pid:p.id, ask:'ads',
         title:`Проверить рост ДРР: ${plbl(p)}`,
