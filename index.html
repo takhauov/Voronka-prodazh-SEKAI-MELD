@@ -123,6 +123,7 @@
   nav#tabs a.tab[data-tab="distrib"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M1%206h13v10H1zM14%2010h4l3%203v3h-7%27%2F%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2718%27%20r%3D%272%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="decisions"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%22M13%202L4%2014h7l-1%208%209-12h-7z%22%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="tasks"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%208l1.5%201.5L12%207M8%2014l1.5%201.5L12%2013M14%208.5h3M14%2014.5h3%22%2F%3E%3C%2Fsvg%3E");}
+  nav#tabs a.tab[data-tab="radar"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274.5%27%2F%3E%3Cpath%20d%3D%27M12%2012l6-6%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="products"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20.6%2013.4l-7.2%207.2a2%202%200%200%201-2.8%200L3%2013V3h10l7.6%207.6a2%202%200%200%201%200%202.8z%27%2F%3E%3Ccircle%20cx%3D%277.5%27%20cy%3D%277.5%27%20r%3D%271.5%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="help"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27M9.5%209a2.5%202.5%200%201%201%203.5%202.3c-.6.3-1%20.9-1%201.6V14M12%2017h.01%27%2F%3E%3C%2Fsvg%3E");}
 
@@ -617,6 +618,69 @@
   .cal-row .grow{flex:1;min-width:0;overflow-wrap:anywhere;}
   .cal-row .btn{padding:4px 10px;min-height:28px;font-size:12px;}
   .cal-row.click{cursor:pointer;} .cal-row.click:hover .grow b{color:var(--blue);}
+  /* радар карточек (21.12.2026): полоса инфоповода в календаре «Задач» и вкладка «Радар карточек» */
+  .cal-r{font-size:12px;line-height:16px;height:16px;padding:0 6px;margin:0 -6px 3px;background:rgba(20,184,166,.18);color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cal-r.st{margin-left:0;border-top-left-radius:6px;border-bottom-left-radius:6px;}
+  .cal-r.en{margin-right:0;border-top-right-radius:6px;border-bottom-right-radius:6px;}
+  :root:not([data-theme="light"]) .cal-r{background:rgba(20,184,166,.36);}
+  .cal-r.gap, :root:not([data-theme="light"]) .cal-r.gap{background:none;}
+  #tab-radar .segmented{flex:none;grid-column:1/-1;}   /* на телефоне фильтры — сетка в две колонки: переключатель недель — во всю ширину */
+  .rd-occ{padding:14px 16px;margin-bottom:12px;}
+  .rd-oh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .rd-oh h3{margin:0 0 2px;font-size:16px;} .rd-oh .grow{flex:1;min-width:220px;}
+  .rd-oh .btn{padding:5px 12px;min-height:30px;font-size:12.5px;}
+  .rd-nn{font-size:12px;background:rgba(139,92,246,.16);border-radius:10px;padding:1px 8px;}
+  .rd-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1.4fr) 90px 110px;gap:12px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:13px;cursor:pointer;}
+  .rd-row:hover{background:var(--row-hl);} .rd-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+  .rd-row.rd-head{cursor:default;font-size:11.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;border-top:none;padding-top:2px;}
+  .rd-row.rd-head:hover{background:none;}
+  .rd-dim{opacity:.6;}
+  .rd-st{display:inline-block;font-size:12px;border-radius:12px;padding:2px 9px;white-space:nowrap;color:var(--tx);}
+  .rd-st-new{background:rgba(139,92,246,.16);} .rd-st-accepted{background:var(--info-bg);} .rd-st-work{background:var(--warn-bg);} .rd-st-published{background:var(--pos-bg);} .rd-st-rejected{background:var(--row-alt);color:var(--tx3);}
+  :root:not([data-theme="light"]) .rd-st-new, :root:not([data-theme="light"]) .rd-nn{background:rgba(139,92,246,.42);}
+  .rd-set{padding:12px 16px;margin-bottom:12px;} .rd-set summary{cursor:pointer;font-weight:600;}
+  .rd-rules{margin-top:8px;}
+  .rd-rule{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 172px 130px 104px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13px;}
+  .rd-rule.off{opacity:.55;} .rd-rule select{width:100%;}
+  .rd-rule .btn,.rd-prof .btn,.rd-sbar .btn{padding:4px 10px;min-height:28px;font-size:12px;}
+  .rd-rd{min-width:0;} .rd-ra{text-align:right;}
+  .rd-sz{display:inline-flex;align-items:center;gap:2px;height:44px;vertical-align:middle;} .rd-sz i{display:block;width:6px;border-radius:2px;align-self:flex-end;margin-bottom:22px;background:var(--green,#16a34a);opacity:.75;}
+  .rd-sz i.dn{align-self:flex-start;margin:22px 0 0;background:var(--tx3,#94a3b8);opacity:.6;} .rd-sz i.now{opacity:1;outline:1px solid var(--tx1,#111);outline-offset:1px;}
+  .season-mps{white-space:normal;overflow-wrap:anywhere;max-width:100%;margin-top:10px;padding:8px 12px;border-left:3px solid var(--green,#16a34a);background:var(--row-alt);border-radius:6px;font-size:13px;display:grid;gap:3px;}
+  .rd-szw{display:inline-flex;align-items:center;gap:8px;} .rd-soon{border-left:3px solid var(--green,#16a34a);padding:10px 14px;margin:0 0 12px;display:grid;gap:3px;}
+  .rd-prof{display:grid;grid-template-columns:minmax(0,300px) 240px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13px;}
+  .rd-prof select{width:100%;}
+  .rd-sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px;}
+  /* значки площадок и приоритет «столбиками» (замечание Ольги 21.12.2026) */
+  .mpi{display:inline-block;flex:none;width:22px;height:22px;border-radius:6px;color:#fff;vertical-align:middle;overflow:hidden;}
+  .mpi svg{display:block;width:100%;height:100%;} .mpi text{fill:currentColor;font-family:var(--font-body);font-weight:800;}
+  .mpi-wb{background:linear-gradient(135deg,#e5148f,#8a1fd0);} .mpi-ozon{background:#005bff;} .mpi-ym{background:#ffcc00;color:#111;}
+  .mpi.mpi-s{width:17px;height:17px;border-radius:5px;}
+  .mpi-l{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .rd-dates input,.rd-rule select{height:34px;min-height:34px;box-sizing:border-box;padding:4px 8px;font-size:13px;}
+  .rd-dates input{width:66px;}
+  .rd-mps{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;} .rd-mps .muted{margin-left:4px;}
+  .hint .rd-mps{display:inline-flex;margin:0 2px;vertical-align:middle;}
+  .rd-prio{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;color:var(--tx);}
+  .rd-prio svg rect{fill:currentColor;} .rd-prio svg rect.off{fill:var(--line);}
+  .rd-prio-high svg{color:var(--neg);} .rd-prio-mid svg{color:var(--warn);} .rd-prio-low svg{color:var(--pos);}
+  .rd-hl{display:flex;align-items:flex-start;gap:6px;margin:2px 0;} .rd-hl .mpi{margin-top:1px;}
+  .rd-cs{display:flex;gap:6px;margin-top:5px;}
+  .rd-c{position:relative;display:inline-flex;}
+  .rd-c::after{content:"";position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;border:2px solid var(--card);background:var(--tx3);}
+  .rd-c-work::after{background:var(--warn);} .rd-c-published::after{background:var(--pos);}
+  .rd-tr .rd-c{width:0;margin-right:6px;} .rd-tr .rd-c::after{position:static;display:inline-block;border:none;}
+  .rd-tl{display:grid;gap:6px;} .rd-tr{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
+  .rd-acc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .rd-accl{display:flex;align-items:center;gap:8px;margin:4px 0;}
+  .rd-gpt{border-left:3px solid var(--green, #2e9e5b);background:var(--row-alt);border-radius:6px;padding:8px 10px;margin:0 0 10px;} .rd-gd summary{cursor:pointer;margin-top:6px;} .rd-gcr{border-top:1px solid var(--line);padding:6px 0;} .rd-prompt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:4px;max-height:160px;overflow:auto;font-size:12px;} .rd-act{display:inline-block;border:1px solid currentColor;border-radius:10px;padding:0 6px;font-size:11px;line-height:16px;} .rd-gpts{margin:0 0 8px;} .rd-kb{margin-top:4px;} .rd-set>summary .muted{font-weight:400;} .rd-kb ul{margin:4px 0 0;padding-left:18px;} .rd-gerr ul{margin:4px 0 0;padding-left:18px;} .btn.sm-btn{padding:1px 8px;font-size:12px;min-height:0;line-height:18px;}
+  .rd-konk{border-left:3px solid var(--blue);background:var(--row-alt);border-radius:6px;padding:8px 10px;margin:0 0 10px;} .rd-konk-t{white-space:pre-line;margin-top:4px;color:var(--tx2);}
+  .rd-pick{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px;display:grid;gap:2px;}
+  .rd-hints{margin:0 0 6px;}
+  .rd-aida{margin:4px 0 8px;font-size:13px;} .rd-aida summary{cursor:pointer;color:var(--tx2);}
+  @media (max-width:820px){ .rd-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .rd-row.rd-head{display:none;} .rd-h{grid-column:1/-1;}
+    .rd-rule{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;} .rd-rn,.rd-rd{grid-column:1/-1;} .rd-dates{grid-column:1/-1;} .rd-ra{text-align:left;}
+    .rd-prof{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;} .rd-prof>b{grid-column:1/-1;} }
   .tk-col{background:var(--tk-col-bg);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-height:220px;transition:border-color .15s;}
   .tk-col.over{border-color:var(--blue);box-shadow:var(--glow);}
   .tk-col h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx2);display:flex;align-items:center;gap:8px;}
@@ -983,6 +1047,7 @@
     <a class="tab" href="#distrib" data-tab="distrib">Распределение товара</a>
     <a class="tab" href="#decisions" data-tab="decisions">Центр решений</a>
     <a class="tab" href="#tasks" data-tab="tasks">Задачи</a>
+    <a class="tab" href="#radar" data-tab="radar">Радар карточек</a>
     <a class="tab" href="#settings" data-tab="settings">Настройки</a>
     <a class="tab" href="#help" data-tab="help">Справка</a>
   </nav>
@@ -1014,6 +1079,11 @@
   <div id="tab-tasks" class="tabpane" style="display:none;">
     <div class="pg-top"><div><h1>Задачи</h1><div class="sub">Общие для всей команды</div></div><button class="btn" id="tkNewBtn">+ Новая задача</button></div>
     <div id="tasksBody"><div class="panel"><div class="empty">Загрузка…</div></div></div>
+  </div>
+
+  <div id="tab-radar" class="tabpane" style="display:none;">
+    <div class="pg-top"><div><h1>Радар карточек</h1><div class="sub">Инфоповоды и идеи обновления карточек на 2–6 недель</div></div><button class="btn secondary" id="rdNewEv">+ Событие</button><button class="btn" id="rdNewIdea" style="margin-left:0;">+ Идея</button></div>
+    <div id="radarBody"><div class="panel"><div class="empty">Загрузка…</div></div></div>
   </div>
 
   <div id="tab-plan" class="tabpane" style="display:none;">
@@ -1287,7 +1357,7 @@
   <div id="tab-help" class="tabpane" style="display:none;">
     <div class="help-bar"><span class="help-acts"><button type="button" class="btn secondary" data-helpall="1">Развернуть все</button><button type="button" class="btn secondary" data-helpall="0">Свернуть все</button></span></div>
     <details class="panel help-sec"><summary><h2>Главная</h2></summary><div class="help-body">
-      <p>Сводка по всем товарам и площадкам. <b>Период</b> — с 1-го числа текущего месяца по сегодня, <b>сравнение</b> — с теми же днями прошлого месяца (например, 1–15 октября к 1–15 сентября).</p>
+      <p>Сводка по всем товарам и площадкам. <b>Период</b> — с 1-го числа текущего месяца по вчера (сегодняшний день ещё не закончился), <b>сравнение</b> — с теми же днями прошлого месяца (например, 1–15 октября к 1–15 сентября). 1-го числа — по сегодня.</p>
       <p><b>Показатели вверху:</b> «Заказано, ₽» и «Заказано, шт» — сумма заказов за период; «ДРР» — расход на рекламу ÷ заказано ₽; «Выполнение плана месяца» — заказано ₽ по товарам, у которых есть план на этот месяц, ÷ план ₽ (как на «План и факт»); продажи товаров без плана в выполнение не входят. Стрелка — изменение к прошлому месяцу (у ДРР рост считается плохим). Мини-график — последние 14 дней по вчера; у плана — выполнение плана дня (заказы дня ÷ план месяца ÷ дней в месяце).</p>
       <p><b>План месяца</b> — факт по товарам с планом, план и полоса выполнения; ниже серым — продажи товаров без плана на этот месяц (в выполнение, прогноз и «Нужно в день» не входят). Вертикальная черта показывает, где нужно быть сегодня при ровном темпе. Прогноз на конец месяца считается как Run-rate на «План и факт» (факт шт в день × дней в месяце × текущая цена). «Нужно в день» — сколько осталось до плана, делённое на оставшиеся дни.</p>
       <p><b>По площадкам</b> — заказано ₽, ДРР и выполнение плана площадки. Цвет полосы — темп: зелёный — идём по плану или быстрее, жёлтый — 85–99% нужного темпа, красный — меньше 85%.</p>
@@ -1300,7 +1370,7 @@
       <p><b>Площадки вверху</b> (WB, Ozon, Я.Маркет) — статус загрузки данных по API: зелёная точка — последняя загрузка прошла без ошибок и не старше суток (в подсказке — время), красная — ошибка загрузки (например, кабинет не ответил) или загрузка давно не приходила (данные могут быть устаревшими; такое же предупреждение — в «Подсказках»), жёлтая — площадка ещё не подключена, данные вносятся вручную. Нажмите на площадку — откроется подробно: что загружено по каждому кабинету, остатки, поставки и склад, замечания (например, SKU, не привязанный в «Склад → Справочник»). Руководителю в этом окне доступна кнопка «Обновить сейчас» — загрузка запустится сразу (1–3 минуты, не чаще раза в 10 минут), Главная обновится сама. Сейчас подключены Ozon (загрузка каждый день в 06:00 МСК), Яндекс Маркет (в 06:30 МСК; «Обновить сейчас» у ЯМ может идти до 5 минут — Маркет отдаёт отчёты с очередью; если Маркет отвечает «лимит запросов» — ключ ЯМ общий с РНП и чат-ботами, — загрузка ждёт, сколько скажет Маркет, до часа, а отчёт ждёт до 25 минут, поэтому в такие дни загрузка может идти дольше; с 30.10.2026) и WB (в 07:00 МСК, с 29.10.2026 — кабинет SEKAI, с 30.10.2026 — и MELD; «Обновить сейчас» — до 5 минут). Срок ключа API показывается для Ozon и WB; у ключей Яндекс Маркета срока нет.</p>
       <p><b>Поиск</b> — по названиям товаров (открывает товар в «Ежедневных данных») и вкладок. <b>Задачи</b> — в поиске находятся открытые задачи по названию; кнопка «Задача» в быстрых действиях открывает новую задачу.</p>
       <p><b>Спросить</b> — помощник с готовыми вопросами. Ответы считаются формулами по «Ежедневным данным» и плану. Открывается кнопкой «Спросить» в быстрых действиях на «Главной» или кнопкой «Спросить» в последнем столбце строки товара в «Аналитике и рекламе» (тогда товар уже выбран). Показывается один, текущий ответ: при смене вопроса, товара, периода или площадки он обновляется; история ответов не хранится.</p>
-      <p><b>По товару</b> (товар выбирается поиском по названию или из «Недавних»): «Почему изменились заказы» — заказы = показы × CTR × клик→корзина × корзина→заказ, помощник показывает, какой множитель изменился сильнее всего; «Как изменение цены повлияло на продажи» — последняя смена цены в ЛК от 1% за 60 дней, средние за день 7 дней до и после; «Что с СПП» — скидка площадки (1 − цена для покупателя ÷ цена в ЛК), её скачки от 3 п.п. и заказы; «Где карточка теряет покупателей» — этапы воронки против «Порогов» товара; «Что дали последние изменения карточки» — записи «Тип изменения» и «Комментарий» за 60 дней и что стало с главной метрикой и заказами.</p>
+      <p><b>По товару</b> (товар выбирается поиском по названию или из «Недавних»): «Почему изменились заказы» — заказы = показы × CTR × клик→корзина × корзина→заказ, помощник показывает, какой множитель изменился сильнее всего; «Как изменение цены повлияло на продажи» — последняя смена цены в ЛК от 1% за 60 дней, средние за день 7 дней до и после; «Что с СПП» — скидка площадки (1 − цена для покупателя ÷ цена в ЛК), её скачки от 3 п.п. и заказы; «Где карточка теряет покупателей» — этапы воронки против «Порогов» товара; «Что дали последние изменения карточки» — записи «Тип изменения» и «Комментарий» за 60 дней и что стало с главной метрикой и заказами. В «Почему изменились заказы»: если в двух периодах заполнено разное число дней, показы, заказы и сумма сравниваются в среднем за день — под таблицей написано, сколько дней заполнено в каждом периоде.</p>
       <p><b>Общие</b> (с выбором площадки): «Что проверить в первую очередь» — карточки по сумме потерь (недобор заказов к прошлому периоду + реклама сверх предела ДРР) и тревожным аномалиям; «Успеваем ли по плану» — прогноз Run-rate и кто сильнее всего отстаёт от ровного темпа; «Где реклама неэффективна» — ДРР выше предела или расход без заказов и сколько потрачено сверх предела; «Лидеры роста и падения» — по изменению заказано ₽. Сравнение — выбранные 7/14/28 дней против такого же периода перед ними; у каждой карточки период заканчивается на её последнем заполненном дне, чтобы незаполненные дни не выглядели падением. В вопросе про цену по умолчанию берётся последняя смена, после которой прошло хотя бы 3 заполненных дня (более свежие — кнопками). «Просроченные задачи» — список задач с прошедшим сроком, кто исполнитель и на сколько дней просрочено. «Что с остатками» — скоро (вместе с остатками из API).</p>
     </div></details>
     <details class="panel help-sec"><summary><h2>План и факт</h2></summary><div class="help-body">
@@ -1383,8 +1453,8 @@
       <p>Решения строятся <b>правилами</b> по данным Воронки (без ИИ) при каждом открытии вкладки и по кнопке «Пересчитать сейчас». В каждом: направление, срочность («Срочно» / «Важно»), действие, ситуация с цифрами, почему, шаги, оценка эффекта в ₽ в месяц, срок и как проверить результат.</p>
       <p><b>Кто принимает решения.</b> Принимать, откладывать, отклонять и привязывать решения к задачам может только руководитель. Сотрудники видят решения и надпись «Решение принимает руководитель», а задачи им назначает руководитель, принимая решение.</p>
       <p><b>Правила</b> (пороги — в «Настройках»):</p>
-      <p><b>Найти и устранить причину падения заказов</b> — количество заказов у карточки за 7 дней (по последний заполненный день) меньше, чем неделей раньше на значение порога «Падение заказов, %» и больше; если у карточки заполнена сезонность, сравнение идёт с ожидаемым по сезону: например, если по сезону неделя должна быть на 20% слабее, решение появится, только если заказов меньше этого ожидания ещё на «Падение заказов» %; подзадачи подбираются по этапу, который просел сильнее всего: показы, CTR, конверсия в корзину или в заказ.</p>
-      <p><b>Отключить неэффективную рекламу</b> — за 7 дней реклама от 500 ₽ и ни одного заказа.</p>
+      <p><b>Найти и устранить причину падения заказов</b> — количество заказов у карточки за 7 дней (по последний заполненный день) меньше, чем неделей раньше на значение порога «Падение заказов, %» и больше; если у карточки заполнена сезонность, сравнение идёт с ожидаемым по сезону: например, если по сезону неделя должна быть на 20% слабее, решение появится, только если заказов меньше этого ожидания ещё на «Падение заказов» %; подзадачи подбираются по этапу, который просел сильнее всего: показы, CTR, конверсия в корзину или в заказ. Сравнение — только если обе недели заполнены целиком: неделя с пропущенными днями дала бы ложное падение или рост.</p>
+      <p><b>Отключить неэффективную рекламу</b> — за 7 дней реклама от 500 ₽ и ни одного заказа. Нужно минимум 5 заполненных дней из 7; если заполнено меньше 7, в описании указано, за сколько дней посчитано. То же правило — для «Оптимизировать рекламу» и «Проверить рост ДРР».</p>
       <p><b>Оптимизировать рекламу</b> — ДРР карточки за 7 дней выше предела.</p>
       <p><b>Проверить рост ДРР</b> — ДРР ещё в пределе, но выросла к прошлой неделе на «Рост ДРР, %» и больше.</p>
       <p><b>Сформировать план продаж</b> — с 1-го числа, пока у какой-то строки плана нет плана на текущий месяц; срок — 10 число; исполнитель — руководитель из «Сотрудников».</p>
@@ -1412,12 +1482,23 @@
       <p><b>Фильтр «Срок».</b> «Просрочено», «Сегодня», «Завтра», «Ближайшие 7 дней» (вместе с просроченными) — только незакрытые задачи; «Без срока» — задачи, где срок не указан. Плашки «на сегодня» и «просрочено» вверху тоже нажимаются и включают этот фильтр; повторное нажатие снимает его. Приоритет выбирается в соседнем фильтре.</p>
       <p><b>Фильтр «Товар».</b> Показывает задачи по товару целиком — по всем его карточкам на WB, Ozon и Я.Маркете, включая дубли (например, «Набор медиум» — это и WB, и Ozon, и обе карточки ЯМ). Карточки считаются одним товаром, если у них одинаковое название (пометка «дубль» не учитывается) или общая «Группа плана». В списке только товары, по которым есть задачи; «Без товара» — задачи, где товар не выбран.</p>
       <p>В меню у «Задач» — число карточек «К выполнению» (у сотрудника из списка — только его), у «Центра решений» — число новых решений. В задаче можно вести <b>подпункты</b> с галочками (добавить — ввести текст и Enter), на карточке видно «Подпункты: 1 из 3». Вверху — счётчики задач «открыто / на сегодня / просрочено» (по задаче целиком, а не по карточкам) и фильтры по исполнителю, приоритету и «Из Центра решений» (задачи, созданные кнопкой «Принять»). На карточке по строкам: исполнитель, приоритет, срок (если сегодня, завтра или просрочено — с пометкой), товар (по названию, площадки в скобках). Задачи «Проверить склад отгрузки FBS WB» создаются с высоким приоритетом. Цвет полоски слева — приоритет: красный — высокий, жёлтый — средний, синий — низкий. Каждая задача хранится отдельно, поэтому сотрудники могут одновременно менять разные задачи. <b>Выполненные задачи удаляются через 30 дней</b> после выполнения.</p>
+      <p><b>Новый товар</b> (задача «Новый товар «…»: добавить в базу знаний и в мониторинг ChatGPT»). Ставится руководителю, когда у товара из «Склад → Справочник» есть карточки, но его нет в базе знаний ботов или на листе «Товары» таблицы ChatGPT. Кнопки в задаче копируют готовые строки: для листа «Товары» и строку «Артикулы» для файла базы знаний. Подпункты отмечаются сами после ночной проверки, задача закрывается сама.</p>
+    </div></details>
+    <details class="panel help-sec"><summary><h2>Радар карточек</h2></summary><div class="help-body">
+      <p>Подсказывает, когда и как обновить обложку или слайд карточки: под повод, под сезон спроса или по советам о конкурентах. Одна идея — на товар целиком, задачи ставятся по площадкам. Сам радар ничего не меняет на площадках.</p>
+      <p><b>Откуда идеи.</b> <b>Идеи ChatGPT</b> — поводы и креативы из таблицы «Календарь актуализации карточек». Их ищет ChatGPT, Воронка читает таблицу 4 раза в день. У идеи есть отметка: «Пора публиковать», «Пора готовить», «Наблюдаем» и т. д. Есть и даты: макет до, публикация с/по, проверить или снять. Строки «Архив» не показываются. <b>Свои поводы и события</b> — руководитель добавляет кнопкой «+ Событие» (разовое) или в «Календаре поводов» внизу вкладки (каждый год). <b>От конкурентов</b> — советы по обложке из отчётов «Аналитики МП». <b>Встроенный календарь поводов</b> выключен, пока таблица ChatGPT обновляется. Если её не обновляли больше 7 дней, встроенные поводы включаются сами — вверху вкладки будет пояснение.</p>
+      <p><b>Подсказки в строке идеи.</b> Остаток, акция, просадка заказов, спрос в нише по MPSTATS («пик сезона», «не сезон»). Блок «Скоро сезон» над списком напоминает обновить обложку заранее.</p>
+      <p><b>Окно идеи.</b> Оффер (3–6 слов) и идея визуала — у идей ChatGPT уже подставлены, их можно поправить. Ниже — креативы ChatGPT по форматам; промт копируется кнопкой «Скопировать». <b>Проверка по базе знаний</b> под оффером: «Цифры сходятся с базой знаний», «Нет в базе знаний: …» или «Похоже на запрет: …». Под ней раскрывается список «Что нельзя писать». Это подсказка: принять идею можно в любом случае.</p>
+      <p><b>Принять → задачи</b> (руководитель) — по задаче на каждую отмеченную площадку. В задаче — повод, оффер, промт, итог проверки и срок. Когда задачу закрыли как выполненную, карточка становится «Опубликована». Если у повода есть срок окончания, исполнителю ставится задача вернуть прежний вариант. «Отклонить» — идея больше не предлагается.</p>
+      <p><b>Эффект.</b> У опубликованной карточки радар сравнивает 7 дней до и 7 дней после публикации: CTR, заказы. Итог виден в строке ещё 8 дней.</p>
+      <p><b>В календаре «Задач»</b> идеи ChatGPT и поводы видны полосами на свои даты (слой «Инфоповоды»).</p>
     </div></details>
     <details class="panel help-sec"><summary><h2>Настройки</h2></summary><div class="help-body">
       <p><b>Сотрудники</b> — список исполнителей задач: имя и почта, под которой сотрудник входит в Воронку. «Счётчик в меню»: «мои | все» — у «Задач» два числа (свои незакрытые | все незакрытые) или «только мои» — одно число, свои задачи. Незакрытые — «К выполнению» и «В работе» вместе. Доску со всеми задачами и фильтром по исполнителю видят все. «Площадки» — WB / Ozon / ЯМ, за которые отвечает сотрудник: задачи из Центра решений по этой площадке назначаются на него. «Руководитель» — галочка, можно нескольким: руководитель может давать доступ, задавать пароли, нажимать «Обновить сейчас» у загрузки по API и только он видит и меняет вкладку «Настройки»; задачи руководителя («Сформировать план продаж», «Пересчитать распределение товара», «Продлить ключ API») назначаются на первого отмеченного в списке. Добавьте строку, впишите имя и почту и нажмите «Сохранить» в этом блоке.</p>
       <p>Кнопка «Выйти» внизу меню выходит сразу из Воронки и РНП (вход у них общий) и открывает стартовую страницу с выбором дашборда. Пороги Центра решений — в «Общих настройках», раздел «Центр решений».</p>
       <p><b>Доступ к дашборду</b> (столбец «Вход» в таблице «Сотрудники»; виден только руководителю, когда дашборд работает на своём сервере) — кто может входить. Пароль задаёт руководитель: «Дать доступ» у сотрудника из списка или «Задать пароль» / «Сменить пароль» — откроется окно с готовым паролем (можно вписать свой, не короче 8 символов, или нажать «Другой»), после сохранения — готовый текст для сотрудника с адресом стартовой страницы (оттуда — Воронка и РНП, пароль общий), почтой и паролем. Пароль показывается один раз; забыл — задайте новый. После смены пароля прежние входы сотрудника закрываются. Статус: «Входит по паролю», «Нет пароля», «Отключён». Роль «Руководитель» — может управлять доступом. «Отключить» закрывает вход сразу на всех устройствах; себя отключить или лишить роли нельзя. Действия сохраняются сразу.</p>
       <p>Одна вкладка для всех настроек: вверху — общие, ниже — добавление товара и список товаров с настройками закупа.</p>
+      <p><b>Сезонность из MPSTATS.</b> В «Товары → Сезонность» под группой товара видна строка со спросом ниши по месяцам (MPSTATS, WB, обновляется раз в месяц). «Подставить из MPSTATS» заполняет поля цифрами, но не сохраняет. Сохраняете вы, прежние цифры при этом запоминаются, и их можно вернуть кнопкой «Вернуть прежние». Для товара без группы есть кнопка «Создать группу «ниша» с цифрами MPSTATS». Группы, которые уже есть, сами не меняются.</p>
       <p><b>Запас мало, дней</b> — порог «товар заканчивается» для «Главной» и «Аналитики» (по умолчанию 14). <b>Предельная ДРР</b> — общая для всех сотрудников (по умолчанию 15%). Используется на «Главной» и для красной подсветки ДРР в «Итого» в «Ежедневных данных». Обе сохраняются кнопкой «Сохранить» в карточке «Общие настройки».</p>
       <p><b>Товары.</b> Список товаров в «Настройках» (отдельной вкладки «Товары» больше нет). Название товара — заголовком, под ним — его карточки на площадках с ценами и кнопками «Переименовать», «Пороги», «Группа плана», «Сезонность», «Скрыть», «Удалить». Товары собираются в строку по «Группе плана» или по одинаковому названию. Скрытые карточки — по кнопке «Показать скрытые». Кнопка «Пороги» у каждого товара, чтобы настроить свои границы нормы для «Точек роста» (по умолчанию: CTR 3%, конверсия в корзину 10%, в заказ 20%, выкуп 80%, отмены 10%), и кнопка «Группа плана» — для товаров, которые продаются с нескольких карточек одновременно (подробнее — в разделе «План и факт» этой справки).</p>
     </div></details>
@@ -1436,6 +1517,17 @@
 
 <script>
 const MP_LABEL={wb:'WB', ozon:'Ozon', ym:'Я.Маркет'};
+/* Значок площадки (решение Ольги 21.12.2026): цветной квадрат с буквами, вместо цветной плашки с названием; название — во всплывающей
+   подсказке. Буквы — текстом в SVG: базовая линия подобрана по высоте заглавных букв шрифта Inter, чтобы надпись стояла ровно по центру. */
+const MP_ICON={wb:['WB',9,14.3,11], ozon:['O',12,15.35,11], ym:['Я',11,15,11.2]};   // текст, размер, базовая линия, центр по ширине (в единицах 22×22)
+function mpIcon(mp, small){ const d=MP_ICON[mp], l=MP_LABEL[mp]||mp||''; if(!d) return `<span class="badge">${l}</span>`;
+  return `<span class="mpi mpi-${mp}${small?' mpi-s':''}" title="${l}" role="img" aria-label="${l}"><svg viewBox="0 0 22 22" aria-hidden="true"><text x="${d[3]}" y="${d[2]}" font-size="${d[1]}" text-anchor="middle">${d[0]}</text></svg></span>`; }
+// приоритет «столбиками»: высокий — 3 красных, средний — 2 жёлтых, низкий — 1 зелёный
+function prioBars(prio, suffix){
+  const k=TASK_PRIO[prio]?prio:'mid', n={high:3, mid:2, low:1}[k];
+  const bars=[0,1,2].map(i=>`<rect x="${i*5}" y="${(2-i)*3.5}" width="3.5" height="${(i+1)*3.5+0.5}" rx="1"${i<n?'':' class="off"'}/>`).join('');
+  return `<span class="rd-prio rd-prio-${k}"><svg viewBox="0 0 14 11" width="14" height="11" aria-hidden="true">${bars}</svg>${TASK_PRIO[k][0]}${suffix||''}</span>`;
+}
 const CHANGE_TYPES={
   photo_main:{label:'Главное фото/обложка', metric:'ctr', metricLabel:'CTR'},
   title:{label:'Заголовок', metric:'ctr', metricLabel:'CTR'},
@@ -2780,6 +2872,17 @@ const DEFAULT_THRESHOLDS={ctr:3, cr1:10, cr2:20, buyout:80, cancel:10};
 function getThresholds(product){ return {...DEFAULT_THRESHOLDS, ...(product?.thresholds||{})}; }
 
 // Открыть/закрыть разворачивающуюся панель под карточкой; кнопка подсвечена, пока панель открыта
+let seasonMpsDoc;
+async function seasonMpsGet(){ if(seasonMpsDoc===undefined) seasonMpsDoc=await storeGet('season:wb').catch(()=>null); return seasonMpsDoc; }
+function seasonMpsFor(pids, s){
+  if(!s || !s.pids || !s.subjects) return null;
+  const fams=taskProductFamilies(), ids=new Set(pids);
+  fams.forEach(f=>{ if(pids.some(id=>f.ids.has(id))) f.ids.forEach(id=>ids.add(id)); });
+  const subj=[...new Set([...ids].map(id=>s.pids[id]).filter(id=>id && s.subjects[id]))];
+  if(!subj.length) return null;
+  if(subj.length>1) return {mixed:subj.map(id=>s.subjects[id].name||String(id))};
+  return {id:subj[0], ...s.subjects[subj[0]]};
+}
 function togglePgPanel(btn, rowSel){
   const row=document.getElementById('productsTableWrap').querySelector(rowSel);
   if(!row) return;
@@ -2850,7 +2953,7 @@ async function renderProductsTable(){
   const cardRow = p=>{
     const th=getThresholds(p);
     return `<tr${p.hidden?' style="opacity:.6;"':''}>
-      <td class="txt"><span class="badge ${p.mp}">${MP_LABEL[p.mp]}</span></td>
+      <td class="txt"><span class="mpi-l">${mpIcon(p.mp)} ${MP_LABEL[p.mp]}</span></td>
       <td class="txt">${p.name}${p.hidden?' <span class="badge" style="background:var(--bg-2);color:var(--ink-3);">скрыт</span>':''}${p.planGroup?` <span class="badge" style="background:var(--funnel-bg);color:var(--funnel);">группа: ${p.planGroup}</span>`:''}${p.seasonalityGroup?` <span class="badge" style="background:var(--warn-bg);color:var(--warn);">сезон: ${p.seasonalityGroup}</span>`:''}</td>
       <td class="pg-acts"><button class="btn secondary" data-rename="${p.id}">Переименовать</button> <button class="btn secondary" data-thresh-toggle="${p.id}">Пороги</button> <button class="btn secondary" data-group-toggle="${p.id}">Группа плана</button> <button class="btn secondary" data-season-toggle="${p.id}">Сезонность</button> <button class="btn secondary" data-hide="${p.id}">${p.hidden?'Вернуть':'Скрыть'}</button> <button class="btn danger" data-del="${p.id}">Удалить</button></td>
     </tr>
@@ -2887,7 +2990,7 @@ async function renderProductsTable(){
     <tr class="season-row pg-panel" data-season-row="${p.id}" style="display:none;">
       <td colspan="5">
         <div class="row" style="padding:8px 0;">
-          <div class="field" style="min-width:260px;"><label>Группа сезонности (пусто — без сезонности, коэф. 1.0 всегда)</label><input type="text" data-noguard data-seasoninput="${p.id}" value="${p.seasonalityGroup||''}" placeholder="Например, Садовый инструмент"></div>
+          <div class="field" style="min-width:260px;"><label>Группа сезонности (пусто — без сезонности, коэф. 1.0 всегда)</label><input type="text" data-noguard data-seasoninput="${p.id}" list="seasonGroupsList" autocomplete="off" value="${p.seasonalityGroup||''}" placeholder="Выберите группу или впишите новую"></div>
           <button class="btn secondary" data-season-load="${p.id}">Показать коэффициенты группы</button>
         </div>
         <div id="seasonCoefsWrap_${p.id}" style="margin-top:10px;"></div>
@@ -2944,7 +3047,8 @@ async function renderProductsTable(){
   }));
   wrap.querySelectorAll('[data-thresh-toggle]').forEach(b=>b.addEventListener('click', ()=>togglePgPanel(b, `[data-thresh-row="${b.dataset.threshToggle}"]`)));
   wrap.querySelectorAll('[data-group-toggle]').forEach(b=>b.addEventListener('click', ()=>togglePgPanel(b, `[data-group-row="${b.dataset.groupToggle}"]`)));
-  wrap.querySelectorAll('[data-season-toggle]').forEach(b=>b.addEventListener('click', ()=>togglePgPanel(b, `[data-season-row="${b.dataset.seasonToggle}"]`)));
+  wrap.querySelectorAll('[data-season-toggle]').forEach(b=>b.addEventListener('click', ()=>{ togglePgPanel(b, `[data-season-row="${b.dataset.seasonToggle}"]`);
+    if(b.classList.contains('btn-on')) wrap.querySelector(`[data-season-load="${b.dataset.seasonToggle}"]`)?.click(); }));
   wrap.querySelectorAll('[data-group-save]').forEach(b=>b.addEventListener('click', async ()=>{
     const id=b.dataset.groupSave;
     const p=state.products.find(x=>x.id===id);
@@ -2988,16 +3092,51 @@ async function renderProductsTable(){
   }));
 
   const MONTH_NAMES=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-  function renderSeasonCoefsInputs(pid, groupName, coefs){
+  // подсказка MPSTATS под цифрами группы: строка цифр, «Подставить из MPSTATS» (только в поля, сохраняет руководитель), «Вернуть прежние»
+  async function seasonMpsHint(pid, groupName, el){
+    const s=await seasonMpsGet(), pids=groupName ? state.products.filter(p=>p.seasonalityGroup===groupName).map(p=>p.id) : [pid];
+    const cv=seasonMpsFor(pids, s), key=groupName ? sanitizeGroupKey(groupName) : '';
+    const bak=key ? await storeGet('seasonbak:'+key).catch(()=>null) : null;
+    if(!el.isConnected) return;
+    const box=document.createElement('div'); box.className='season-mps';
+    if(!cv){ if(!groupName) return; box.innerHTML='<span class="muted">MPSTATS: нет данных по нише WB для этих товаров (нет карточки WB или загрузка ещё не выложена).</span>'; }
+    else if(cv.mixed) box.innerHTML=`<span class="muted">MPSTATS: товары группы в разных нишах WB (${cv.mixed.map(hmEsc).join(', ')}) — цифры не подставляю, проверьте группу.</span>`;
+    else {
+      const line=cv.m.map((v,i)=>`${MONTH_NAMES[i]} ${v>0?'+':''}${v}`).join(' · ');
+      box.innerHTML=`<div><b>MPSTATS, ниша WB «${hmEsc(cv.name||'')}»</b> <span class="muted">— продажи в штуках к среднему за год${s.at?', обновлено '+fmtRuDate(s.at.slice(0,10)):''}</span></div><div class="sm">${line}</div>
+        <div class="row" style="gap:8px;margin-top:6px;">${groupName?'<button type="button" class="btn secondary" data-mps-fill>Подставить из MPSTATS</button>':`<button type="button" class="btn secondary" data-mps-new>Создать группу «${hmEsc(cv.name||'')}» с цифрами MPSTATS</button>`}
+        ${bak && bak.coefs?`<button type="button" class="btn secondary" data-mps-back>Вернуть прежние (от ${fmtRuDate(String(bak.at||'').slice(0,10))})</button>`:''}</div>
+        <div class="note">Цифры только подставляются в поля — сохраняет руководитель кнопкой «Сохранить коэффициенты группы». Это спрос всей ниши на WB, не продажи вашей карточки.</div>`;
+    }
+    el.appendChild(box);
+    const fill=vals=>{ el.querySelectorAll('[data-seasoncoef]').forEach(inp=>{ const v=vals[+inp.dataset.monthidx]; if(v===undefined) return; inp.value=v; inp.classList.toggle('cell-dirty', settingsFieldVal(inp)!==inp.dataset.orig); }); };
+    box.querySelector('[data-mps-fill]')?.addEventListener('click', ()=>{ fill(Object.fromEntries(cv.m.map((v,i)=>[i+1,v]))); el.dataset.fromMps='1'; });
+    box.querySelector('[data-mps-back]')?.addEventListener('click', ()=>{ fill(bak.coefs); el.dataset.fromMps=''; });
+    box.querySelector('[data-mps-new]')?.addEventListener('click', async ()=>{
+      const inp=document.querySelector(`[data-seasoninput="${pid}"]`); const name=(cv.name||'').trim(); if(!inp || !name) return;
+      inp.value=name; el.dataset.newGroup='1';
+      const coefs=(await storeGet('seasonality:'+sanitizeGroupKey(name)).catch(()=>null))||{};
+      renderSeasonCoefsInputs(pid, name, coefs, true);
+      el.querySelectorAll('[data-seasoncoef]').forEach(i=>{ i.value=cv.m[+i.dataset.monthidx-1]; i.classList.add('cell-dirty'); });
+      el.dataset.fromMps='1';
+    });
+  }
+  function renderSeasonCoefsInputs(pid, groupName, coefs, noHint){
     const el=document.getElementById(`seasonCoefsWrap_${pid}`);
-    if(!groupName){ el.innerHTML='<div class="note">Группа не указана — коэффициенты не нужны, план считается без поправки на сезон.</div>'; return; }
+    if(!groupName){ el.innerHTML='<div class="note">Группа не указана — коэффициенты не нужны, план считается без поправки на сезон.</div>'; el.dataset.newGroup=''; seasonMpsHint(pid, '', el); return; }
     const inputs=MONTH_NAMES.map((name,i)=>`<div class="field" style="min-width:60px;"><label>${name}, %</label><input type="number" step="1" data-seasoncoef="${pid}" data-monthidx="${i+1}" value="${coefs[i+1]??0}" style="width:60px;"></div>`).join('');
     el.innerHTML=`<div class="row">${inputs}</div><button class="btn secondary" style="margin-top:8px;" data-season-coefs-save="${pid}" data-season-group="${groupName}">Сохранить коэффициенты группы «${groupName}»</button>
+      ${el.dataset.newGroup==='1'?'<div class="note"><b>Новая группа.</b> Название можно поменять в поле выше до сохранения; группа запишется товару вместе с цифрами.</div>':''}
       <div class="note">Вводи как на MPStats — % отклонения от среднего месяца (0 = обычный месяц, -90 = сильно ниже среднего, +220 = сильно выше среднего). Пересчёт в множитель для плана происходит автоматически.</div>`;
     markSettingsOrig(el);
+    if(!noHint) seasonMpsHint(pid, groupName, el);
     el.querySelector('[data-season-coefs-save]').addEventListener('click', async (ev)=>{
       const btn=ev.target;
-      const gName=btn.dataset.seasonGroup;
+      const gInp=document.querySelector(`[data-seasoninput="${pid}"]`);
+      const gName=el.dataset.newGroup==='1' ? (gInp && gInp.value.trim()) || btn.dataset.seasonGroup : btn.dataset.seasonGroup;
+      // прежние цифры — в запас, чтобы их можно было вернуть («Вернуть прежние»)
+      if(el.dataset.fromMps==='1'){ const prev=(await storeGet('seasonality:'+sanitizeGroupKey(gName)).catch(()=>null))||{};
+        if(Object.values(prev).some(v=>+v)) await storeSet('seasonbak:'+sanitizeGroupKey(gName), {at:new Date().toISOString(), by:myEmail(), coefs:prev}).catch(e=>console.error('Сезонность: запас прежних цифр не сохранился', e)); }
       const newCoefs={};
       el.querySelectorAll('[data-seasoncoef]').forEach(inp=>{ newCoefs[inp.dataset.monthidx]=+inp.value||0; });
       const originalText=btn.textContent;
@@ -3005,6 +3144,13 @@ async function renderProductsTable(){
       const result=await mutateStoreValue('seasonality:'+sanitizeGroupKey(gName), ()=>({}), (fresh)=>{ Object.assign(fresh, newCoefs); });
       btn.disabled=false;
       if(!result){ alert('Не удалось сохранить — сбой хранилища. Попробуйте ещё раз.'); return; }
+      el.dataset.fromMps='';
+      if(el.dataset.newGroup==='1'){ el.dataset.newGroup='';
+        // новая группа — этой карточке и карточкам того же товара на других площадках, у которых группы ещё нет (чужие группы не трогаем)
+        const fam=taskProductFamilies().find(f=>f.ids.has(pid)), ids=[pid, ...[...(fam?fam.ids:[])].filter(id=>id!==pid && !(state.products.find(x=>x.id===id)||{}).seasonalityGroup)];
+        const bad=[]; for(const id of ids){ const r=await mutateStoreValue('product:'+id, ()=>null, f=>{ if(f) f.seasonalityGroup=gName; }); if(!r) bad.push(id); }
+        if(bad.length) alert('Группа записалась не всем карточкам — откройте «Сезонность» у них и проверьте.');
+        await loadProducts(); return; }
       el.querySelectorAll('[data-seasoncoef]').forEach(inp=>{ inp.classList.remove('cell-dirty'); inp.dataset.orig=settingsFieldVal(inp); });
       btn.textContent='✓ Сохранено';
       setTimeout(()=>{ btn.textContent=originalText; }, 2000);
@@ -3017,6 +3163,9 @@ async function renderProductsTable(){
     const coefs = groupName ? ((await storeGet('seasonality:'+sanitizeGroupKey(groupName))) || {}) : {};
     renderSeasonCoefsInputs(pid, groupName, coefs);
   }));
+  { let dl=document.getElementById('seasonGroupsList'); if(!dl){ dl=document.createElement('datalist'); dl.id='seasonGroupsList'; document.body.appendChild(dl); }
+    const gs=[...new Set(state.products.map(p=>p.seasonalityGroup).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    dl.innerHTML=gs.map(g=>`<option value="${hmEsc(g)}">${state.products.filter(p=>p.seasonalityGroup===g).length} карт.</option>`).join(''); }
   wrap.querySelectorAll('[data-seasoninput]').forEach(inp=>{
     // при изменении имени группы — сохраняем привязку товара к ней сразу, не отдельной кнопкой
     inp.addEventListener('change', async ()=>{
@@ -4784,7 +4933,7 @@ async function renderChangesJournal(productId, product, month, entries){
       const evalDays=EVAL_WINDOWS[t]===undefined?3:EVAL_WINDOWS[t];
       const windowStart=datePlusDays(d, evalDays);
       const others=types.filter(x=>x!==t).map(x=>(CHANGE_TYPES[x]||CHANGE_TYPES.other).label);
-      const head=`<div class="jcard-head"><div><div class="jc-title">${d} · ${e.changeNote||typeInfo.label}</div><div class="jc-meta"><span class="badge ${product.mp}">${MP_LABEL[product.mp]}</span> ${typeInfo.label}${others.length?` <span class="muted">· в этот день также: ${hmEsc(others.join(', '))}</span>`:''}</div></div></div>`;
+      const head=`<div class="jcard-head"><div><div class="jc-title">${d} · ${e.changeNote||typeInfo.label}</div><div class="jc-meta">${mpIcon(product.mp)} ${typeInfo.label}${others.length?` <span class="muted">· в этот день также: ${hmEsc(others.join(', '))}</span>`:''}</div></div></div>`;
 
       // граница окна — следующее изменение того же типа (если было раньше конца данных)
       const sameTypeDates=(changeDatesByType[t]||[]).filter(cd=>cd>d).sort();
@@ -5427,7 +5576,7 @@ const MONTHS_NOM=['январь','февраль','март','апрель','м�
 const HOME_TABS=[
   {tab:'home',label:'Главная'},{tab:'plan',label:'План и факт'},{tab:'daily',label:'Ежедневные данные'},
   {tab:'funnel',label:'Воронка и точки роста'},{tab:'compare',label:'Сравнение периодов'},{tab:'analytics',label:'Аналитика и реклама'},{tab:'warehouse',label:'Склад'},{tab:'stock',label:'Остатки и динамика'},
-  {tab:'distrib',label:'Распределение товара'},{tab:'decisions',label:'Центр решений'},{tab:'tasks',label:'Задачи'},
+  {tab:'distrib',label:'Распределение товара'},{tab:'decisions',label:'Центр решений'},{tab:'tasks',label:'Задачи'},{tab:'radar',label:'Радар карточек'},
   {tab:'settings',label:'Настройки'},{tab:'help',label:'Справка'}
 ];
 let homeRenderToken=0;
@@ -5795,7 +5944,7 @@ async function renderHomeTab(){
     const m=byMp[mp]; const mpProds=all.filter(p=>p.mp===mp); if(mpProds.length===0) return '';
     const pl=planForMonth(month, mpProds); const ex=pl>0 ? m.planned/pl*100 : null; const pr=pl>0 ? (m.planned/pl)/(dayN/dim) : null;
     const d=m.rub>0 ? m.ad/m.rub*100 : null;
-    return `<div class="hm-mp"><div class="hm-row hm-between"><span><span class="badge ${mp}">${MP_LABEL[mp]}</span> <b>${fmt(m.rub)} ₽</b></span>
+    return `<div class="hm-mp"><div class="hm-row hm-between"><span>${mpIcon(mp)} <b>${fmt(m.rub)} ₽</b></span>
       <span class="muted sm">ДРР <b class="${drrOver(d)?'neg':''}">${d!==null? fmt1(d)+'%':'—'}</b> · план <b title="${pl>0?`По товарам с планом: ${fmt(m.planned)} ₽ из ${fmt(pl)} ₽${m.rub-m.planned>0?`; без плана ещё ${fmt(m.rub-m.planned)} ₽`:''}`:'План не задан'}">${ex!==null? fmt1(ex)+'%':'—'}</b></span></div>
       <div class="hm-bar thin ${paceClass(pr)}"><i style="width:${ex!==null?Math.min(100,ex):0}%"></i>${pl>0?`<b style="left:${dayN/dim*100}%"></b>`:''}</div></div>`;
   }).join('');
@@ -5813,7 +5962,7 @@ async function renderHomeTab(){
     <div class="hm-list">${[0,1,2,3,4].map(()=>'<div><span class="hm-name" style="color:var(--tx3);">—</span><span class="hm-r" style="color:var(--tx3);">— дн.</span></div>').join('')}</div>
     <div class="note">Появится вместе с API: остатки будут обновляться ежедневно и по каждой карточке. Сейчас остаток вносится раз в неделю, и расчёт был бы неточным.</div></div>`
   : `<div class="panel hm-card"><div class="hm-h">Запас на площадках<a class="hm-more" data-go="stock">Остатки и динамика</a></div>
-    ${stockList.length ? `<div class="hm-list">${stockList.map(r=>`<div><span class="badge ${r.ch}">${MP_LABEL[r.ch]}</span><span class="hm-name">${hmEsc(r.name)}${r.stale?' <span title="Остаток по API не обновлялся больше суток">⚠</span>':''}</span><span class="muted sm">${fmt(r.stock)} шт · ${fmt1(r.v)}/день</span><span class="hm-r ${r.days<lowDays/2?'neg':r.days<lowDays?'amb':'pos'}">${r.days>=999?'999+':fmt1(r.days)} дн.</span></div>`).join('')}</div>`
+    ${stockList.length ? `<div class="hm-list">${stockList.map(r=>`<div>${mpIcon(r.ch)}<span class="hm-name">${hmEsc(r.name)}${r.stale?' <span title="Остаток по API не обновлялся больше суток">⚠</span>':''}</span><span class="muted sm">${fmt(r.stock)} шт · ${fmt1(r.v)}/день</span><span class="hm-r ${r.days<lowDays/2?'neg':r.days<lowDays?'amb':'pos'}">${r.days>=999?'999+':fmt1(r.days)} дн.</span></div>`).join('')}</div>`
       : '<div class="empty">Нет данных: сохраните остатки на «Остатки и динамика» и заполните продажи в «Ежедневных данных»</div>'}
     <div class="note">Остаток — по API, каждое утро (склады площадки: Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)), скорость — средние заказы в день за 14 дней по вчера. ${['wb','ozon','ym'].filter(c=>!readyCh.includes(c)).map(c=>MP_LABEL[c]).join(' и ')||''}${readyCh.length<3?' — появятся после подключения их API.':''}</div></div>`;
 
@@ -5822,7 +5971,7 @@ async function renderHomeTab(){
   const supDone=o=>o.done || o.state==='COMPLETED';   // заявка завершена (Ozon — COMPLETED, ЯМ — FINISHED → done)
   const supLine=(ch,o)=>{ const q=o.items.reduce((s,it)=>s+(+it.qty||0),0), names=[...new Set(o.items.map(it=>it.rowKey ? rowName(it.rowKey) : it.offer))];
     const cls=o.stage==='before'?'amb':supDone(o)?'pos':''; const dt=o.slot||o.created;
-    return `<div title="№${hmEsc(o.number)} · ${hmEsc(o.brand||'')} · ${hmEsc(o.warehouse||'')}"><span class="badge ${ch}">${MP_LABEL[ch]}</span><span class="hm-name">${hmEsc(names.join(', '))}</span><span class="muted sm">${fmt(q)} шт · ${fmtRuDate(dt).slice(0,5)}</span><span class="hm-r ${cls}">${hmEsc(o.stateRu)}</span></div>`; };
+    return `<div title="№${hmEsc(o.number)} · ${hmEsc(o.brand||'')} · ${hmEsc(o.warehouse||'')}">${mpIcon(ch)}<span class="hm-name">${hmEsc(names.join(', '))}</span><span class="muted sm">${fmt(q)} шт · ${fmtRuDate(dt).slice(0,5)}</span><span class="hm-r ${cls}">${hmEsc(o.stateRu)}</span></div>`; };
   const supApiCard = (supCh.length && apiSup) ? (()=>{
     const all=supCh.flatMap(ch=>(apiSup[ch]||[]).map(o=>({ch,o})));
     const open=all.filter(x=>x.o.stage==='before' || (x.o.stage==='shipped' && !supDone(x.o)));
@@ -5844,7 +5993,7 @@ async function renderHomeTab(){
       <div class="note">По API утром и ещё раз в 18:00 МСК (${chs.filter(onApi).map(c=>MP_LABEL[c]).join(', ')}): заявки на поставку (Ozon FBO, ЯМ FBY, WB — поставки на склады WB) со статусом; дата — слот сдачи (ЯМ — дата поставки в заявке, WB — плановая дата, у прибывших — фактическая). Жёлтым — ещё у вас на складе (в резерве). FBS — заказы покупателей со своего склада, которые ждут сборки или отгрузки; красным — срок отгрузки сегодня или прошёл.${staleMp?` ${staleMp} — поставки последней загрузкой не обновились (подробности — в окне загрузки площадки), появятся после следующей успешной загрузки.`:''}${notMp?` ${notMp} — появятся после подключения их API.`:''}</div></div>`; })() : null;
   const supplyCard=supApiCard || `<div class="panel hm-card"><div class="hm-h">Поставки на площадки <span class="ad-soon">скоро</span><a class="hm-more" data-go="distrib">Поставки по площадкам</a></div>
     <div class="muted sm" style="margin-bottom:10px;">Покажет поставки на WB, Ozon и ЯМ со статусом: планируется → в пути → принята, и что ещё не принято складом.</div>
-    <div class="hm-list">${['wb','ozon','ym'].map(ch=>`<div><span class="badge ${ch}">${MP_LABEL[ch]}</span><span class="hm-name" style="color:var(--tx3);">—</span><span class="hm-r" style="color:var(--tx3);">—</span></div>`).join('')}</div>
+    <div class="hm-list">${['wb','ozon','ym'].map(ch=>`<div>${mpIcon(ch)}<span class="hm-name" style="color:var(--tx3);">—</span><span class="hm-r" style="color:var(--tx3);">—</span></div>`).join('')}</div>
     <div class="note">Появится вместе с API площадок. План распределения по-прежнему ведётся в «Поставках по площадкам».</div></div>`;
 
   const insCard=`<div class="panel hm-card hm-inscard"><div class="hm-h">Подсказки <span class="badge b-gray">по правилам</span>${ins.length?`<span class="hm-cnt">${ins.length}</span>`:''}</div>
@@ -5853,14 +6002,14 @@ async function renderHomeTab(){
 
   const att=(n, lbl, tab, extra='')=>`<a class="hm-att" data-go="${tab}"><span>${lbl}${extra}</span><span class="hm-attv"><b class="${n>0?'neg':'pos'}">${n}</b><i></i></span></a>`;
   // раскрывающаяся строка: щелчок по строке — список, щелчок по товару — нужная вкладка с этим товаром
-  const mpBadges=ps=>[...new Set(ps.map(p=>p.mp))].map(mp=>`<span class="badge ${mp}">${MP_LABEL[mp]}</span>`).join('');
+  const mpBadges=ps=>[...new Set(ps.map(p=>p.mp))].map(mp=>`${mpIcon(mp)}`).join('');
   const attList=(items, lbl)=> !items.length ? att(0, lbl, 'home') : `<details class="hm-attd"><summary class="hm-att"><span>${lbl}</span><span class="hm-attv"><b class="neg">${items.length}</b><i class="hm-chev"></i></span></summary><div class="hm-attl">${items.map(it=>`<a data-go="${it.go}" data-pid="${it.pid}"><span class="hm-attb">${it.badge}</span><span class="hm-attn"><span>${hmEsc(it.name)}</span><small>${it.r}</small></span></a>`).join('')}</div></details>`;
   const pItem=(x, go, r)=>({pid:x.p.id, go, badge:mpBadges([x.p]), name:x.p.name, r});
   const fallItems=fallList.map(x=>pItem(x,'daily',`за 7 дн. ${fmt(x.k.w1)} шт против ${fmt(x.k.w0)} шт · <b class="neg">${fmt1((x.k.w1-x.k.w0)/x.k.w0*100)}%</b>`));
   const adItems=adNoOrders.map(x=>pItem(x,'daily',`расход за ${x.k.days===7?'7 дн.':x.k.days+' заполн. дн. из 7'} <b class="neg">${fmt(x.k.ad1)} ₽</b> · заказов 0`));
   const drrItems=highDrrProducts.map(x=>pItem(x,'daily',`ДРР <b class="neg">${fmt1(x.ad/x.rub*100)}%</b> · расход ${fmt(x.ad)} ₽`));
   const planItems=planLag.map(g=>({pid:g.ps[0].id, go:'plan', badge:mpBadges(g.ps), name:g.name, r:`прогноз <b class="neg">${fmt1(g.pct)}%</b> плана · факт ${fmt(g.fact)} из ${fmt(g.plan)} ₽`}));
-  const stockItems=lowStock.map(r=>({pid:'', go:'stock', badge:`<span class="badge ${r.ch}">${MP_LABEL[r.ch]}</span>`, name:r.name, r:`хватит на <b class="neg">${fmt1(r.days)} дн.</b> · остаток ${fmt(r.stock)} шт`}));
+  const stockItems=lowStock.map(r=>({pid:'', go:'stock', badge:`${mpIcon(r.ch)}`, name:r.name, r:`хватит на <b class="neg">${fmt1(r.days)} дн.</b> · остаток ${fmt(r.stock)} шт`}));
   const soonRow=lbl=>`<div class="hm-att hm-attsoon"><span>${lbl} <span class="ad-soon">скоро</span></span><span class="hm-attv"><b>—</b><i></i></span></div>`;
   const attCard=`<div class="panel hm-card"><div class="hm-h">Требуют внимания</div>
     ${attList(fallItems,'Заказы упали ≥30% за 7 дней')}
@@ -5868,7 +6017,7 @@ async function renderHomeTab(){
     ${attList(drrItems,`ДРР выше ${fmt1(limit)}% с начала месяца`)}
     ${attList(planItems,'Отстают от плана (прогноз <85%)')}
     ${readyCh.length ? attList(stockItems,`Запас меньше ${lowDays} дн.`) : soonRow(`Запас меньше ${lowDays} дн.`)}
-    ${homeTasks ? attList(overdueTasks(homeTasks).sort((a,b)=>a.due.localeCompare(b.due)).map(t=>{ const pr=TASK_PRIO[t.prio]||TASK_PRIO.mid; return {pid:'', go:'tasks', badge:`<span class="badge ${pr[1]}">${pr[0]}</span>`, name:t.title, r:`<span class="neg">${taskDueInfo(t).lbl}</span>${taskPendingNames(t).length?' · '+hmEsc(taskPendingNames(t).join(', ')):''}`}; }), 'Просроченные задачи') : '<div class="hm-att hm-attsoon" title="Не удалось загрузить задачи"><span>Просроченные задачи</span><span class="hm-attv"><b>—</b><i></i></span></div>'}</div>`;
+    ${homeTasks ? attList(overdueTasks(homeTasks).sort((a,b)=>a.due.localeCompare(b.due)).map(t=>{ const pr=TASK_PRIO[t.prio]||TASK_PRIO.mid; return {pid:'', go:'tasks', badge:prioBars(t.prio), name:t.title, r:`<span class="neg">${taskDueInfo(t).lbl}</span>${taskPendingNames(t).length?' · '+hmEsc(taskPendingNames(t).join(', ')):''}`}; }), 'Просроченные задачи') : '<div class="hm-att hm-attsoon" title="Не удалось загрузить задачи"><span>Просроченные задачи</span><span class="hm-attv"><b>—</b><i></i></span></div>'}</div>`;
 
   const qi=p=>`<svg class="hm-qi" viewBox="0 0 24 24">${p}</svg>`;
   const qaCard=`<div class="panel hm-card"><div class="hm-h">Быстрые действия</div><div class="hm-qa">
@@ -6060,7 +6209,7 @@ async function renderAnalyticsTab(){
   const nameTd=r=>{
     // «Все площадки»: название товара не открывает «Ежедневные данные» и не подсвечивается
     if(r.cards) return `<td class="an-name an-fam">${hmEsc(r.name)}${r.hasData?'':' <span class="badge b-gray">нет данных</span>'}</td>`;
-    return `<td class="an-name" data-anopen="${r.id}" title="Открыть в «Ежедневных данных»">${mp==='all'?`<span class="badge ${r.mp}">${MP_LABEL[r.mp]}</span> `:''}${hmEsc(r.name)}${r.group?` <span class="badge" style="background:var(--funnel-bg);color:var(--funnel);">группа: ${hmEsc(r.group)}</span>`:''}${r.hasData?'':' <span class="badge b-gray">нет данных</span>'}</td>`;
+    return `<td class="an-name" data-anopen="${r.id}" title="Открыть в «Ежедневных данных»">${mp==='all'?`${mpIcon(r.mp)} `:''}${hmEsc(r.name)}${r.group?` <span class="badge" style="background:var(--funnel-bg);color:var(--funnel);">группа: ${hmEsc(r.group)}</span>`:''}${r.hasData?'':' <span class="badge b-gray">нет данных</span>'}</td>`;
   };
   const rowHtml=r=>`<tr>
     ${nameTd(r)}
@@ -6404,7 +6553,7 @@ const ASK_CALC={
     rs.forEach(r=>{ r.gap=r.plan*dayN/dim - r.fact; r.fcPct=r.fc/r.plan*100; });
     const lag=rs.filter(r=>r.gap>0).sort((a,b)=>b.gap-a.gap);
     const lead=`${fcPct>=100?'Да, успеваем':'Пока не успеваем'}: прогноз на конец месяца <b class="${fcPct>=100?'pos':fcPct>=85?'amb':'neg'}">${fmt(fc)} ₽ (${fmt1(fcPct)}% плана)</b>. Факт ${fmt(fact)} из ${fmt(plan)} ₽ (${fmt1(fact/plan*100)}% при ${fmt1(dayN/dim*100)}% прошедших дней).`+(need!==null&&fcPct<100?` Нужно ${fmt(need)} ₽ в день до конца месяца.`:'');
-    const rowsH=lag.slice(0,8).map(r=>[`<a data-askopen="${r.pid}">${hmEsc(r.name)}</a> <span class="badge ${r.mp}">${MP_LABEL[r.mp]}</span>`, fmt(r.plan)+' ₽', fmt(r.fact)+' ₽', `<span class="neg">−${fmt(r.gap)} ₽</span>`, `<span class="${r.fcPct>=100?'pos':r.fcPct>=85?'amb':'neg'}">${fmt1(r.fcPct)}%</span>`]);
+    const rowsH=lag.slice(0,8).map(r=>[`<a data-askopen="${r.pid}">${hmEsc(r.name)}</a> ${mpIcon(r.mp)}`, fmt(r.plan)+' ₽', fmt(r.fact)+' ₽', `<span class="neg">−${fmt(r.gap)} ₽</span>`, `<span class="${r.fcPct>=100?'pos':r.fcPct>=85?'amb':'neg'}">${fmt1(r.fcPct)}%</span>`]);
     return {title, lead, html: lag.length ? '<div class="ask-sub">Кто отстаёт от ровного темпа сильнее всего</div>'+askTable(['Товар','План','Факт','Отставание','Прогноз'], rowsH)+'<div class="ask-note">Отставание — сколько не хватает до ровного темпа на сегодня (план × прошедшие дни ÷ дней в месяце − факт). Прогноз — Run-rate, как на «План и факт».</div>' : '<div class="ask-note">Все товары с планом идут не медленнее ровного темпа.</div>', links:[['plan','План и факт']]};
   },
   // 8. Где реклама неэффективна: ДРР выше предела или расход без заказов
@@ -6572,6 +6721,7 @@ function setNavCount(tab, n, title){
 // «Задачи»: незакрытые — «К выполнению» + «В работе» (решение Ольги 28.10.2026); у сотрудника из списка — свои, иначе — все
 function updateTasksBadge(){
   if(!tasksCache) return;
+  radarSyncDone(tasksCache).catch(e=>console.error('Радар: отметка публикаций', e));
   const me=myEmail(), inStaff=staffCache.some(s=>(s.email||'').toLowerCase()===me), list=Object.values(tasksCache);
   const open=s=>s==='todo' || s==='doing';
   const mine=list.filter(t=>open(personStatus(t, me))).length;
@@ -6823,7 +6973,7 @@ const SUG_PRIO={high:'срочно', mid:'важно', low:'можно позж�
 async function loadSuggestions(){
   if(!canSettings()){ sugCache=[]; return sugCache; }
   const docs=await storeListDocs('tasksug:');
-  sugCache=Object.values(docs).filter(x=>x && x.id && x.status==='new')
+  sugCache=Object.values(docs).filter(x=>x && x.id && x.status==='new' && x.block!=='Контент')
     .sort((a,b)=>({high:0,mid:1,low:2}[a.prio]??1)-({high:0,mid:1,low:2}[b.prio]??1) || (b.reportDate||'').localeCompare(a.reportDate||'') || (a.title||'').localeCompare(b.title||'','ru'));
   updateTasksBadge();
   return sugCache;
@@ -6923,7 +7073,7 @@ function taskCardHtml(c, colIdx){
     <div class="tk-t">${hmEsc(t.title)}</div>
     <dl class="tk-dl">
       <dt>Исполнитель</dt><dd>${hmEsc(who)}</dd>
-      <dt>Приоритет</dt><dd class="tk-pr-${t.prio||'mid'}">${pr[0]}</dd>
+      <dt>Приоритет</dt><dd>${prioBars(t.prio)}</dd>
       <dt>Срок</dt><dd>${due}</dd>
       <dt>Товар</dt><dd>${prodHtml}</dd>
       ${(t.checklist||[]).length?`<dt>Подпункты</dt><dd>${t.checklist.filter(x=>x.done).length} из ${t.checklist.length}</dd>`:''}
@@ -6932,7 +7082,7 @@ function taskCardHtml(c, colIdx){
         <dt>Закрыл(а)</dt><dd>${hmEsc(staffName(ci.by)||'')}${ci.at?', '+fmtRuDate(ci.at.slice(0,10)).slice(0,5):''} · <span class="${ci.fast?'amb':'muted'}" title="${ci.fast?'Закрыта сразу после взятия в работу или минуя «В работе» — проверьте отчёт':''}">${ci.fast?'⚡ ':''}${ci.dur}</span></dd>${taskDailyHtml(t, c.pe)}`; })()}
       ${t.kind==='selfbuy' || t.kind==='fbsstore' || t.kind==='siteorder'?`<dt>Заказы</dt><dd>решено ${(t.items||[]).filter(x=>x.verdict).length} из ${(t.items||[]).length}</dd>`:''}
     </dl>
-    ${t.src==='decision'?'<div class="tk-src">из Центра решений</div>':t.src==='api'?'<div class="tk-src">создана загрузкой API</div>':t.src==='analytics'?`<div class="tk-src">из «Аналитики МП»${t.sugLast?' · совет повторился '+sugDate(t.sugLast.date):''}</div>`:''}
+    ${t.src==='decision'?'<div class="tk-src">из Центра решений</div>':t.src==='api'?'<div class="tk-src">создана загрузкой API</div>':t.src==='analytics'?`<div class="tk-src">из «Аналитики МП»${t.sugLast?' · совет повторился '+sugDate(t.sugLast.date):''}</div>`:t.src==='radar'?'<div class="tk-src">из «Радара карточек»</div>':''}
     <div class="tk-mv">${colIdx>0?`<button type="button" data-tkmove="-1">← ${TASK_COLS[colIdx-1][1]}</button>`:'<span></span>'}${colIdx<2?`<button type="button" data-tkmove="1">${TASK_COLS[colIdx+1][1]} →</button>`:''}</div>
   </div>`;
 }
@@ -7033,11 +7183,11 @@ async function moveTask(id, status, pe){
    поставки — заявки по API площадок (apisupply:<площадка>.list, дата слота, без слота — дата создания).
    Акции и заметки к дням убраны (решение Ольги 16.12.2026; старые документы calnote: не удалялись, просто не показываются).
    Срок задачи в календаре не перетаскивается — меняется только в окне задачи (решение Ольги 16.12.2026). На телефоне — список дней. */
-const CAL_LAYERS=[['tasks','Задачи'],['changes','Изменения карточек'],['supply','Поставки']];
+const CAL_LAYERS=[['tasks','Задачи'],['changes','Изменения карточек'],['supply','Поставки'],['radar','Инфоповоды']];   // инфоповоды — из «Радара карточек» (21.12.2026)
 const CAL_WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const CAL_MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const CAL_MONTHS_GEN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const calUi={month:monthNow(), mp:'', done:false, layers:{tasks:true, changes:true, supply:true}};
+const calUi={month:monthNow(), mp:'', done:false, layers:{tasks:true, changes:true, supply:true, radar:true}};
 try{ const v=JSON.parse(localStorage.getItem('calLayers')||'null'); if(v && typeof v==='object') CAL_LAYERS.forEach(([k])=>{ if(typeof v[k]==='boolean') calUi.layers[k]=v[k]; }); }catch(_){}
 try{ const v=localStorage.getItem('tkView'); if(v==='cal' || v==='board') taskUi.view=v; }catch(_){}
 let calData=null;      // {dms:{pid:dailyMap}, sup:[{ch,o}], errs:[]} — читается при открытии вкладки
@@ -7055,9 +7205,10 @@ async function loadCalData(){
       return chs.flatMap((ch,i)=>((docs[i]&&docs[i].list)||[]).map(o=>({ch,o})));
     }catch(e){ console.error('Календарь: поставки не прочитались', e); errs.push('поставки'); return []; }
   })();
-  const [dmsArr, sup]=await Promise.all([dmsP, supP]);
+  const radP=radarCalOccasions().catch(e=>{ console.error('Календарь: инфоповоды не прочитались', e); errs.push('инфоповоды'); return null; });
+  const [dmsArr, sup, rad]=await Promise.all([dmsP, supP, radP]);
   const dms={}; prods.forEach((p,i)=>{ dms[p.id]=dmsArr[i]||{}; });
-  calData={dms, sup, errs};
+  calData={dms, sup, rad, errs};
   return calData;
 }
 // строка поставки → товары (product_<id> или group_<группа плана>)
@@ -7110,6 +7261,12 @@ function calEvents(tasks, from, to){
     if(famIds && !(o.items||[]).some(it=>calRowProds(it.rowKey).some(p=>famIds.has(p.id)))) return;
     const d=o.slot||o.created; if(d) add(d, {k:'sup', ch, o});
   });
+  // инфоповоды — полосой на весь период; только если к поводу подходит хотя бы одна карточка (с фильтрами площадки и товара)
+  if(calData && calData.rad && L.radar && !noProd) calData.rad.occs.forEach(o=>{
+    if(o.end<from || o.start>to) return;
+    const n=activeProducts().filter(p=>pOk(p) && radarFits(o, p, calData.rad.settings)).length; if(!n) return;
+    for(let d=o.start<from?from:o.start; d<=o.end && d<=to; d=datePlusDays(d,1)) add(d, {k:'rad', o, n, first:d===o.start});
+  });
   return ev;
 }
 function calTaskChip(x){
@@ -7123,6 +7280,24 @@ function calIconsHtml(items){
   if(n('sup')) out.push(`<span class="ci-sup" title="Поставки на площадки">Поставка: ${n('sup')}</span>`);
   return out.length ? `<div class="cal-ic">${out.join('')}</div>` : '';
 }
+// полосы инфоповодов: у каждого повода своя строка на весь месяц (calRadLanes), чтобы полоса не прыгала между строками;
+// подпись — в первый день повода, в понедельник и в первой клетке сетки; в клетке не больше двух строк
+let calRadLanes=new Map();
+function calRadAssignLanes(ev){
+  calRadLanes=new Map();
+  const occs=[...new Map(Object.values(ev).flat().filter(x=>x.k==='rad').map(x=>[x.o.key, x.o])).values()].sort((a,b)=>a.start.localeCompare(b.start) || a.key.localeCompare(b.key));
+  const ends=[];
+  occs.forEach(o=>{ let l=ends.findIndex(e=>e<o.start); if(l<0){ l=ends.length; ends.push(o.end); } else ends[l]=o.end; calRadLanes.set(o.key, l); });
+}
+function calRadChip(x, d, lbl){ return `<div class="cal-r${x.first?' st':''}${x.o.end===d?' en':''}" title="${hmEsc(x.o.name)} · ${fmtRuDate(x.o.start).slice(0,5)} — ${fmtRuDate(x.o.end).slice(0,5)}">${lbl?hmEsc(x.o.name):'&nbsp;'}</div>`; }
+function calRadHtml(items, d, from, onlyFirst){
+  const rs=items.filter(x=>x.k==='rad' && (!onlyFirst || x.first));
+  if(onlyFirst) return rs.map(x=>calRadChip(x, d, true)).join('');
+  const dow=(new Date(d+'T00:00:00').getDay()+6)%7, lanes=[]; let more=0;
+  rs.forEach(x=>{ const l=calRadLanes.get(x.o.key)??0; if(l<2) lanes[l]=x; else more++; });
+  let h=''; for(let l=0; l<lanes.length; l++) h+= lanes[l] ? calRadChip(lanes[l], d, lanes[l].first || dow===0 || d===from) : '<div class="cal-r gap">&nbsp;</div>';
+  return h+(more ? `<div class="cal-more">ещё повод: ${more}</div>` : '');
+}
 const calSortTasks=list=>list.sort((a,b)=>(a.st==='done')-(b.st==='done') || ({high:0,mid:1,low:2}[a.t.prio]??1)-({high:0,mid:1,low:2}[b.t.prio]??1) || (a.t.title||'').localeCompare(b.t.title||'','ru'));
 function paintCalendar(tasks){
   const box=document.getElementById('calBox'); if(!box) return;
@@ -7133,6 +7308,7 @@ function paintCalendar(tasks){
     return;
   }
   const r=calRange(), ev=calEvents(tasks, r.from, r.to), today=todayISO();
+  calRadAssignLanes(ev);
   const [y,m]=calUi.month.split('-').map(Number);
   const bar=`<div class="cal-bar">
       <button type="button" class="btn secondary" data-calnav="-1" title="Предыдущий месяц">‹</button>
@@ -7147,9 +7323,9 @@ function paintCalendar(tasks){
   const mobile=window.matchMedia('(max-width:820px)').matches;
   let grid;
   if(mobile){
-    const days=Object.keys(ev).filter(d=>d>=r.mFrom && d<=r.mTo).sort();
+    const days=Object.keys(ev).filter(d=>d>=r.mFrom && d<=r.mTo && ev[d].some(x=>x.k!=='rad' || x.first)).sort();
     grid=`<div class="cal-agenda">${days.map(d=>{ const it=ev[d], ts=calSortTasks(it.filter(x=>x.k==='task'));
-      return `<div class="panel cal-ad" data-calday="${d}"><h4>${calDayTitle(d)}${d===today?' · сегодня':''}</h4>${ts.map(calTaskChip).join('')}${calIconsHtml(it)}</div>`; }).join('')
+      return `<div class="panel cal-ad" data-calday="${d}"><h4>${calDayTitle(d)}${d===today?' · сегодня':''}</h4>${calRadHtml(it, d, r.from, true)}${ts.map(calTaskChip).join('')}${calIconsHtml(it)}</div>`; }).join('')
       || '<div class="panel"><div class="empty">В этом месяце событий нет</div></div>'}
       <button type="button" class="btn secondary" data-calday="${today>=r.mFrom && today<=r.mTo ? today : r.mFrom}">+ Задача на день</button></div>`;
   } else {
@@ -7157,11 +7333,11 @@ function paintCalendar(tasks){
     for(let d=r.from; d<=r.to; d=datePlusDays(d,1)){
       const it=ev[d]||[], ts=calSortTasks(it.filter(x=>x.k==='task')), dow=(new Date(d+'T00:00:00').getDay()+6)%7;
       const cls=['cal-d', (d<r.mFrom||d>r.mTo)?'out':'', d===today?'today':'', dow>=5?'we':''].filter(Boolean).join(' ');
-      cells+=`<div class="${cls}" data-calday="${d}" title="Открыть день"><div class="cal-n"><b>${+d.slice(8,10)}</b></div>${ts.slice(0,3).map(calTaskChip).join('')}${ts.length>3?`<div class="cal-more">ещё ${ts.length-3}</div>`:''}${calIconsHtml(it)}</div>`;
+      cells+=`<div class="${cls}" data-calday="${d}" title="Открыть день"><div class="cal-n"><b>${+d.slice(8,10)}</b></div>${calRadHtml(it, d, r.from)}${ts.slice(0,3).map(calTaskChip).join('')}${ts.length>3?`<div class="cal-more">ещё ${ts.length-3}</div>`:''}${calIconsHtml(it)}</div>`;
     }
     grid=`<div class="cal-grid">${CAL_WD.map(w=>`<div class="cal-wd">${w}</div>`).join('')}${cells}</div>`;
   }
-  box.innerHTML=bar+warn+grid+`<div class="note" style="margin-top:8px;">Задачи — по сроку; срок меняется в окне задачи. Изменения карточек — из «Ежедневных данных», поставки — по API площадок (дата слота). Нажмите на день, чтобы увидеть всё и поставить задачу на этот день.</div>`;
+  box.innerHTML=bar+warn+grid+`<div class="note" style="margin-top:8px;">Задачи — по сроку; срок меняется в окне задачи. Изменения карточек — из «Ежедневных данных», поставки — по API площадок (дата слота), инфоповоды — из «Радара карточек». Нажмите на день, чтобы увидеть всё и поставить задачу на этот день.</div>`;
   if(calPanel) calPaintPanel();
 }
 // ширина окна перешла границу телефона — перерисовать (сетка ↔ список дней)
@@ -7169,15 +7345,16 @@ try{ window.matchMedia('(max-width:820px)').addEventListener('change', ()=>{ con
 function calDayTitle(d){ const dt=new Date(d+'T00:00:00'); return `${['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][dt.getDay()]}, ${dt.getDate()} ${CAL_MONTHS_GEN[dt.getMonth()]}`; }
 function calPanelHtml(d){
   const it=calEvents(calTasks, d, d)[d]||[], L=calUi.layers;
-  const ts=calSortTasks(it.filter(x=>x.k==='task')), chg=it.filter(x=>x.k==='chg'), sup=it.filter(x=>x.k==='sup');
+  const ts=calSortTasks(it.filter(x=>x.k==='task')), chg=it.filter(x=>x.k==='chg'), sup=it.filter(x=>x.k==='sup'), rad=it.filter(x=>x.k==='rad');
   const sec=(t,body)=>`<div class="cal-sec">${t}</div>${body}`;
   let h=`<div class="row" style="justify-content:space-between;align-items:center;"><h3 style="margin:0;">${calDayTitle(d)}${d===todayISO()?' · сегодня':''}</h3><button type="button" class="btn secondary" data-mclose>Закрыть</button></div>`;
+  if(L.radar && rad.length) h+=sec('Инфоповоды', rad.map(x=>`<div class="cal-row"><div class="grow"><b>${hmEsc(x.o.name)}</b><div class="muted sm">${hmEsc(RADAR_TYPES[x.o.t]||RADAR_TYPES.custom)} · ${fmtRuDate(x.o.start).slice(0,5)} — ${fmtRuDate(x.o.end)} · подходит карточек: ${x.n}</div></div><button type="button" class="btn secondary" data-calradar="1">Открыть в радаре</button></div>`).join(''));
   if(L.tasks) h+=sec('Задачи', (ts.map(x=>{ const t=x.t, who=taskPeople(t).map(p=>staffName(p.email)).join(', ')||'без исполнителя', st=(TASK_COLS.find(c=>c[0]===x.st)||TASK_COLS[0])[1];
       return `<div class="cal-row click" data-calopen="${hmEsc(t.id)}"><span class="tk-pr-${t.prio||'mid'}">●</span><div class="grow"><b>${hmEsc(t.title)}</b><div class="muted sm">${hmEsc(who)} · ${st}${x.st!=='done' && t.due<todayISO()?' · <span class="neg">просрочено</span>':''}</div></div></div>`; }).join('')
       || '<div class="muted sm">Задач с этим сроком нет</div>')+`<div class="row" style="margin-top:6px;"><button type="button" class="btn secondary" data-calnewtask="${d}">+ Задача на этот день</button></div>`);
   if(L.changes && chg.length) h+=sec('Изменения карточек', chg.map(x=>`<div class="cal-row"><div class="grow"><b>${hmEsc(calProdLbl(x.p))}</b><div class="muted sm">${hmEsc(x.types.map(t=>(CHANGE_TYPES[t]||CHANGE_TYPES.other).label).join(', ')||'тип не указан')}${x.note?' · '+hmEsc(x.note):''}</div></div><button type="button" class="btn secondary" data-calprod="${hmEsc(x.p.id)}">Открыть товар</button></div>`).join(''));
   if(L.supply && sup.length) h+=sec('Поставки', sup.map(({ch,o})=>{ const names=[...new Set((o.items||[]).map(i=>calRowName(i.rowKey, i.offer)))].join(', ');
-      return `<div class="cal-row"><span class="badge ${ch}">${MP_LABEL[ch]}</span><div class="grow"><b>№${hmEsc(o.number||o.id||'')}</b>${o.brand?' · '+hmEsc(o.brand):''}${o.warehouse?' · '+hmEsc(o.warehouse):''} · ${fmt(calSupQty(o))} шт<div class="muted sm">${hmEsc(names)}${o.slot?'':' · дата создания, слота ещё нет'}</div></div><span class="${o.stage==='before'?'amb':calSupDone(o)?'pos':''}">${hmEsc(o.stateRu||'')}</span></div>`; }).join(''));
+      return `<div class="cal-row">${mpIcon(ch)}<div class="grow"><b>№${hmEsc(o.number||o.id||'')}</b>${o.brand?' · '+hmEsc(o.brand):''}${o.warehouse?' · '+hmEsc(o.warehouse):''} · ${fmt(calSupQty(o))} шт<div class="muted sm">${hmEsc(names)}${o.slot?'':' · дата создания, слота ещё нет'}</div></div><span class="${o.stage==='before'?'amb':calSupDone(o)?'pos':''}">${hmEsc(o.stateRu||'')}</span></div>`; }).join(''));
   return h;
 }
 function calPaintPanel(){
@@ -7206,6 +7383,7 @@ function calPanelClick(e){
   if(nt){ calPanel.m.close(); openTaskEditor(null, {due:nt.dataset.calnewtask}); return; }
   const pr=e.target.closest('[data-calprod]');
   if(pr){ calPanel.m.close(); openProductDaily(pr.dataset.calprod); return; }
+  if(e.target.closest('[data-calradar]')){ calPanel.m.close(); goTab('radar'); return; }
 }
 function calClick(e){
   const nav=e.target.closest('[data-calnav]');
@@ -7290,6 +7468,7 @@ function openTaskEditor(t, preset){
   const m=openModal(`<h2>${isNew?(v.sugId?'Принять в работу':'Новая задача'):'Задача'}</h2>
     <div class="md-f"><label>Что сделать</label><input id="tkeTitle" value="${hmEsc(v.title)}" placeholder="Например, проверить ставки после акции"></div>
     <div class="md-f"><label>Описание</label><textarea id="tkeDesc" rows="2">${hmEsc(v.desc||'')}</textarea></div>
+    ${(v.copy||[]).length?`<div class="md-f tke-copy">${v.copy.map((c,i)=>`<button type="button" class="btn secondary" data-tkcopy="${i}">${hmEsc(c.label)}</button>`).join(' ')}</div>`:''}
     ${isNew || v.src==='api' ? '' : taskLinksHtml(v)}
     <div class="md-row">
       <div class="md-f"><label>Приоритет</label><select id="tkePrio">${Object.entries(TASK_PRIO).map(([k,x])=>`<option value="${k}"${v.prio===k?' selected':''}>${x[0]}</option>`).join('')}</select></div>
@@ -7315,7 +7494,7 @@ function openTaskEditor(t, preset){
     </div>
     ${v.sugLast ? `<div class="md-f"><label>Совет повторился ${sugDate(v.sugLast.date)}</label><div class="tke-sug">${hmEsc(v.sugLast.text||v.sugLast.title||'')}${v.sugLast.reportUrl?`\n<a href="${hmEsc(v.sugLast.reportUrl)}" target="_blank" rel="noopener">Открыть свежий отчёт</a>`:''}</div></div>` : ''}
     ${(v.reports||[]).length ? `<div class="md-f"><label>Отчёты о выполнении</label><div class="tke-rep">${v.reports.slice().reverse().map(r=>`<div><b>${hmEsc(staffName(r.by)||r.by||'')}</b> <span class="muted">${r.at?fmtRuDate(r.at.slice(0,10))+' '+r.at.slice(11,16):''}${(r.for||[]).length && !(r.for.length===1 && r.for[0]===r.by) ? ' · за '+hmEsc(r.for.map(staffName).join(', ')) : ''}</span><br>${hmEsc(r.text)}</div>`).join('')}</div></div>` : ''}
-    ${isNew?'':`<p class="note">${v.src==='decision'?'Создана из Центра решений. ':v.src==='api'?'Создана загрузкой API. ':v.src==='analytics'?hmEsc(v.sugSource||'Создана из «Аналитики МП»')+'. ':''}${v.createdBy?'Создал: '+hmEsc(staffName(v.createdBy))+(v.createdAt?', '+fmtRuDate(v.createdAt.slice(0,10)):''):''}</p>`}
+    ${isNew?'':`<p class="note">${v.src==='decision'?'Создана из Центра решений. ':v.src==='api'?'Создана загрузкой API. ':v.src==='analytics'?hmEsc(v.sugSource||'Создана из «Аналитики МП»')+'. ':v.src==='radar'?'Создана из «Радара карточек». ':''}${v.createdBy?'Создал: '+hmEsc(staffName(v.createdBy))+(v.createdAt?', '+fmtRuDate(v.createdAt.slice(0,10)):''):''}</p>`}
     <div class="md-err neg" id="tkeErr"></div>
     <div class="row md-acts">
       <button class="btn" id="tkeSave">Сохранить</button>
@@ -7377,7 +7556,7 @@ function openTaskEditor(t, preset){
   }
   // товары: поиск (по названию — каждая карточка и «все карточки» товара), выбранные — плашками с ×
   let selPids=[...taskPids(v)];
-  const paintProds=()=>{ $('tkeProds').innerHTML = selPids.length ? selPids.map(id=>{ const p=state.products.find(x=>x.id===id); return p? `<span class="tk-prod"><span class="badge ${p.mp}">${MP_LABEL[p.mp]}</span>${hmEsc(p.name)}<button type="button" data-unpid="${id}" title="Убрать">×</button></span>` : ''; }).join('') : '<span class="muted sm">не привязана к товару</span>'; };
+  const paintProds=()=>{ $('tkeProds').innerHTML = selPids.length ? selPids.map(id=>{ const p=state.products.find(x=>x.id===id); return p? `<span class="tk-prod">${mpIcon(p.mp)}${hmEsc(p.name)}<button type="button" data-unpid="${id}" title="Убрать">×</button></span>` : ''; }).join('') : '<span class="muted sm">не привязана к товару</span>'; };
   paintProds();
   const pIn=$('tkePSearch'), pRes=$('tkePRes');
   pIn.addEventListener('input', ()=>{
@@ -7409,6 +7588,8 @@ function openTaskEditor(t, preset){
   // описание — во всю высоту текста, без своей прокрутки
   const grow=()=>{ const ta=$('tkeDesc'); ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; };
   $('tkeDesc').addEventListener('input', grow); setTimeout(grow, 0);
+  m.el.querySelectorAll('[data-tkcopy]').forEach(b=>b.addEventListener('click', async ()=>{ const c=v.copy[+b.dataset.tkcopy];
+    try{ await navigator.clipboard.writeText(c.text); homeToast('Скопировано — вставьте в нужное место'); }catch(_){ homeToast('Не удалось скопировать — выделите текст в описании'); } }));
   setTimeout(()=>$('tkeTitle').focus(), 30);
   $('tkeSave').addEventListener('click', async ()=>{
     const title=$('tkeTitle').value.trim();
@@ -7471,6 +7652,801 @@ function afterTasksChanged(){
   if(vis('tab-daily')) renderDailyTasks();
 }
 
+/* ======================= РАДАР КАРТОЧЕК (шаг 1, 21.12.2026, план согласован Ольгой) =======================
+   Инфоповоды на 2/4/6 недель и идеи обновления карточек (оффер 3–6 слов, визуал, формат, сроки) — по товарам Воронки.
+   Поводы: встроенный календарь RADAR_RULES (пересчитывается на каждый год; руководитель отключает правило или меняет даты
+   и приоритет — документ radar:settings.rules) и ручные события radarev:<id> (добавляет любой сотрудник).
+   Акции площадок как поводы не берём (решение Ольги 21.12.2026). Ежемесячных «дежурных» тем нет.
+   Сценарий товара (увлажнение, сад, душ…) решает, к каким поводам подходит карточка: угадывается по названию,
+   руководитель меняет в блоке «Сценарии товаров» (radar:settings.profiles {id карточки: сценарий}).
+   Идея — одна на пару «повод × товар» (все карточки товара на площадках, замечание Ольги 21.12.2026), считается при открытии;
+   сохранённая — документ radaridea:<id> {v:2, fam, pids, tasks:{карточка: задача}, pub:{карточка:{at}}, back:{карточка: задача}};
+   ищется по поводу и карточкам товара. Статусы идеи: new → accepted (по задаче на каждую выбранную карточку, исполнители —
+   сотрудники площадки) | rejected (в этом поводе больше не предлагается). У карточки: задача поставлена → в работе →
+   «Опубликована» — сама, когда задачу закрыли как выполненную (radarSyncDone); тогда же ставится задача «Вернуть прежний
+   вариант» на день после повода. Принять и отклонить — руководитель (canSettings), правки идеи — все.
+   Свои ежегодные поводы руководителя — radar:settings.custom [{id, name, t, start, end, prio, ps}].
+   Подсказки из данных: остаток карточки (как в Центре решений), падение заказов (решение drop: Центра решений),
+   «в акции» — в последний заполненный день. Офферы и визуалы — шаблоны: проверяются человеком (база знаний — шаг 2).
+   Радар ничего не публикует на площадках. */
+const RADAR_PROFILES={air:'Увлажнение воздуха', garden:'Сад и дача', shower:'Походный душ', repair:'Кузовной ремонт и покраска', kitchen:'Кухня', other:'Другое'};
+const RADAR_ALL=Object.keys(RADAR_PROFILES);
+const RADAR_TYPES={holiday:'Праздник', gift:'Подарки', season:'Сезон', promo:'Распродажа', custom:'Другое'};
+const RADAR_KONK='От конкурентов';   // группа советов «Аналитики МП» по обложке (tasksug: с block «Контент», решение Ольги 22.12.2026)
+const RADAR_FORMATS={cover:'Главное фото · 3:4', gallery:'Слайд галереи · 3:4', rich:'Рич-контент'};   // «Слайд управления» и «Лендинг» убраны (Ольга, 22.12.2026)
+const RADAR_STATUS={new:'Новая', accepted:'Принята', work:'В работе', published:'Опубликована', rejected:'Отклонена'};
+// даты — ММ-ДД; конец раньше начала — повод переходит через Новый год
+const RADAR_RULES=[
+  {id:'ny', name:'Новый год', t:'holiday', theme:'gift', start:'12-11', end:'01-01', prio:'high', ps:RADAR_ALL},
+  {id:'giftwinter', name:'Подарки к зиме', t:'gift', theme:'gift', start:'11-10', end:'12-10', prio:'mid', ps:RADAR_ALL},
+  {id:'winterdry', name:'Сухой воздух зимой', t:'season', theme:'dry', start:'12-01', end:'02-28', prio:'high', ps:['air']},
+  {id:'prune', name:'Подготовка к обрезке сада', t:'season', theme:'prune', start:'01-15', end:'03-20', prio:'mid', ps:['garden']},
+  {id:'feb23', name:'23 февраля', t:'holiday', theme:'gift', start:'02-02', end:'02-23', prio:'high', ps:['garden','shower','repair','kitchen','other']},
+  {id:'mar8', name:'8 Марта', t:'holiday', theme:'gift', start:'02-16', end:'03-08', prio:'high', ps:['air','garden','kitchen','other']},
+  {id:'carspring', name:'Ремонт авто после зимы', t:'season', theme:'carspring', start:'03-10', end:'05-15', prio:'mid', ps:['repair']},
+  {id:'dacha', name:'Начало дачного сезона', t:'season', theme:'dacha', start:'03-16', end:'05-05', prio:'high', ps:['garden','shower']},
+  {id:'may', name:'Майские праздники', t:'holiday', theme:'rest', start:'04-14', end:'05-10', prio:'mid', ps:['garden','shower','kitchen','other']},
+  {id:'trips', name:'Летние поездки и дача', t:'season', theme:'trip', start:'05-12', end:'08-31', prio:'mid', ps:['shower']},
+  {id:'ac', name:'Сезон кондиционеров', t:'season', theme:'ac', start:'06-01', end:'08-31', prio:'low', ps:['air']},
+  {id:'gardenautumn', name:'Подготовка сада к осени', t:'season', theme:'autumn', start:'08-10', end:'10-31', prio:'mid', ps:['garden']},
+  {id:'carwinter', name:'Подготовка авто к зиме', t:'season', theme:'carwinter', start:'09-15', end:'11-15', prio:'low', ps:['repair']},
+  {id:'heating', name:'Отопительный сезон', t:'season', theme:'dry', start:'09-20', end:'11-30', prio:'high', ps:['air']},
+  {id:'1111', name:'Распродажа 11.11', t:'promo', theme:'promo', start:'10-28', end:'11-11', prio:'mid', ps:RADAR_ALL}
+];
+// темы оффера (замечание Ольги 21.12.2026): радар подсказывает, о чём сказать; сам оффер 3–6 слов придумывает сотрудник
+const RADAR_THEMES={
+  gift:{air:'Подарок для дома: уют и комфорт близким', garden:'Подарок садоводу: облегчает работу в саду', shower:'Подарок тем, кто любит походы и дачу', repair:'Подарок мастеру кузовного ремонта', kitchen:'Подарок для домашней кухни', other:'Полезный подарок к празднику'},
+  rest:{garden:'Выходные на даче: меньше работы, больше отдыха', shower:'Комфорт на загородных выходных', kitchen:'Праздничный стол без хлопот', other:'Больше времени на отдых'},
+  dry:{air:'Отопление сушит воздух — товар возвращает влажность'}, ac:{air:'Кондиционер сушит воздух — товар увлажняет'},
+  prune:{garden:'Сезон обрезки: инструмент готов к работе'}, autumn:{garden:'Осенние работы в саду'},
+  dacha:{garden:'Старт дачного сезона: всё для работ в саду', shower:'Душ на даче без водопровода'},
+  trip:{shower:'Свежесть в поездке и походе'},
+  carspring:{repair:'После зимы на кузове вмятины — ремонт своими руками'}, carwinter:{repair:'Подготовка кузова к зиме'},
+  promo:Object.fromEntries(RADAR_ALL.map(k=>[k, 'Выгодный момент для покупки — без обещаний скидки']))
+};
+const RADAR_SCENES={air:'Прибор в исходном ракурсе в жилой комнате, туман подсвечен на контрастном фоне',
+  garden:'Инструмент крупно рядом с веткой или грядкой, фокус на рабочей части',
+  shower:'Душ рядом с ёмкостью воды на даче или в походе, на втором плане — садовая дорожка',
+  repair:'Инструмент в мастерской рядом с кузовной панелью, боковой свет подчёркивает контур металла',
+  kitchen:'Прибор на кухонной столешнице, рядом готовое блюдо',
+  other:'Товар крупно в привычной обстановке покупателя'};
+function radarGuessProfile(name){
+  const n=(name||'').toLowerCase();
+  if(/увлажн/.test(n)) return 'air';
+  if(/душ/.test(n)) return 'shower';
+  if(/споттер|краскопульт|кузов/.test(n)) return 'repair';
+  if(/аэрогрил|гриль|мультивар|кухн/.test(n)) return 'kitchen';
+  if(/секатор|пил[аы]\b|пила|культиватор|штанг|сад|кусторез|триммер|сучкорез/.test(n)) return 'garden';
+  return 'other';
+}
+const radarWords=s=>(String(s||'').match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]).length;
+// обещания, которые нельзя давать без подтверждения (подсказка; проверка по базе знаний — шаг 2)
+const RADAR_RISKY=/(гарант|лучш|самый|самая|самое|№\s*1|100\s*%|99[,.]9|без\s+ожог|безопасн|навсегда|вечн|на\s+неделю|36\s*ч|120\s*ч)/i;
+function radarOfferCheck(s){
+  const t=String(s||'').trim(); if(!t) return {ok:false, msg:'Оффер не заполнен'};
+  const n=radarWords(t);
+  if(n<3 || n>6) return {ok:false, msg:`В оффере ${n} ${n===1?'слово':n<5?'слова':'слов'} — нужно от 3 до 6`};
+  const r=RADAR_RISKY.exec(t);
+  return {ok:true, warn: r ? `Проверьте обещание «${r[0]}»: его нужно подтвердить характеристиками или инструкцией` : ''};
+}
+const RADAR_CARD_ST={new:'Новая', accepted:'Задача поставлена', work:'В работе', published:'Опубликована', skip:'Без задачи', rejected:'Отклонена'};
+const RADAR_CHECK=['Проверить характеристики и обещания в оффере', 'Подготовить макет', 'Выложить на площадку'];
+const RADAR_CHECK_OFFER='Придумать оффер 3–6 слов по теме';   // первый подпункт, если оффер ещё не написан
+// значок площадки и приоритет «столбиками» — общие для всей Воронки: mpIcon, prioBars (объявлены рядом с MP_LABEL)
+const radarMpIcon=(mp, small)=>mpIcon(mp, small);
+const radarMpOrder=mp=>{ const i=Object.keys(MP_LABEL).indexOf(mp); return i<0?9:i; };
+const radarPrio=(prio, suffix)=>prioBars(prio, suffix);
+const radarUi={weeks:6, mp:'', prod:'', status:'', open:new Set()};
+try{ const w=+localStorage.getItem('radarWeeks'); if([2,4,6].includes(w)) radarUi.weeks=w; }catch(_){}
+let radarData=null;     // {settings, events, ideas, stock, promo, arts, at}
+const radarEnd=()=>datePlusDays(todayISO(), radarUi.weeks*7-1);
+function radarProfileOf(p, settings){ const s=((settings||{}).profiles||{})[p.id]; return RADAR_PROFILES[s] ? s : radarGuessProfile(p.name); }
+// встроенные правила + свои ежегодные поводы руководителя
+function radarAllRules(settings){
+  const own=(((settings||{}).custom)||[]).filter(r=>r && r.id && r.name && /^\d\d-\d\d$/.test(r.start||'') && /^\d\d-\d\d$/.test(r.end||''))
+    .map(r=>({...r, t:RADAR_TYPES[r.t]?r.t:'custom', theme:r.t==='gift'?'gift':r.t==='promo'?'promo':'custom', prio:TASK_PRIO[r.prio]?r.prio:'mid', ps:(r.ps||[]).length?r.ps:RADAR_ALL, custom:true}));
+  return RADAR_RULES.concat(own);
+}
+// поводы (правила + разовые события) за прошлый, текущий и следующий год
+/* Идеи ChatGPT (решения Ольги 22.12.2026): поводы ищет ChatGPT и пишет в Google Таблицу; сервер читает её (gpt_radar_sync.js) в gptradar:data.
+   Пока таблица живая, встроенные поводы календаря выключены (свои поводы руководителя и разовые события работают).
+   Страховка: таблицу не обновляли дольше RADAR_GPT_STALE дней (или её нет) — встроенные поводы включаются сами. */
+const RADAR_GPT='Идеи ChatGPT', RADAR_GPT_STALE=7;
+const RADAR_ACT_ORD={'Пора публиковать':0, 'Пора снимать':1, 'Актуально':2, 'Пора готовить':3, 'Наблюдаем':4, 'Архив':9};
+const RADAR_ACT_CLS={'Пора публиковать':'pos', 'Пора снимать':'amb', 'Актуально':'pos', 'Пора готовить':'amb', 'Наблюдаем':'muted', 'Архив':'muted'};
+function radarGptState(doc){
+  if(!doc || !Array.isArray(doc.ideas)) return {on:false, days:null, why:'таблица ChatGPT ещё не подключена'};
+  const upd=String(doc.sheetUpdated||'').slice(0,10), days=upd ? Math.round((new Date(todayISO()+'T00:00:00')-new Date(upd+'T00:00:00'))/864e5) : null;
+  if(days===null || days>RADAR_GPT_STALE) return {on:false, days, why:days===null?'в таблице ChatGPT нет даты обновления':`таблицу ChatGPT не обновляли ${days} дн.`};
+  return {on:true, days};
+}
+function radarGptOcc(g){
+  const start=g.pubFrom||g.mockBy||todayISO();
+  let end=g.check ? datePlusDays(g.check,-1) : (g.pubTo||start); if(end<start) end=start;
+  return {key:'gpt', name:RADAR_GPT, t:'custom', start, end, prio:g.prio||'mid', src:'gpt'};
+}
+const radarIsoRu=s=>s ? fmtRuDate(s).slice(0,5) : '';
+function radarGptDates(g){
+  const a=[];
+  if(g.mockBy) a.push('макет до '+radarIsoRu(g.mockBy));
+  if(g.pubFrom || g.pubTo) a.push('публикация '+(g.pubFrom?'с '+radarIsoRu(g.pubFrom):'')+(g.pubTo?' по '+radarIsoRu(g.pubTo):''));
+  if(g.check) a.push('проверить или снять '+radarIsoRu(g.check));
+  return a.length ? a.join(' · ') : 'без дат — по условию';
+}
+const radarActBadge=act=>`<span class="rd-act ${RADAR_ACT_CLS[act]||''}">${hmEsc(act)}</span>`;
+// строка о таблице ChatGPT над списком: когда обновлена, страховка, ошибки строк (руководителю)
+function radarGptStatusHtml(lead){
+  const doc=(radarData||{}).gpt; if(!doc) return `<p class="note rd-gpts">Идеи ChatGPT: таблица ещё не подключена — поводы берутся из встроенного календаря.</p>`;
+  const st=radarGptState(doc), upd=doc.sheetUpdated ? fmtRuDate(doc.sheetUpdated.slice(0,10)).slice(0,5)+(doc.sheetUpdated.slice(11,16)?' '+doc.sheetUpdated.slice(11,16)+' МСК':'') : '—';
+  const errs=(doc.errors||[]);
+  return `<div class="note rd-gpts">${st.on
+      ? `Идеи ChatGPT: таблица обновлена ${upd}${st.days>2?` <span class="amb">— ${st.days} дн. назад, проверьте автоматизации ChatGPT; после ${RADAR_GPT_STALE} дн. включатся встроенные поводы</span>`:''}. Встроенные поводы календаря выключены, свои поводы и события работают.`
+      : `<span class="neg">Страховка: ${hmEsc(st.why)} — встроенные поводы календаря включены автоматически.</span> Когда ChatGPT снова обновит таблицу, они выключатся сами.`}
+    ${doc.lastError?` <span class="neg">Последнее чтение таблицы не удалось (${hmEsc(doc.lastError)}) — показаны идеи с прошлого раза.</span>`:''}
+    ${lead && errs.length?`<details class="rd-gerr"><summary class="amb">Ошибок в строках таблицы: ${errs.length}</summary><ul class="sm">${errs.map(e=>`<li>${hmEsc(e)}</li>`).join('')}</ul></details>`:''}</div>`;
+}
+// подробности идеи ChatGPT в окне идеи: даты, условие, креативы по форматам с промтом, сигналы
+function radarGptBlockHtml(g){
+  const cr=(g.creatives||[]).map((c,i)=>`<div class="rd-gcr"><div class="sm"><b>${hmEsc(RADAR_FORMATS[c.fmt]||'Формат не указан')}</b>${c.offer?` · «${hmEsc(c.offer)}»`:''}</div>
+      ${c.utp?`<div class="sm"><span class="muted">УТП и акцент:</span> ${hmEsc(c.utp)}</div>`:''}
+      ${c.plot?`<div class="sm"><span class="muted">Сюжет и условия:</span> ${hmEsc(c.plot)}</div>`:''}
+      ${c.prompt?`<div class="sm"><span class="muted">Промт для генерации</span> <button type="button" class="btn secondary sm-btn" data-rdcopy="${i}">Скопировать</button><div class="rd-prompt">${hmEsc(c.prompt)}</div></div>`:''}
+      ${c.src?`<div class="sm muted">Источник: ${hmEsc(c.src)}</div>`:''}</div>`).join('');
+  const sg=(g.signals||[]).map(s=>`<li>${hmEsc([s.date && radarIsoRu(s.date), s.type, s.region].filter(Boolean).join(' · '))}: ${hmEsc(s.text||'')}${s.action?` → ${hmEsc(s.action)}`:''}${s.src?` <span class="muted">(${hmEsc(s.src)})</span>`:''}</li>`).join('');
+  return `<div class="rd-gpt"><div class="sm">${radarActBadge(g.act)} <b>Повод «${hmEsc(g.occ)}»</b> · ${g.type==='event'?'событие':'сезон'} · ${hmEsc(radarGptDates(g))} · <span class="muted">${hmEsc(g.id)}, ChatGPT ${hmEsc((g.upd||'').slice(0,16))}</span></div>
+    ${g.cond?`<div class="sm rd-konk-t"><span class="muted">Условие:</span> ${hmEsc(g.cond)}</div>`:''}
+    ${cr?`<details class="rd-gd"${(g.creatives||[]).length===1?' open':''}><summary class="sm">Креативы от ChatGPT: ${(g.creatives||[]).length}</summary>${cr}</details>`:''}
+    ${sg?`<details class="rd-gd"><summary class="sm">Сигналы: ${(g.signals||[]).length}</summary><ul class="sm">${sg}</ul></details>`:''}</div>`;
+}
+/* Проверка оффера по базе знаний товаров (копия базы знаний ботов, kb_sync.js на сервере → kb:index, kb:doc:<файл>).
+   Цифры из оффера и идеи визуала ищутся в файле товара; слова оффера сверяются с пунктами «Что нельзя писать». Это подсказка, не запрет. */
+const radarKbDocCache={};
+function radarKbFiles(x){ const ids=new Set(x.cards.map(p=>p.id)); return (((radarData||{}).kb||{}).files||[]).filter(f=>(f.pids||[]).some(id=>ids.has(id))); }
+async function radarKbDocs(x){
+  const fs=radarKbFiles(x);
+  const docs=await Promise.all(fs.map(f=>radarKbDocCache[f.key] || (radarKbDocCache[f.key]=storeGet('kb:doc:'+f.key).catch(()=>null))));
+  return docs.filter(d=>d && d.text);
+}
+const RADAR_KB_STOP=new Set(['утвер','писат','назыв','товар','тольк','други','котор','через','более','можно','нельз','ответ','покуп','также','если','модел','указы','обеща','сравн','совет']);
+const radarStems=s=>[...new Set(String(s||'').toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]{5,}/g)||[])].map(w=>w.slice(0,5)).filter(w=>!RADAR_KB_STOP.has(w) && !/^\d+$/.test(w));
+function radarKbCheck(text, docs){
+  if(!docs.length) return null;
+  const all=docs.map(d=>d.text).join('\n').replace(/\u00a0/g,' ');
+  const nums=[...new Set((String(text||'').match(/\d+(?:[.,]\d+)?/g)||[]))];
+  const miss=nums.filter(n=>{ const a=n.replace(',','.'), b=n.replace('.',','); return ![a,b].some(v=>new RegExp('(^|[^\\d.,])'+v.replace('.','\\.')+'(?![\\d]|[.,]\\d)').test(all)); });
+  const st=new Set(radarStems(text));
+  const forb=docs.flatMap(d=>d.forbid||[]).filter(f=>radarStems(f).some(w=>st.has(w)));
+  return {titles:docs.map(d=>d.title), miss, forb, rules:docs.flatMap(d=>d.forbid||[])};
+}
+function radarKbHtml(r, hasFiles){
+  if(!hasFiles) return '<span class="amb">Товара нет в базе знаний — проверьте оффер по характеристикам вручную.</span>';
+  if(!r) return '<span class="muted">База знаний загружается…</span>';
+  const parts=[];
+  parts.push(r.miss.length ? `<span class="amb">Нет в базе знаний: ${r.miss.map(n=>'«'+hmEsc(n)+'»').join(', ')} — проверьте цифры.</span>` : '<span class="pos">Цифры сходятся с базой знаний.</span>');
+  if(r.forb.length) parts.push(`<span class="neg">Похоже на запрет: ${r.forb.map(hmEsc).join(' · ')}</span>`);
+  return `<div>${parts.join(' ')}</div><details class="rd-gd"><summary class="sm muted">Что нельзя писать — из базы знаний «${hmEsc(r.titles.join('», «'))}» (${r.rules.length})</summary><ul class="sm">${r.rules.map(t=>`<li>${hmEsc(t)}</li>`).join('')}</ul></details>`;
+}
+const radarKbText=r=>!r ? '' : (r.miss.length?`Нет в базе знаний: ${r.miss.join(', ')} — проверить цифры. `:'Цифры сходятся с базой знаний. ')+(r.forb.length?`Похоже на запрет: ${r.forb.join(' · ')}.`:'');
+const radarGptBack=g=>!!(g && (g.check || g.pubTo));   // вернуть прежний вариант — если у идеи есть срок «снять/проверить» или конец публикации
+function radarOccasions(settings, events, gptDoc){
+  const out=[], y=+todayISO().slice(0,4), rs=(settings||{}).rules||{}, gptOn=radarGptState(gptDoc).on;
+  radarAllRules(settings).forEach(r0=>{
+    const o=rs[r0.id]||{}; if(o.off) return;
+    if(gptOn && !r0.custom) return;   // встроенные — выключены, пока работает ChatGPT
+    const r=r0.custom ? r0 : {...r0, start:/^\d\d-\d\d$/.test(o.start||'')?o.start:r0.start, end:/^\d\d-\d\d$/.test(o.end||'')?o.end:r0.end, prio:TASK_PRIO[o.prio]?o.prio:r0.prio};
+    for(let yr=y-1; yr<=y+1; yr++){
+      const start=`${yr}-${r.start}`, end=r.end<r.start ? `${yr+1}-${r.end}` : `${yr}-${r.end}`;
+      out.push({key:`r-${r.id}-${yr}`, rule:r.id, name:r.name, t:r.t, theme:r.theme, start, end, prio:r.prio, ps:r.ps, pids:null, src:'rule'});
+    }
+  });
+  (events||[]).forEach(e=>{ if(e && e.id && e.start && e.end) out.push({key:'e-'+e.id, ev:e, name:e.name, t:e.t||'custom', theme:'custom', start:e.start, end:e.end, prio:e.prio||'mid', ps:null, pids:(e.pids||[]).length?e.pids:null, src:'manual'}); });
+  return out;
+}
+const radarFits=(occ, p, settings)=>occ.pids ? occ.pids.includes(p.id) : (occ.ps ? occ.ps.includes(radarProfileOf(p, settings)) : true);
+function radarDraft(occ, p, settings){
+  const pr=radarProfileOf(p, settings), th=occ.theme;
+  // событие или свой повод без готовой темы — общая тема «чем товар полезен к событию»
+  const topic=((RADAR_THEMES[th]||{})[pr]) || (th==='custom' ? `Чем товар полезен к событию «${occ.name}»` : '');
+  let accent='';
+  if(th==='gift') accent = occ.rule==='ny' ? 'Добавьте еловую ветку и тёплые огни в глубине кадра.' : 'Подарочная лента в цветах праздника рядом с товаром.';
+  else if(th==='dry' || th==='ac') accent='Причина сухости на заднем плане — '+(th==='ac'?'кондиционер.':'радиатор отопления.');
+  else if(['prune','autumn','dacha'].includes(th)) accent='Задний план — сад в нужный сезон.';
+  else if(th==='carspring' || th==='carwinter') accent='Сезонная деталь за окном мастерской: '+(th==='carspring'?'весенняя улица.':'первый снег.');
+  else if(th==='rest' || th==='trip') accent='Загородная обстановка, без лишних предметов.';
+  else if(th==='promo') accent='Выделите выгоду светом и композицией, без обещаний скидки.';
+  else accent=`Передайте тему «${occ.name}» через фон и сезонный реквизит.`;
+  const visual=RADAR_SCENES[pr]+'. '+accent+' Сохраните конструкцию и пропорции товара, текст — на свободном поле, не на товаре.';
+  const fmtK=(th==='gift' || th==='promo') ? 'cover' : 'gallery';
+  return {topic, offer:'', visual, fmt:fmtK, prio:occ.prio};
+}
+// товары: все активные карточки товара на площадках (как в фильтре «Задач»)
+function radarFams(){
+  const act=activeProducts();
+  return taskProductFamilies().map(f=>({key:f.key, name:f.name, ids:f.ids, cards:act.filter(p=>f.ids.has(p.id)).sort((a,b)=>radarMpOrder(a.mp)-radarMpOrder(b.mp))}))
+    .filter(f=>f.cards.length).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+}
+async function loadRadarData(){
+  const prods=activeProducts();
+  const [settings, evDocs, ideaDocs, artmap, sugDocs, season, gpt, kb]=await Promise.all([
+    storeGet('radar:settings'), storeListDocs('radarev:'), storeListDocs('radaridea:'), storeGet('wh:artmap').catch(()=>null),
+    storeListDocs('tasksug:').catch(e=>{ console.error('Радар: советы «Аналитики МП» не прочитались', e); return {}; }),
+    storeGet('season:wb').catch(()=>null), storeGet('gptradar:data').catch(e=>{ console.error('Радар: идеи ChatGPT не прочитались', e); return null; }), storeGet('kb:index').catch(e=>{ console.error('Радар: база знаний не прочиталась', e); return null; })]);
+  // советы по обложке из отчётов конкурентов (WB и Ozon) — неразобранные; принятые видны через сохранённую идею
+  const sugs=Object.values(sugDocs||{}).filter(x=>x && x.id && x.block==='Контент' && x.status==='new');
+  // остаток по карточке — так же, как в Центре решений; не прочитался — подсказки нет
+  let stock={};
+  try{ const zr=await zakupRowsWithSettings(), rows=await Promise.all(zr.map(x=>computeZakupRow(x.row, x.settings)));
+    prods.forEach(p=>{ const r=rows.find(c=>(c.members||[]).some(m=>m.id===p.id)); if(r && (r.stockFilled||{})[p.mp]) stock[p.id]=+r.stockByCh[p.mp]; }); }
+  catch(e){ console.error('Радар: остатки не прочитались', e); stock=null; }
+  // «в акции» — в последний заполненный день карточки
+  const promo={}, daily={};
+  try{ const dms=await Promise.all(prods.map(p=>getDailyMap(p.id).catch(()=>({}))));
+    prods.forEach((p,i)=>{ const dm=dms[i]||{}; daily[p.id]=dm; const d=Object.keys(dm).filter(k=>dm[k] && !dm[k].draft).sort().pop(); if(d && dm[d].promo==='yes') promo[p.id]=d; }); }
+  catch(e){ console.error('Радар: ежедневные данные не прочитались', e); }
+  const arts={}; Object.entries(artmap||{}).forEach(([mp,m])=>Object.entries(m||{}).forEach(([a,x])=>{ if(x && x.pid) (arts[x.pid]=arts[x.pid]||[]).push(a); }));
+  // идеи первой версии (по одной карточке, без v:2) не показываем
+  radarData={settings:settings||{rules:{}, profiles:{}, custom:[]}, events:Object.values(evDocs).filter(e=>e && e.id), ideas:Object.values(ideaDocs).filter(x=>x && x.id && x.v===2), sugs, season:season||null, gpt:gpt||null, kb:kb||null, stock, promo, daily, arts, at:new Date()};
+  return radarData;
+}
+/* Сезонность ниши (решение Ольги 22.12.2026): кривая MPSTATS по нише WB, продажи в штуках к среднему за год, % по месяцам.
+   Сервер обновляет её раз в месяц (season_sync.js). Ozon и Я.Маркет берут кривую WB-карточки того же товара.
+   Повод попадает на месяц с +30 % и выше — у новой идеи приоритет «Высокий». */
+const RADAR_MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const RADAR_MON_IN=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const RADAR_SEASON_PEAK=30, RADAR_SEASON_ON=10;
+function radarSeasonFam(fam){
+  const s=(radarData||{}).season; if(!s || !s.pids || !s.subjects) return null;
+  const p=fam.cards.find(c=>s.pids[c.id] && s.subjects[s.pids[c.id]]); if(!p) return null;
+  const id=s.pids[p.id]; return {id, ...s.subjects[id]};
+}
+// самый «сезонный» месяц внутри повода
+function radarSeasonPeak(cv, occ){
+  if(!cv || !occ || !occ.start || !occ.end) return null;
+  let best=null;
+  for(let d=occ.start.slice(0,7)+'-01', i=0; d<=occ.end && i<13; d=datePlusDays(d.slice(0,7)+'-28',4).slice(0,7)+'-01', i++){
+    const mo=+d.slice(5,7)-1, v=cv.m[mo]; if(v===null || v===undefined) continue;
+    if(!best || v>best.v) best={mo, v};
+  }
+  return best;
+}
+const radarPct0=v=>(v>0?'+':'')+v+' %';
+// начало сезона в ближайшие 2 месяца: «обновите обложку заранее»
+function radarSeasonSoon(fams){
+  const now=+todayISO().slice(5,7)-1, out=[];
+  fams.forEach(f=>{ const cv=radarSeasonFam(f); if(!cv) return;
+    for(const k of [1,2]){ const mo=(now+k)%12, prev=(mo+11)%12;
+      if(cv.m[mo]>=RADAR_SEASON_ON && cv.m[prev]<RADAR_SEASON_ON){
+        const pk=cv.m.indexOf(Math.max(...cv.m)); out.push({f, cv, mo, k, pk}); break; } } });
+  return out;
+}
+function radarSeasonBars(cv){
+  const mx=Math.max(...cv.m.map(Math.abs), 1), cur=+todayISO().slice(5,7)-1;
+  return `<span class="rd-sz" title="${hmEsc(cv.m.map((v,i)=>RADAR_MON[i]+' '+radarPct0(v)).join(' · '))}">${cv.m.map((v,i)=>
+    `<i class="${v>=0?'up':'dn'}${i===cur?' now':''}" style="height:${Math.max(2, Math.round(Math.abs(v)/mx*20))}px"></i>`).join('')}</span>`;
+}
+const radarKonkOcc=d=>({key:'konk', name:RADAR_KONK, t:'custom', start:d||todayISO(), end:d||todayISO(), prio:'mid', src:'konk'});
+// карточки идеи: подходящие к поводу + те, по которым уже есть задача или публикация
+function radarItem(x, occ, fam, fitIds, saved){
+  const cards=fam.cards.filter(p=>fitIds.has(p.id) || (x.tasks||{})[p.id] || (x.pub||{})[p.id]);
+  return {tasks:{}, pub:{}, back:{}, ...x, occ, fam, cards, saved};
+}
+// все идеи окна: рассчитанные + сохранённые (сохранённая заменяет рассчитанную: тот же повод и карточки того же товара)
+function radarIdeas(){
+  if(!radarData) return [];
+  const st=radarData.settings, today=todayISO(), end=radarEnd(), fams=radarFams();
+  const occs=radarOccasions(st, radarData.events, radarData.gpt).filter(o=>o.end>=today && o.start<=end);
+  const saved=radarData.ideas, used=new Set(), out=[];
+  const findSaved=(key, fam)=>saved.find(s=>!used.has(s.id) && s.occKey===key && (s.pids||[]).some(id=>fam.ids.has(id)));
+  occs.forEach(occ=>fams.forEach(fam=>{
+    const fit=fam.cards.filter(p=>radarFits(occ, p, st)); if(!fit.length) return;
+    const d=radarDraft(occ, fit[0], st), s=findSaved(occ.key, fam), fitIds=new Set(fit.map(p=>p.id));
+    if(s){ used.add(s.id); out.push(radarItem({...d, ...s}, occ, fam, fitIds, true)); }
+    else { const sp=radarSeasonPeak(radarSeasonFam(fam), occ); if(sp && sp.v>=RADAR_SEASON_PEAK) d.prio='high';
+      out.push(radarItem({id:occ.key+'~'+fam.key, ...d, status:'new'}, occ, fam, fitIds, false)); }
+  }));
+  // советы конкурентов: одна идея на совет, все карточки товара; заранее отмечена площадка отчёта
+  (radarData.sugs||[]).forEach(g=>{
+    const fam=fams.find(f=>(g.pids||[]).some(id=>f.ids.has(id))); if(!fam) return;
+    const id='k-'+g.id, s=saved.find(q=>q.id===id); if(s) used.add(id);
+    const occ=radarKonkOcc(g.reportDate);
+    const konk={sugId:g.id, report:g.sourceName||g.source||'', date:g.reportDate||'', mp:g.mp||'', text:g.text||'', url:g.reportUrl||''};
+    const d={topic:g.title||'', offer:'', visual:'', fmt:'cover', prio:TASK_PRIO[g.prio]?g.prio:'mid'};
+    out.push(radarItem(s ? {...d, ...s, konk:s.konk||konk} : {id, ...d, konk, status:'new'}, occ, fam, new Set(fam.cards.map(p=>p.id)), !!s));
+  });
+  // идеи ChatGPT: одна строка таблицы = один товар; карточки — площадки из таблицы (пусто — все); архив не показываем
+  ((radarData.gpt||{}).ideas||[]).forEach(g=>{
+    if(g.act==='Архив') return;
+    const fam=fams.find(f=>(g.pids||[]).some(id=>f.ids.has(id))); if(!fam) return;
+    const id='g-'+g.id, s=saved.find(q=>q.id===id); if(s) used.add(id);
+    const cr=(g.creatives||[]).find(c=>c.fmt==='cover') || (g.creatives||[])[0] || {};
+    const occ=radarGptOcc(g), d={topic:`Повод «${g.occ}»`, offer:cr.offer||'', visual:cr.utp||'', fmt:RADAR_FORMATS[cr.fmt]?cr.fmt:'cover', prio:g.prio||'mid'};
+    if(!s){ const sp=radarSeasonPeak(radarSeasonFam(fam), occ); if(sp && sp.v>=RADAR_SEASON_PEAK) d.prio='high'; }
+    const ids=new Set(fam.cards.filter(p=>!(g.mps||[]).length || g.mps.includes(p.mp)).map(p=>p.id));
+    out.push(radarItem(s ? {...d, ...s, gpt:g} : {id, ...d, gpt:g, status:'new'}, occ, fam, ids, !!s));
+  });
+  // свои идеи и принятые идеи поводов, которых в окне уже нет, — пока не опубликованы все карточки
+  saved.forEach(s=>{
+    if(used.has(s.id)) return;
+    const fam=fams.find(f=>(s.pids||[]).some(id=>f.ids.has(id))); if(!fam) return;
+    const inWin=s.end>=today && s.start<=end;
+    const occ=s.konk ? radarKonkOcc(s.start) : s.gpt ? radarGptOcc(s.gpt) : {key:s.occKey||'', name:s.name||'Своя идея', t:s.t||'custom', start:s.start, end:s.end, prio:s.prio||'mid', src:s.manual?'idea':'gone'};
+    const x=radarItem(s, occ, fam, new Set(s.pids||[]), true);
+    // опубликованные — ещё 8 дней после публикации, чтобы был виден итог эффекта
+    const recent=Object.values(s.pub||{}).some(p=>p && p.at>=datePlusDays(today,-8));
+    if((s.manual && (inWin || s.status==='accepted')) || (s.status==='accepted' && (radarViewStatus(x)!=='published' || inWin || recent))) out.push(x);
+  });
+  return out;
+}
+// состояние карточки в идее; «Опубликована» — задача закрыта как выполненная
+function radarCardState(x, p){
+  if(x.status==='rejected') return 'rejected';
+  if((x.pub||{})[p.id]) return 'published';
+  const tid=(x.tasks||{})[p.id];
+  if(!tid) return x.status==='accepted' ? 'skip' : 'new';
+  const t=tasksCache && tasksCache[tid];
+  if(!t) return 'accepted';
+  return t.status==='done' ? 'published' : t.status==='doing' ? 'work' : 'accepted';
+}
+function radarViewStatus(x){
+  if(x.status!=='accepted') return RADAR_STATUS[x.status] ? x.status : 'new';
+  const ss=(x.cards||[]).map(p=>radarCardState(x, p)).filter(s=>s!=='skip');
+  if(ss.length && ss.every(s=>s==='published')) return 'published';
+  if(ss.some(s=>s==='work' || s==='published')) return 'work';
+  return 'accepted';
+}
+function radarHints(x){
+  const out=[], d=radarData||{};
+  x.cards.forEach(p=>{
+    if(d.stock && d.stock[p.id]!==undefined){ const s=d.stock[p.id]; if(!(s>0)) out.push({cls:'neg', mp:p.mp, t:'Нет остатка — продвигать не стоит'}); else if(s<10) out.push({cls:'amb', mp:p.mp, t:`Остаток ${fmt(s)} шт`}); }
+    if(dcCache && (dcCache.list||[]).some(z=>z.key==='drop:'+p.id)) out.push({cls:'amb', mp:p.mp, t:'Заказы просели — проверьте обложку'});
+    if(d.promo && d.promo[p.id]) out.push({cls:'', mp:p.mp, t:`В акции (${fmtRuDate(d.promo[p.id]).slice(0,5)}) — оффер не должен спорить со скидкой`});
+  });
+  if(!x.konk && x.occ && x.occ.src!=='idea'){ const cv=radarSeasonFam(x.fam), sp=radarSeasonPeak(cv, x.occ);
+    if(sp && sp.v>=RADAR_SEASON_ON) out.push({cls:'pos', mp:'wb', t:`Спрос в нише: ${RADAR_MON[sp.mo]} ${radarPct0(sp.v)} к среднему за год${sp.v>=RADAR_SEASON_PEAK?' — пик сезона':''}`});
+    else if(sp && sp.v<=-20) out.push({cls:'amb', mp:'wb', t:`Не сезон: в нише ${radarPct0(sp.v)} к среднему — эффект будет слабее`}); }
+  return out;
+}
+const radarHintsHtml=hs=>hs.map(h=>`<div class="sm rd-hl ${h.cls}">${radarMpIcon(h.mp, true)}<span>${hmEsc(h.t)}</span></div>`).join('');
+const radarCardNoStock=p=>!!(radarData && radarData.stock && radarData.stock[p.id]!==undefined && !(radarData.stock[p.id]>0));
+const radarNoStock=x=>x.cards.length>0 && x.cards.every(radarCardNoStock);
+function radarOccWhen(o){
+  const t=todayISO();
+  if(o.start<=t) return o.end===t ? 'заканчивается сегодня' : `идёт, до ${fmtRuDate(o.end).slice(0,5)}`;
+  const n=Math.round((new Date(o.start+'T00:00:00')-new Date(t+'T00:00:00'))/864e5);
+  return `через ${n} дн.`;
+}
+const radarPeriod=o=>`${fmtRuDate(o.start).slice(0,5)} — ${fmtRuDate(o.end)}`;
+async function renderRadarTab(){
+  const body=document.getElementById('radarBody');
+  if(!radarData) body.innerHTML='<div class="panel"><div class="empty">Загрузка…</div></div>';
+  try{ await Promise.all([loadRadarData(), loadStaff(), tasksCache ? null : loadTasks()]); }
+  catch(e){ console.error('Радар: не удалось загрузить', e); body.innerHTML='<div class="panel"><div class="empty">Не удалось загрузить радар — проверьте соединение и откройте вкладку ещё раз.</div></div>'; return; }
+  paintRadar();
+}
+// мини-статусы карточек принятой идеи: значок площадки + точка (серая — задача поставлена, жёлтая — в работе, зелёная — опубликована)
+function radarCardsHtml(x){
+  return `<div class="rd-cs">${x.cards.map(p=>{ const s=radarCardState(x, p); if(s==='skip') return '';
+    return `<span class="rd-c rd-c-${s}" title="${hmEsc(MP_LABEL[p.mp])}: ${RADAR_CARD_ST[s]}">${radarMpIcon(p.mp, true)}</span>`; }).join('')}</div>`;
+}
+function paintRadar(){
+  const body=document.getElementById('radarBody'); if(!body || !radarData) return;
+  const lead=canSettings(), today=todayISO(), end=radarEnd();
+  const fams=radarFams();
+  if(radarUi.prod && !fams.some(f=>f.key===radarUi.prod)) radarUi.prod='';
+  const all=radarIdeas();
+  // отклонённые не показываются, пока не выбран фильтр «Отклонена»
+  const list=all.filter(x=>(!radarUi.mp || x.cards.some(p=>p.mp===radarUi.mp)) && (!radarUi.prod || x.fam.key===radarUi.prod)
+    && (radarUi.status ? radarViewStatus(x)===radarUi.status : x.status!=='rejected'));
+  // группы по поводам: по дате начала
+  const g=new Map();
+  list.forEach(x=>{ const k=x.occ.key||('i-'+x.id); if(!g.has(k)) g.set(k,{occ:x.occ, items:[]}); g.get(k).items.push(x); });
+  const gOrd=o=>o.src==='gpt'?-1:o.src==='konk'?1:0;
+  const groups=[...g.values()].sort((a,b)=>gOrd(a.occ)-gOrd(b.occ) || a.occ.start.localeCompare(b.occ.start) || a.occ.name.localeCompare(b.occ.name,'ru'));
+  const so={new:0, accepted:1, work:2, published:3, rejected:4}, po={high:0,mid:1,low:2};
+  groups.forEach(gr=>gr.items.sort((a,b)=>(a.gpt&&b.gpt ? (RADAR_ACT_ORD[a.gpt.act]??5)-(RADAR_ACT_ORD[b.gpt.act]??5) || (a.occ.start).localeCompare(b.occ.start) : 0) || radarNoStock(a)-radarNoStock(b) || so[radarViewStatus(a)]-so[radarViewStatus(b)] || (po[a.prio]??1)-(po[b.prio]??1) || a.fam.name.localeCompare(b.fam.name,'ru')));
+  const nOcc=new Set(all.map(x=>x.occ.key)).size, nNew=all.filter(x=>radarViewStatus(x)==='new').length, nWork=all.filter(x=>['accepted','work'].includes(radarViewStatus(x))).length;
+  const seg=`<div class="segmented">${[2,4,6].map(n=>`<button type="button" data-rdweeks="${n}"${n===radarUi.weeks?' class="active"':''}>${n} нед.</button>`).join('')}</div>`;
+  const rowHtml=x=>{ const vs=radarViewStatus(x), hs=radarHints(x);
+    const arts=x.cards.map(p=>(radarData.arts[p.id]||[])[0]).filter(Boolean).slice(0,3).join(', ');
+    return `<div class="rd-row${radarNoStock(x)?' rd-dim':''}" data-rdidea="${hmEsc(x.id)}" tabindex="0" role="button" title="Открыть идею">
+      <div class="rd-p"><b>${hmEsc(x.fam.name)}</b><div class="rd-mps">${x.cards.map(p=>radarMpIcon(p.mp)).join('')}${arts?`<span class="muted sm">арт. ${hmEsc(arts)}</span>`:''}</div></div>
+      <div class="rd-o">${x.offer?`«${hmEsc(x.offer)}»`:x.topic?`<span class="muted">Тема:</span> ${hmEsc(x.topic)}`:'<span class="muted">тема не задана</span>'}<div class="muted sm">${hmEsc(RADAR_FORMATS[x.fmt]||'')}${x.gpt?` · ${radarActBadge(x.gpt.act)} «${hmEsc(x.gpt.occ)}» · ${hmEsc(radarGptDates(x.gpt))}`:''}${x.konk?' · '+radarMpIcon(x.konk.mp, true)+' '+hmEsc(radarKonkName(x.konk))+' от '+fmtRuDate(x.konk.date).slice(0,5):''}</div></div>
+      <div class="rd-h">${radarHintsHtml(hs)||'<span class="muted sm">—</span>'}</div>
+      <div class="rd-pr">${radarPrio(x.prio)}</div>
+      <div class="rd-s"><span class="rd-st rd-st-${vs}">${RADAR_STATUS[vs]}</span>${x.status==='accepted'?radarCardsHtml(x)+radarEffectShort(x):''}</div>
+    </div>`; };
+  const groupHtml=gr=>{ const o=gr.occ, ev=o.ev, mine=ev && (lead || (ev.by||'')===myEmail());
+    const nN=gr.items.filter(x=>radarViewStatus(x)==='new').length;
+    return `<div class="panel rd-occ">
+      <div class="rd-oh"><div class="grow"><h3>${hmEsc(o.name)}</h3>
+        <div class="muted sm">${o.src==='gpt'?'Поводы и креативы, которые нашёл ChatGPT (таблица «Календарь актуализации карточек»). Оффер подставлен готовым — его можно поправить':o.src==='konk'?'Советы по обложке из отчётов «Аналитики МП» о конкурентах на WB и Ozon — без сроков повода':`${hmEsc(RADAR_TYPES[o.t]||RADAR_TYPES.custom)} · ${radarPeriod(o)}`}${o.src==='konk'||o.src==='gpt'?'':` · <b class="${o.start<=today?'pos':''}">${radarOccWhen(o)}</b>`}${o.src==='manual'?' · разовое событие'+(ev.by?' ('+hmEsc(staffName(ev.by))+')':''):o.src==='gone'?' · повод вне окна или отключён':''}${ev && ev.note?' · '+hmEsc(ev.note):''}</div></div>
+        ${nN?`<span class="rd-nn">новых: ${nN}</span>`:''}
+        ${mine?`<button type="button" class="btn secondary" data-rdevedit="${hmEsc(ev.id)}">Изменить</button>`:''}
+      </div>
+      <div class="rd-list"><div class="rd-row rd-head"><div>Товар и площадки</div><div>Тема оффера и формат</div><div>Подсказки из данных</div><div>Приоритет</div><div>Статус</div></div>${gr.items.map(rowHtml).join('')}</div>
+    </div>`; };
+  body.innerHTML=`<div class="tk-cnt">
+      <div class="panel tk-c"><b>${nOcc}</b><span>поводов в окне</span></div>
+      <div class="panel tk-c"><b class="${nNew?'amb':''}">${nNew}</b><span>новых идей</span></div>
+      <div class="panel tk-c"><b>${nWork}</b><span>принято и в работе</span></div>
+    </div>
+    <div class="tk-f">${seg}<span class="muted sm">${fmtRuDate(today)} — ${fmtRuDate(end)}</span>
+      <select id="rdMp"><option value="">Все площадки</option>${Object.entries(MP_LABEL).map(([k,v])=>`<option value="${k}"${radarUi.mp===k?' selected':''}>${v}</option>`).join('')}</select>
+      <select id="rdProd"><option value="">Все товары</option>${fams.map(f=>`<option value="${hmEsc(f.key)}"${radarUi.prod===f.key?' selected':''}>${hmEsc(f.name)}</option>`).join('')}</select>
+      <select id="rdStatus"><option value="">Все статусы</option>${Object.entries(RADAR_STATUS).map(([k,v])=>`<option value="${k}"${radarUi.status===k?' selected':''}>${v}</option>`).join('')}</select>
+      ${(radarUi.mp||radarUi.prod||radarUi.status)?'<button type="button" class="btn secondary" id="rdReset">Сбросить фильтры</button>':''}
+    </div>
+    ${(()=>{ const ss=radarSeasonSoon(fams); return ss.length?`<div class="panel rd-soon"><b>Скоро сезон — обновите обложку заранее</b>${ss.map(s=>`<div class="sm">${hmEsc(s.f.name)}: спрос растёт с ${RADAR_MON[s.mo].replace(/ь$/,'я').replace(/й$/,'я').replace(/т$/,'та')} (${radarPct0(s.cv.m[s.mo])}), пик в ${RADAR_MON_IN[s.pk]} (${radarPct0(s.cv.m[s.pk])})</div>`).join('')}</div>`:''; })()}
+    ${radarGptStatusHtml(lead)}
+    <p class="note" style="margin:0 0 12px;">Одна идея — на товар целиком; задачи ставятся по площадкам. Радар подсказывает тему оффера и визуал по сценарию товара; сам оффер (3–6 слов) придумывает сотрудник и проверяет по характеристикам. Радар ничего не меняет на площадках: карточка становится «Опубликована», когда её задачу закрыли как выполненную.${radarData.stock===null?' <span class="neg">Остатки не прочитались — подсказки «нет остатка» не показаны.</span>':''}</p>
+    ${groups.length ? groups.map(groupHtml).join('') : `<div class="panel"><div class="empty">${all.length?'По этим фильтрам идей нет.':'На этот период подходящих поводов нет — изменений не требуется.'}</div></div>`}
+    ${lead ? radarSettingsHtml() : ''}`;
+}
+const radarDDMM=s=>s.slice(3,5)+'.'+s.slice(0,2);
+const radarPsText=ps=>(!ps || !ps.length || ps.length===RADAR_ALL.length) ? 'все товары' : ps.map(k=>RADAR_PROFILES[k]).join(', ');
+function radarSettingsHtml(){
+  const st=radarData.settings, rs=st.rules||{};
+  const fams=radarFams();
+  const famProfile=f=>radarProfileOf(f.cards[0], st);
+  const famSet=f=>f.cards.some(p=>(st.profiles||{})[p.id]);
+  return `<details class="panel rd-set" id="rdRules"${radarUi.open.has('rules')?' open':''}><summary>Календарь поводов <span class="muted sm">– повторяются каждый год: добавить свой, отключить, поменять даты и приоритет</span></summary>
+      ${radarGptState(radarData.gpt).on?'<p class="note">Сейчас поводы ищет ChatGPT — встроенные поводы ниже не создают идей. Они включатся сами, если таблицу ChatGPT не обновлять дольше '+RADAR_GPT_STALE+' дн. Свои поводы работают всегда.</p>':''}
+      <div class="rd-sbar"><button type="button" class="btn secondary" id="rdAddRule">+ Повод в календарь</button>
+        <span class="muted sm">Разовое событие с точными датами (например, распродажа площадки) — кнопка «+ Событие» вверху вкладки.</span></div>
+      <div class="rd-rules">${radarAllRules(st).map(r=>{ const o=rs[r.id]||{}, s=r.custom?r.start:(o.start||r.start), e=r.custom?r.end:(o.end||r.end), pr=r.custom?r.prio:(o.prio||r.prio);
+        return `<div class="rd-rule${o.off?' off':''}" data-rdrule="${hmEsc(r.id)}">
+          <label class="tk-chk rd-rn"><input type="checkbox" data-rdon${o.off?'':' checked'}> <b>${hmEsc(r.name)}</b></label>
+          <span class="muted sm rd-rd">${hmEsc(RADAR_TYPES[r.t]||RADAR_TYPES.custom)} · ${hmEsc(radarPsText(r.ps))}${r.custom?' · свой повод':''}</span>
+          <span class="rd-dates">с <input data-rds value="${radarDDMM(s)}" maxlength="5" placeholder="ДД.ММ" aria-label="Начало"> по <input data-rde value="${radarDDMM(e)}" maxlength="5" placeholder="ДД.ММ" aria-label="Окончание"></span>
+          <select data-rdp aria-label="Приоритет">${Object.entries(TASK_PRIO).map(([k,v])=>`<option value="${k}"${pr===k?' selected':''}>${v[0]}</option>`).join('')}</select>
+          <span class="rd-ra">${r.custom?'<button type="button" class="btn secondary" data-rdruleedit>Изменить</button>':(o.start||o.end||o.prio)?'<button type="button" class="btn secondary" data-rdrulereset>Как было</button>':''}</span>
+        </div>`; }).join('')}</div>
+      <p class="note">Если конец раньше начала — повод переходит через Новый год. Изменения сохраняются сразу.</p>
+    </details>
+    <details class="panel rd-set" id="rdProfiles"${radarUi.open.has('profiles')?' open':''}><summary>Сценарии товаров <span class="muted sm">– к каким поводам подходит товар</span></summary>
+      <div class="rd-rules">${fams.map(f=>`<div class="rd-prof" data-rdfam="${hmEsc(f.key)}"><b>${hmEsc(f.name)}</b>
+        <select data-rdprof aria-label="Сценарий">${Object.entries(RADAR_PROFILES).map(([k,v])=>`<option value="${k}"${famProfile(f)===k?' selected':''}>${v}</option>`).join('')}</select>
+        <span class="muted sm">${famSet(f)?'выбрано вручную':'угадано по названию — проверьте'}</span>${(cv=>cv?`<span class="rd-szw">${radarSeasonBars(cv)}<span class="muted sm">${hmEsc(cv.name||'ниша WB')}</span></span>`:'<span class="muted sm">сезонность: нет данных</span>')(radarSeasonFam(f))}</div>`).join('')}</div>
+      <p class="note">Сценарий ставится на все карточки товара на всех площадках. «Другое» подходит только к праздникам, подаркам и распродажам.
+      Столбики — сезонность ниши на WB по данным MPSTATS: продажи в штуках к среднему за год по месяцам, январь — декабрь (наведите, чтобы увидеть цифры)${radarData.season&&radarData.season.at?`, обновлено ${fmtRuDate(radarData.season.at.slice(0,10))}`:''}. Повод в месяц с +${RADAR_SEASON_PEAK} % и выше получает высокий приоритет.</p>
+    </details>`;
+}
+async function radarSaveSettings(mut){
+  const r=await mutateStoreValue('radar:settings', ()=>({rules:{}, profiles:{}, custom:[]}), f=>{ f.rules=f.rules||{}; f.profiles=f.profiles||{}; f.custom=f.custom||[]; mut(f); });
+  if(!r){ homeToast('Не удалось сохранить — проверьте соединение'); return false; }
+  radarData.settings=r; calData=null; paintRadar(); return true;
+}
+const radarParseDM=s=>{ const m=/^(\d{1,2})\.(\d{1,2})$/.exec(String(s||'').trim()); if(!m) return null; const d=+m[1], mo=+m[2]; if(mo<1||mo>12||d<1||d>daysInMonth('2024-'+pad2(mo))) return null; return pad2(mo)+'-'+pad2(d); };
+document.addEventListener('change', async e=>{
+  if(!e.target.closest || !e.target.closest('#tab-radar')) return;
+  const id=e.target.id;
+  if(id==='rdMp'){ radarUi.mp=e.target.value; paintRadar(); return; }
+  if(id==='rdProd'){ radarUi.prod=e.target.value; paintRadar(); return; }
+  if(id==='rdStatus'){ radarUi.status=e.target.value; paintRadar(); return; }
+  const rule=e.target.closest('[data-rdrule]');
+  if(rule && canSettings()){
+    const rid=rule.dataset.rdrule, base=RADAR_RULES.find(r=>r.id===rid);
+    // свой повод — правим его запись; встроенный — храним только отличия
+    const set=(k,v)=>f=>{ if(!base){ const c=f.custom.find(x=>x.id===rid); if(c) c[k]=v; return; } f.rules[rid]={...(f.rules[rid]||{})}; if(v===base[k]) delete f.rules[rid][k]; else f.rules[rid][k]=v; };
+    if(e.target.matches('[data-rdon]')){ const on=e.target.checked; await radarSaveSettings(f=>{ f.rules[rid]={...(f.rules[rid]||{})}; if(on) delete f.rules[rid].off; else f.rules[rid].off=true; }); return; }
+    if(e.target.matches('[data-rdp]')){ await radarSaveSettings(set('prio', e.target.value)); return; }
+    if(e.target.matches('[data-rds],[data-rde]')){ const k=e.target.matches('[data-rds]')?'start':'end', v=radarParseDM(e.target.value);
+      if(!v){ homeToast('Дата — в виде ДД.ММ, например 15.03'); paintRadar(); return; }
+      await radarSaveSettings(set(k, v)); return; }
+  }
+  const fr=e.target.closest('[data-rdfam]');
+  if(fr && e.target.matches('[data-rdprof]') && canSettings()){
+    const f0=radarFams().find(f=>f.key===fr.dataset.rdfam); if(!f0) return; const v=e.target.value;
+    await radarSaveSettings(f=>{ f0.ids.forEach(pid=>{ f.profiles[pid]=v; }); }); return;
+  }
+});
+document.addEventListener('toggle', e=>{ const d=e.target; if(d && (d.id==='rdRules' || d.id==='rdProfiles')){ const k=d.id==='rdRules'?'rules':'profiles'; if(d.open) radarUi.open.add(k); else radarUi.open.delete(k); } }, true);
+document.addEventListener('click', e=>{
+  if(!e.target.closest || !e.target.closest('#tab-radar')) return;
+  const w=e.target.closest('[data-rdweeks]');
+  if(w){ radarUi.weeks=+w.dataset.rdweeks; try{ localStorage.setItem('radarWeeks', String(radarUi.weeks)); }catch(_){} paintRadar(); return; }
+  if(e.target.id==='rdReset'){ radarUi.mp=''; radarUi.prod=''; radarUi.status=''; paintRadar(); return; }
+  if(e.target.id==='rdNewEv'){ radarEventEditor(null); return; }
+  if(e.target.id==='rdNewIdea'){ radarIdeaEditor(null); return; }
+  if(e.target.id==='rdAddRule' && canSettings()){ radarRuleEditor(null); return; }
+  const ev=e.target.closest('[data-rdevedit]');
+  if(ev){ radarEventEditor((radarData.events||[]).find(x=>x.id===ev.dataset.rdevedit)||null); return; }
+  const re=e.target.closest('[data-rdruleedit]');
+  if(re && canSettings()){ const rid=re.closest('[data-rdrule]').dataset.rdrule; radarRuleEditor((radarData.settings.custom||[]).find(x=>x.id===rid)||null); return; }
+  const rr=e.target.closest('[data-rdrulereset]');
+  if(rr && canSettings()){ const rid=rr.closest('[data-rdrule]').dataset.rdrule; radarSaveSettings(f=>{ const o=f.rules[rid]||{}; f.rules[rid]=o.off?{off:true}:{}; }); return; }
+  const row=e.target.closest('[data-rdidea]');
+  if(row){ const x=radarIdeas().find(i=>i.id===row.dataset.rdidea); if(x) radarIdeaEditor(x); return; }
+});
+document.addEventListener('keydown', e=>{ if(e.key!=='Enter' || !e.target.matches || !e.target.matches('#tab-radar [data-rdidea]')) return; e.preventDefault(); e.target.click(); });
+// --- свой ежегодный повод (руководитель) ---
+function radarRuleEditor(r){
+  const isNew=!r, v=r||{name:'', t:'holiday', start:'', end:'', prio:'mid', ps:[]};
+  const all=!(v.ps||[]).length || v.ps.length===RADAR_ALL.length;
+  const m=openModal(`<h2>${isNew?'Новый повод в календаре':'Повод в календаре'}</h2>
+    <div class="md-f"><label>Повод</label><input id="rdrName" value="${hmEsc(v.name)}" placeholder="Например, День строителя"></div>
+    <div class="md-row">
+      <div class="md-f"><label>Тип</label><select id="rdrType">${Object.entries(RADAR_TYPES).map(([k,l])=>`<option value="${k}"${v.t===k?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="md-f"><label>Приоритет</label><select id="rdrPrio">${Object.entries(TASK_PRIO).map(([k,x])=>`<option value="${k}"${v.prio===k?' selected':''}>${x[0]}</option>`).join('')}</select></div>
+    </div>
+    <div class="md-row">
+      <div class="md-f"><label>С (ДД.ММ) — материал уже на карточке</label><input id="rdrStart" value="${v.start?radarDDMM(v.start):''}" maxlength="5" placeholder="01.08"></div>
+      <div class="md-f"><label>По (ДД.ММ)</label><input id="rdrEnd" value="${v.end?radarDDMM(v.end):''}" maxlength="5" placeholder="10.08"></div>
+    </div>
+    <div class="md-f"><label>Каким товарам подходит</label>
+      <label class="tk-chk"><input type="checkbox" id="rdrAll"${all?' checked':''}> Всем товарам</label>
+      <div class="rd-pick" id="rdrPick"${all?' hidden':''}>${Object.entries(RADAR_PROFILES).map(([k,l])=>`<label class="tk-chk"><input type="checkbox" data-rdrps="${k}"${!all && v.ps.includes(k)?' checked':''}> ${l}</label>`).join('')}</div>
+    </div>
+    <p class="note">Повод повторяется каждый год в эти даты. Если конец раньше начала — повод переходит через Новый год.</p>
+    <div class="md-err neg" id="rdrErr"></div>
+    <div class="row md-acts"><button class="btn" id="rdrSave">Сохранить</button><button class="btn secondary" data-mclose>Отмена</button>
+      ${isNew?'':'<button class="btn danger" id="rdrDel" style="margin-left:auto;">Удалить</button>'}</div>`);
+  const $=id=>m.el.querySelector('#'+id);
+  $('rdrAll').addEventListener('change', ()=>{ $('rdrPick').hidden=$('rdrAll').checked; });
+  $('rdrSave').addEventListener('click', async ()=>{
+    const name=$('rdrName').value.trim(), s=radarParseDM($('rdrStart').value), en=radarParseDM($('rdrEnd').value);
+    const ps=$('rdrAll').checked ? [] : [...m.el.querySelectorAll('[data-rdrps]:checked')].map(x=>x.dataset.rdrps);
+    if(!name) return void($('rdrErr').textContent='Напишите название повода');
+    if(!s || !en) return void($('rdrErr').textContent='Даты — в виде ДД.ММ, например 01.08');
+    if(!$('rdrAll').checked && !ps.length) return void($('rdrErr').textContent='Отметьте хотя бы один сценарий товара или «Всем товарам»');
+    const rec={id:v.id||newId('r'), name, t:$('rdrType').value, start:s, end:en, prio:$('rdrPrio').value, ps, by:v.by||myEmail()};
+    $('rdrSave').disabled=true;
+    const ok=await radarSaveSettings(f=>{ const i=f.custom.findIndex(x=>x.id===rec.id); if(i>=0) f.custom[i]=rec; else f.custom.push(rec); });
+    $('rdrSave').disabled=false;
+    if(ok){ radarUi.open.add('rules'); m.close(); paintRadar(); }
+  });
+  if(!isNew) $('rdrDel').addEventListener('click', async ()=>{
+    if(!confirm('Удалить повод «'+v.name+'» из календаря? Принятые по нему идеи и задачи останутся.')) return;
+    if(await radarSaveSettings(f=>{ f.custom=f.custom.filter(x=>x.id!==v.id); delete f.rules[v.id]; })) m.close();
+  });
+}
+// --- разовое событие: любой сотрудник; править и удалять — автор или руководитель ---
+function radarEventEditor(ev){
+  const isNew=!ev, v=ev||{name:'', t:'custom', start:todayISO(), end:datePlusDays(todayISO(),13), prio:'mid', pids:[], note:''};
+  const prods=activeProducts().slice().sort((a,b)=>(a.name+a.mp).localeCompare(b.name+b.mp,'ru'));
+  const m=openModal(`<h2>${isNew?'Новое событие':'Событие'}</h2>
+    <div class="md-f"><label>Событие</label><input id="rdeName" value="${hmEsc(v.name)}" placeholder="Например, распродажа площадки или выставка"></div>
+    <div class="md-row">
+      <div class="md-f"><label>Тип</label><select id="rdeType">${Object.entries(RADAR_TYPES).map(([k,l])=>`<option value="${k}"${v.t===k?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="md-f"><label>Приоритет</label><select id="rdePrio">${Object.entries(TASK_PRIO).map(([k,x])=>`<option value="${k}"${v.prio===k?' selected':''}>${x[0]}</option>`).join('')}</select></div>
+    </div>
+    <div class="md-row">
+      <div class="md-f"><label>Начало (материал должен стоять на карточке)</label><input id="rdeStart" type="date" value="${v.start||''}"></div>
+      <div class="md-f"><label>Окончание (потом вернуть прежний вариант)</label><input id="rdeEnd" type="date" value="${v.end||''}"></div>
+    </div>
+    <div class="md-f"><label>Карточки</label>
+      <label class="tk-chk"><input type="radio" name="rdeAll" value="all"${(v.pids||[]).length?'':' checked'}> Все активные карточки</label>
+      <label class="tk-chk"><input type="radio" name="rdeAll" value="some"${(v.pids||[]).length?' checked':''}> Выбрать карточки</label>
+      <div class="rd-pick" id="rdePick"${(v.pids||[]).length?'':' hidden'}>${prods.map(p=>`<label class="tk-chk"><input type="checkbox" data-rdep="${p.id}"${(v.pids||[]).includes(p.id)?' checked':''}> ${radarMpIcon(p.mp, true)} ${hmEsc(p.name)}</label>`).join('')}</div>
+    </div>
+    <div class="md-f"><label>Комментарий</label><input id="rdeNote" value="${hmEsc(v.note||'')}" placeholder="Например, условия участия или источник даты"></div>
+    <p class="note">Событие — на одни даты. Повод, который повторяется каждый год, руководитель добавляет в «Календарь поводов» внизу вкладки.</p>
+    <div class="md-err neg" id="rdeErr"></div>
+    <div class="row md-acts"><button class="btn" id="rdeSave">Сохранить</button><button class="btn secondary" data-mclose>Отмена</button>
+      ${isNew?'':'<button class="btn danger" id="rdeDel" style="margin-left:auto;">Удалить</button>'}</div>`, true);
+  const $=id=>m.el.querySelector('#'+id);
+  m.el.querySelectorAll('input[name="rdeAll"]').forEach(r=>r.addEventListener('change', ()=>{ $('rdePick').hidden=m.el.querySelector('input[name="rdeAll"]:checked').value!=='some'; }));
+  $('rdeSave').addEventListener('click', async ()=>{
+    const name=$('rdeName').value.trim(), start=$('rdeStart').value, end=$('rdeEnd').value;
+    const some=m.el.querySelector('input[name="rdeAll"]:checked').value==='some';
+    const pids=some ? [...m.el.querySelectorAll('[data-rdep]:checked')].map(x=>x.dataset.rdep) : [];
+    if(!name) return void($('rdeErr').textContent='Напишите название события');
+    if(!start || !end) return void($('rdeErr').textContent='Укажите начало и окончание');
+    if(start>end) return void($('rdeErr').textContent='Окончание раньше начала — проверьте даты');
+    if(some && !pids.length) return void($('rdeErr').textContent='Отметьте хотя бы одну карточку');
+    const id=v.id||newId('ev'), now=new Date().toISOString();
+    $('rdeSave').disabled=true;
+    const r=await mutateStoreValue('radarev:'+id, ()=>({id, by:myEmail(), at:now}), f=>{ Object.assign(f, {name, t:$('rdeType').value, prio:$('rdePrio').value, start, end, pids, note:$('rdeNote').value.trim(), editedBy:myEmail(), editedAt:now}); });
+    $('rdeSave').disabled=false;
+    if(!r) return void($('rdeErr').textContent='Не удалось сохранить — проверьте соединение');
+    m.close(); await renderRadarTab(); calData=null;
+  });
+  if(!isNew) $('rdeDel').addEventListener('click', async ()=>{
+    if(!confirm('Удалить событие «'+v.name+'»? Принятые по нему идеи и задачи останутся.')) return;
+    await storeDelete('radarev:'+v.id); m.close(); await renderRadarTab(); calData=null;
+  });
+}
+// --- идея: правки — все; принять (→ задачи по площадкам) и отклонить — руководитель ---
+// patch — объект или функция f=>{…} (правка свежей версии документа)
+async function radarSaveIdea(x, patch){
+  const now=new Date().toISOString();
+  const base={v:2, id:x.id, fam:x.fam.key, pids:x.cards.map(p=>p.id), occKey:x.occ.key||'', name:x.occ.name, t:x.occ.t, start:x.occ.start, end:x.occ.end, manual:!!x.manual, by:myEmail(), at:now};
+  if(x.konk) base.konk=x.konk;
+  if(x.gpt) base.gpt=x.gpt;   // снимок строки таблицы на момент решения
+  const r=await mutateStoreValue('radaridea:'+x.id, ()=>({...base, topic:x.topic||'', offer:x.offer||'', visual:x.visual||'', fmt:x.fmt||'gallery', prio:x.prio||'mid', status:x.status||'new', tasks:{}, pub:{}, back:{}}), f=>{
+    f.pids=[...new Set([...(f.pids||[]), ...base.pids])];
+    if(typeof patch==='function') patch(f); else Object.assign(f, patch);
+    f.editedBy=myEmail(); f.editedAt=now; });
+  if(r && radarData){ radarData.ideas=radarData.ideas.filter(i=>i.id!==r.id).concat([r]); }
+  return r;
+}
+/* Оценка эффекта (решение Ольги 22.12.2026): 7 дней до и 7 дней после дня публикации (сам день не считается), по «Ежедневным
+   данным» карточки: CTR = переходы / показы, заказы на переход = заказы / переходы. Черновики не учитываются. Без маржи и прибыли. */
+function radarEffect(pid, at){
+  const dm=((radarData||{}).daily||{})[pid]||{}, y=datePlusDays(todayISO(),-1);
+  const sum=(from, to)=>{ let im=0, cl=0, or=0, n=0; for(let d=from; d<=to; d=datePlusDays(d,1)){ const v=dm[d]; if(!v || v.draft) continue; n++; im+=+v.impressions||0; cl+=+v.clicks||0; or+=+v.orders||0; } return {im, cl, or, n}; };
+  const b=sum(datePlusDays(at,-7), datePlusDays(at,-1)), aTo=datePlusDays(at,7)<y?datePlusDays(at,7):y, a=aTo>at?sum(datePlusDays(at,1), aTo):{im:0,cl:0,or:0,n:0};
+  const k=s=>({ctr:s.im?s.cl/s.im*100:null, cr:s.cl?s.or/s.cl*100:null, n:s.n});
+  return {b:k(b), a:k(a), days:a.n};
+}
+const radarPct=v=>v===null?'—':fmt1(v)+' %';
+function radarEffectLine(e){
+  if(!e.days) return 'итог появится со следующего дня после публикации';
+  if(e.b.ctr===null && e.a.ctr===null) return 'нет данных о показах и переходах';
+  const arrow=(a,b)=>a===null||b===null?'':a>b?' <span class="pos">↑</span>':a<b?' <span class="neg">↓</span>':'';
+  return `CTR ${radarPct(e.b.ctr)} → ${radarPct(e.a.ctr)}${arrow(e.a.ctr,e.b.ctr)} · заказы на переход ${radarPct(e.b.cr)} → ${radarPct(e.a.cr)}${arrow(e.a.cr,e.b.cr)} · ${e.days>=7?'итог за 7 дн.':`пока за ${e.days} дн. из 7`}`;
+}
+function radarEffectHtml(x){
+  const ps=x.cards.filter(p=>(x.pub||{})[p.id] || radarCardState(x,p)==='published'); if(!ps.length) return '';
+  return `<div class="md-f"><label>Эффект — 7 дней до и после публикации</label><div class="rd-tl">${ps.map(p=>{ const at=((x.pub||{})[p.id]||{}).at || ((tasksCache||{})[(x.tasks||{})[p.id]]||{}).doneAt?.slice(0,10) || todayISO();
+    return `<div class="rd-tr">${radarMpIcon(p.mp)}<span class="sm">с ${fmtRuDate(at).slice(0,5)}: ${radarEffectLine(radarEffect(p.id, at))}</span></div>`; }).join('')}</div>
+    <p class="note">Сравнение подсказывает, но не доказывает: на результат влияют и сезон, и реклама, и цена. Для A/B-теста обложки смотрите итог теста на площадке.</p></div>`;
+}
+// коротко в строке: CTR первой опубликованной карточки
+function radarEffectShort(x){
+  const p=x.cards.find(q=>(x.pub||{})[q.id]); if(!p) return '';
+  const e=radarEffect(p.id, x.pub[p.id].at); if(!e.days || e.b.ctr===null || e.a.ctr===null) return '';
+  return `<div class="sm muted" title="CTR карточки ${hmEsc(MP_LABEL[p.mp])}: 7 дней до и после публикации">CTR ${fmt1(e.b.ctr)} → ${fmt1(e.a.ctr)} %</div>`;
+}
+const radarKonkName=k=>/Ozon/i.test(k.report||'')?'конкуренты Ozon':/Wildberries|WB/i.test(k.report||'')?'конкуренты WB':(k.report||'отчёт');
+const radarPeopleFor=mp=>staffCache.filter(s=>(s.mps||[]).includes(mp) && s.email).map(s=>s.email.toLowerCase());
+function radarIdeaEditor(x){
+  const isNew=!x, lead=canSettings(), fams=radarFams();
+  if(isNew){ const f0=fams[0]; if(!f0) return void homeToast('Сначала добавьте товары во вкладке «Товары»');
+    x={id:newId('m'), manual:true, fam:f0, cards:f0.cards, occ:{key:'', name:'', t:'custom', start:todayISO(), end:datePlusDays(todayISO(),13), prio:'mid', src:'idea'}, topic:'', offer:'', visual:'', fmt:'gallery', prio:'mid', status:'new', tasks:{}, pub:{}, back:{}}; }
+  const vs=radarViewStatus(x), hs=isNew?[]:radarHints(x);
+  const pubBy=x.occ.start>todayISO()?x.occ.start:todayISO(), back=datePlusDays(x.occ.end,1), withBack=x.occ.src==='rule' || x.occ.src==='manual' || (x.occ.src==='gpt' && radarGptBack(x.gpt));   // своим идеям и советам конкурентов возврат не нужен
+  const free=x.cards.filter(p=>!(x.tasks||{})[p.id]);   // карточки без задачи
+  const canAccept=lead && !isNew && x.status!=='rejected' && free.length>0;
+  const taskLink=(tid, txt)=>{ const t=tid && tasksCache ? tasksCache[tid] : null; return t ? `<a href="#" data-rdtask="${hmEsc(tid)}">${txt||hmEsc(t.title)}</a>` : (tid?'<span class="muted">задача удалена или закрыта давно</span>':''); };
+  const cardsBlock = x.status==='accepted' ? `<div class="md-f"><label>Задачи по площадкам</label><div class="rd-tl">${x.cards.filter(p=>(x.tasks||{})[p.id]).map(p=>{ const s=radarCardState(x,p), pb=(x.pub||{})[p.id];
+      return `<div class="rd-tr">${radarMpIcon(p.mp)}<span class="rd-c rd-c-${s}"></span><b>${RADAR_CARD_ST[s]}${s==='published'&&pb&&pb.at?' '+fmtRuDate(pb.at).slice(0,5):''}</b> · ${taskLink(x.tasks[p.id], 'задача')}${(x.back||{})[p.id]?' · '+taskLink(x.back[p.id], 'вернуть прежний вариант'):''}</div>`; }).join('')}</div></div>` : '';
+  const acceptBlock = canAccept ? `<div class="md-f rd-acc"><label>${x.status==='accepted'?'Поставить задачи ещё на площадки':'Задачи по площадкам — по одной на карточку'}</label>
+      ${free.map(p=>{ const ppl=radarPeopleFor(p.mp), ns=radarCardNoStock(p);
+        return `<label class="tk-chk rd-accl"><input type="checkbox" data-rdacc="${p.id}"${ns || (x.konk && x.konk.mp && p.mp!==x.konk.mp)?'':' checked'}> ${radarMpIcon(p.mp)} <span>${hmEsc(MP_LABEL[p.mp])} — ${ppl.length?hmEsc(ppl.map(staffName).join(', ')):'<span class="amb">исполнитель не назначен</span>'}${ns?' · <span class="neg">нет остатка</span>':''}</span></label>`; }).join('')}
+      <div class="md-row"><div class="md-f"><label>Срок задачи</label><input id="rdiDue" type="date" value="${x.gpt && x.gpt.mockBy>todayISO() ? x.gpt.mockBy : x.occ.start>todayISO() ? x.occ.start : datePlusDays(todayISO(),2)}"></div></div></div>` : '';
+  const m=openModal(`<h2>${isNew?'Новая идея':x.gpt?'Повод «'+hmEsc(x.gpt.occ)+'» · ChatGPT':hmEsc(x.occ.name)}</h2>
+    ${isNew?`<div class="md-f"><label>Товар (все его карточки на площадках)</label><select id="rdiF">${fams.map(f=>`<option value="${hmEsc(f.key)}">${hmEsc(f.name)} · ${f.cards.map(p=>MP_LABEL[p.mp]).join(', ')}</option>`).join('')}</select></div>
+      <div class="md-f"><label>Повод</label><input id="rdiName" placeholder="Например, вопросы о комплектации в отзывах"></div>
+      <div class="md-row"><div class="md-f"><label>Выложить к</label><input id="rdiStart" type="date" value="${x.occ.start}"></div><div class="md-f"><label>Актуально до</label><input id="rdiEnd" type="date" value="${x.occ.end}"></div></div>`
+    :`<p class="hint" style="margin-top:0;"><b>${hmEsc(x.fam.name)}</b> <span class="rd-mps">${x.cards.map(p=>radarMpIcon(p.mp)).join('')}</span> ${x.gpt?'':` · ${hmEsc(RADAR_TYPES[x.occ.t]||RADAR_TYPES.custom)} · ${radarPeriod(x.occ)}`} · <span class="rd-st rd-st-${vs}">${RADAR_STATUS[vs]}</span></p>
+      ${hs.length?`<div class="rd-hints">${radarHintsHtml(hs)}</div>`:''}
+      ${x.gpt?radarGptBlockHtml(x.gpt):''}
+      ${x.konk?`<div class="rd-konk"><div class="sm"><b>${radarMpIcon(x.konk.mp, true)} ${hmEsc(x.konk.report)}</b> · отчёт за период по ${fmtRuDate(x.konk.date)}${x.konk.url?` · <a href="${hmEsc(x.konk.url)}" target="_blank" rel="noopener">Открыть отчёт</a>`:''}</div><div class="sm rd-konk-t">${hmEsc(x.konk.text)}</div></div>`
+        :`<p class="sm muted" style="margin:4px 0 10px;">Выложить к ${fmtRuDate(pubBy)}${withBack?' · вернуть прежний вариант '+fmtRuDate(back):''}</p>`}`}
+    <div class="md-f"><label>Тема оффера — о чём сказать</label><input id="rdiTopic" value="${hmEsc(x.topic||'')}" placeholder="Например, вопросы о комплектации"></div>
+    <div class="md-f"><label>${x.gpt?'Оффер · 3–6 слов — от ChatGPT, можно поправить':'Оффер · 3–6 слов — придумывает сотрудник'}</label><input id="rdiOffer" value="${hmEsc(x.offer||'')}" placeholder="Можно оставить пустым: придумают в задаче"><div class="sm" id="rdiOfferChk"></div><div class="sm rd-kb" id="rdiKb"></div></div>
+    <div class="md-f"><label>${x.gpt?'Идея визуала (УТП и акцент от ChatGPT)':'Идея визуала'}</label><textarea id="rdiVisual" rows="3">${hmEsc(x.visual||'')}</textarea></div>
+    <div class="md-row">
+      <div class="md-f"><label>Формат</label><select id="rdiFmt">${Object.entries(RADAR_FORMATS).map(([k,l])=>`<option value="${k}"${x.fmt===k?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="md-f"><label>Приоритет</label><select id="rdiPrio">${Object.entries(TASK_PRIO).map(([k,v])=>`<option value="${k}"${x.prio===k?' selected':''}>${v[0]}</option>`).join('')}</select></div>
+    </div>
+    <details class="rd-aida"><summary>Как строить слайд · AIDA + PAS</summary><p class="sm muted">Один слайд — одна мысль. Внимание: один заметный объект и короткий оффер. Интерес: реальная проблема покупателя и её последствие. Желание: решение в действии и одно подтверждённое доказательство из характеристик. Действие: помогите понять, подходит ли товар под задачу. Сохраните конструкцию товара, текст — на свободном поле, проверьте читаемость в миниатюре.</p></details>
+    ${x.status==='rejected'?`<p class="note">Отклонена${x.decidedBy?' · '+hmEsc(staffName(x.decidedBy)):''}${x.reason?': '+hmEsc(x.reason):''}</p>`:''}
+    ${cardsBlock}${x.status==='accepted'?radarEffectHtml(x):''}${acceptBlock}
+    ${x.status==='accepted' && withBack?`<p class="note">Когда задачу площадки закроют как выполненную, карточка станет «Опубликована», а исполнителям поставится задача вернуть прежний вариант на ${fmtRuDate(back)}.</p>`:''}
+    <div class="md-err neg" id="rdiErr"></div>
+    <div class="row md-acts">
+      <button class="btn${canAccept?' secondary':''}" id="rdiSave">Сохранить правки</button>
+      ${canAccept ? `<button class="btn" id="rdiAccept">${x.status==='accepted'?'Поставить задачи':'Принять → задачи'}</button>` : ''}
+      ${lead && !isNew && x.status==='new' ? '<button class="btn secondary" id="rdiReject">Отклонить</button>' : ''}
+      <button class="btn secondary" data-mclose>Закрыть</button>
+      ${!isNew && x.manual && (lead || x.by===myEmail()) ? '<button class="btn danger" id="rdiDel" style="margin-left:auto;">Удалить</button>' : ''}
+    </div>
+    ${!lead && x.status==='new' && !isNew ? '<p class="note">Принять или отклонить идею может руководитель. Вы можете поправить оффер и визуал и нажать «Сохранить правки» — руководитель увидит их, когда будет принимать.</p>' : ''}`, true);
+  const $=id=>m.el.querySelector('#'+id);
+  const chk=()=>{ const c=radarOfferCheck($('rdiOffer').value), el=$('rdiOfferChk'); el.className='sm '+(c.ok?(c.warn?'amb':'pos'):'neg'); el.textContent=!$('rdiOffer').value.trim()?'Оффер не написан — в задаче будет подпункт «'+RADAR_CHECK_OFFER+'»':c.ok?(c.warn||'Длина подходит'):c.msg; if(!$('rdiOffer').value.trim()) el.className='sm muted'; return c; };
+  $('rdiOffer').addEventListener('input', chk); chk();
+  let kbDocs=null, kbRes=null;
+  const kbRun=()=>{ const el=$('rdiKb'); if(!el) return; const has=radarKbFiles(x).length>0;
+    const txt=[$('rdiOffer').value, $('rdiVisual').value].join(' ');
+    kbRes=kbDocs ? radarKbCheck(txt, kbDocs) : null;
+    el.innerHTML=(!$('rdiOffer').value.trim() && !$('rdiVisual').value.trim()) && has ? '' : radarKbHtml(kbRes, has); };
+  if(!isNew){ $('rdiOffer').addEventListener('input', kbRun); $('rdiVisual').addEventListener('input', kbRun); kbRun();
+    radarKbDocs(x).then(d=>{ kbDocs=d; kbRun(); }).catch(e=>console.error('Радар: файл базы знаний не прочитался', e)); }
+  m.el.querySelectorAll('[data-rdcopy]').forEach(b=>b.addEventListener('click', async ()=>{ const c=x.gpt.creatives[+b.dataset.rdcopy];
+    try{ await navigator.clipboard.writeText(c.prompt); homeToast('Промт скопирован'); }catch(_){ homeToast('Не удалось скопировать — выделите текст вручную'); } }));
+  m.el.querySelectorAll('[data-rdtask]').forEach(a=>a.addEventListener('click', ev=>{ ev.preventDefault(); const t=tasksCache[a.dataset.rdtask]; m.close(); if(t) openTaskEditor(t); }));
+  const read=()=>({topic:$('rdiTopic').value.trim(), offer:$('rdiOffer').value.trim(), visual:$('rdiVisual').value.trim(), fmt:$('rdiFmt').value, prio:$('rdiPrio').value});
+  const prepNew=()=>{ if(!isNew) return true;
+    const f=fams.find(q=>q.key===$('rdiF').value), name=$('rdiName').value.trim(), s=$('rdiStart').value, e=$('rdiEnd').value;
+    if(!name){ $('rdiErr').textContent='Напишите повод'; return false; }
+    if(!s || !e || s>e){ $('rdiErr').textContent='Проверьте даты: «Актуально до» не раньше «Выложить к»'; return false; }
+    x.fam=f; x.cards=f.cards; x.occ={...x.occ, name, start:s, end:e}; return true; };
+  $('rdiSave').addEventListener('click', async ()=>{
+    if(!prepNew()) return;
+    const v=read(); if(v.offer && !radarOfferCheck(v.offer).ok) return void($('rdiErr').textContent=radarOfferCheck(v.offer).msg);
+    $('rdiSave').disabled=true; const r=await radarSaveIdea(x, v); $('rdiSave').disabled=false;
+    if(!r) return void($('rdiErr').textContent='Не удалось сохранить — проверьте соединение');
+    m.close(); paintRadar();
+  });
+  if($('rdiAccept')) $('rdiAccept').addEventListener('click', async ()=>{
+    const v=read(), c=radarOfferCheck(v.offer), due=$('rdiDue').value;
+    const sel=[...m.el.querySelectorAll('[data-rdacc]:checked')].map(i=>x.cards.find(p=>p.id===i.dataset.rdacc)).filter(Boolean);
+    if(v.offer && !c.ok) return void($('rdiErr').textContent=c.msg+' — поправьте оффер или оставьте поле пустым');
+    if(!v.offer && !v.topic) return void($('rdiErr').textContent='Напишите тему оффера — по ней сотрудник придумает оффер');
+    if(!sel.length) return void($('rdiErr').textContent='Отметьте хотя бы одну площадку');
+    if(!due) return void($('rdiErr').textContent='Укажите срок задачи');
+    $('rdiAccept').disabled=true;
+    const now=new Date().toISOString(), made={};
+    for(const p of sel){
+      const id=newId('t'), lbl=`${p.name} (${MP_LABEL[p.mp]})`;
+      const gcr=x.gpt ? ((x.gpt.creatives||[]).find(c=>c.fmt===v.fmt) || (x.gpt.creatives||[])[0]) : null;
+      const desc=(x.gpt ? `Идея ChatGPT ${x.gpt.id}: повод «${x.gpt.occ}», ${radarGptDates(x.gpt)}.${x.gpt.cond?'\nУсловие: '+x.gpt.cond:''}\n\n` : '')
+        +(gcr ? (gcr.plot?`Сюжет и условия: ${gcr.plot}\n`:'')+(gcr.prompt?`Промт для генерации:\n${gcr.prompt}\n`:'')+(gcr.src?`Источник: ${gcr.src}\n`:'')+'\n' : '')
+        +(x.konk ? `Совет из отчёта «${x.konk.report}» за период по ${fmtRuDate(x.konk.date)}${x.konk.mp && x.konk.mp!==p.mp?' (отчёт по '+MP_LABEL[x.konk.mp]+')':''}.\n${x.konk.text}\n\n` : (x.gpt ? '' : `Повод: ${x.occ.name}, ${radarPeriod(x.occ)}.\n`))+(v.topic?`Тема оффера: ${v.topic}.\n`:'')+(v.offer?`Оффер: «${v.offer}».`:'Оффер: придумайте 3–6 слов по теме, без обещаний, которые не подтверждены характеристиками.')+` Формат: ${RADAR_FORMATS[v.fmt]||''}.\nВизуал: ${v.visual}`
+        +(withBack?`\nКогда закроете задачу как выполненную, радар отметит карточку «Опубликована» и поставит задачу вернуть прежний вариант на ${fmtRuDate(back)}.`:'')+(v.offer && c.warn?`\n⚠ ${c.warn}.`:'')+(kbRes?`\nПроверка по базе знаний: ${radarKbText(kbRes)}`:(radarKbFiles(x).length?'':'\nТовара нет в базе знаний — оффер проверить по характеристикам вручную.'));
+      const t=await patchTask(id, {id, title:x.konk ? `Новый вариант обложки по конкурентам: ${lbl}` : x.gpt ? `Обновить карточку к поводу «${x.gpt.occ}»: ${lbl}` : `Обновить карточку к «${x.occ.name}»: ${lbl}`, desc, prio:v.prio, due, pids:[p.id],
+        checklist:(v.offer?RADAR_CHECK:[RADAR_CHECK_OFFER, ...RADAR_CHECK]).map(text=>({text, done:false})), assignees:radarPeopleFor(p.mp).map(e=>({email:e, status:'todo', doneAt:null})),
+        status:'todo', doneAt:null, reports:[], src:'radar', radarId:x.id, radarPid:p.id, createdBy:myEmail(), createdAt:now});
+      if(t) made[p.id]=id;
+    }
+    const n=Object.keys(made).length;
+    if(n && x.konk && x.status!=='accepted' && !(await sugDecide(x.konk.sugId, 'accepted', Object.values(made)[0]))) homeToast('Задачи поставлены, но совет в «Аналитике МП» не отметился принятым');
+    const r=n ? await radarSaveIdea(x, f=>{ Object.assign(f, v); f.status='accepted'; f.tasks={...(f.tasks||{}), ...made}; if(!f.decidedBy){ f.decidedBy=myEmail(); f.decidedAt=now; } }) : null;
+    $('rdiAccept').disabled=false;
+    if(!r) return void($('rdiErr').textContent=n?'Задачи поставлены, но идея не отметилась принятой — обновите страницу':'Не удалось поставить задачи — проверьте соединение');
+    m.close(); afterTasksChanged(); paintRadar(); calData=null;
+    homeToast(n<sel.length ? `Поставлено задач: ${n} из ${sel.length} — остальные не сохранились, попробуйте ещё раз` : `Поставлено задач: ${n}`);
+  });
+  if($('rdiReject')) $('rdiReject').addEventListener('click', async ()=>{
+    const reason=prompt('Почему отклоняете? В этом поводе идея больше не будет предлагаться.', ''); if(reason===null) return;
+    const r=await radarSaveIdea(x, {...read(), status:'rejected', reason:reason.trim(), decidedBy:myEmail(), decidedAt:new Date().toISOString()});
+    if(r && x.konk) await sugDecide(x.konk.sugId, 'declined');   // совет не вернётся 30 дней, как в «Предложено»
+    if(!r) return void($('rdiErr').textContent='Не удалось сохранить — проверьте соединение');
+    m.close(); paintRadar();
+  });
+  if($('rdiDel')) $('rdiDel').addEventListener('click', async ()=>{
+    if(!confirm('Удалить идею? Задачи по ней, если есть, останутся.')) return;
+    await storeDelete('radaridea:'+x.id); radarData.ideas=radarData.ideas.filter(i=>i.id!==x.id); m.close(); paintRadar();
+  });
+}
+/* Задача площадки закрыта как выполненная → карточка «Опубликована» (pub) и задача «Вернуть прежний вариант» на день после
+   повода тем же исполнителям (у своих идей без повода — не ставится). Запускается при каждом обновлении счётчика задач
+   (у всех сотрудников), поэтому срабатывает и для задач, закрытых в Telegram. id задачи возврата постоянный ('tb'+id задачи):
+   повторный запуск с другого компьютера её не задвоит; после отметки у задачи radarSynced. */
+const radarSyncing=new Set();
+async function radarSyncDone(tasks){
+  const list=Object.values(tasks||{}).filter(t=>t && t.src==='radar' && t.radarId && t.radarPid && !t.radarBack && t.status==='done' && !t.radarSynced && !radarSyncing.has(t.id));
+  if(!list.length) return;
+  for(const t of list){
+    radarSyncing.add(t.id);
+    try{
+      const idea=await storeGet('radaridea:'+t.radarId), pid=t.radarPid, at=(t.doneAt||new Date().toISOString()).slice(0,10);
+      let backId='';
+      if(idea && !idea.manual && !idea.konk && !(idea.gpt && !radarGptBack(idea.gpt)) && idea.end && !(idea.back||{})[pid]){
+        const back=datePlusDays(idea.end,1), due=back>todayISO()?back:todayISO(), p=state.products.find(q=>q.id===pid);
+        const lbl=p?`${p.name} (${MP_LABEL[p.mp]})`:'карточка', now=new Date().toISOString();
+        backId='tb'+t.id;
+        const r=await mutateStoreValue('task:'+backId, ()=>({id:backId}), f=>{ if(f.title) return;   // уже поставлена — не трогаем
+          Object.assign(f, {title:`Вернуть прежний вариант карточки: ${lbl}`,
+            desc:`Повод «${idea.name}» заканчивается ${fmtRuDate(idea.end)}. Верните прежнюю обложку или слайд — или, если новый вариант работает лучше, оставьте его и напишите об этом в отчёте.\nСезонный оффер: «${idea.offer||''}».`,
+            prio:'mid', due, pids:[pid], checklist:[], assignees:taskPeople(t).map(pe=>({email:pe.email, status:'todo', doneAt:null})), status:'todo', doneAt:null, reports:[],
+            src:'radar', radarId:t.radarId, radarPid:pid, radarBack:true, createdBy:myEmail(), createdAt:now}); });
+        if(!r) throw new Error('задача возврата не сохранилась');
+        if(tasksCache) tasksCache[backId]=r;
+      }
+      if(idea){ const r=await mutateStoreValue('radaridea:'+t.radarId, ()=>null, f=>{ if(!f) return; f.pub=f.pub||{}; if(!f.pub[pid]) f.pub[pid]={at, task:t.id}; if(backId){ f.back=f.back||{}; f.back[pid]=backId; } });
+        if(r && radarData) radarData.ideas=radarData.ideas.filter(i=>i.id!==r.id).concat([r]); }
+      await patchTask(t.id, {radarSynced:true});
+    }catch(e){ console.error('Радар: не удалось отметить публикацию', e); }
+    finally{ radarSyncing.delete(t.id); }
+  }
+  calData=null;
+  const vis=id=>{ const el=document.getElementById(id); return el && el.style.display!=='none'; };
+  if(vis('tab-radar')) paintRadar();
+  if(vis('tab-tasks')) paintTasks();
+}
+// для календаря «Задач»: поводы, к которым подходит хотя бы одна активная карточка (с фильтром площадки и товара)
+async function radarCalOccasions(){
+  const [settings, evDocs, gpt]=await Promise.all([storeGet('radar:settings'), storeListDocs('radarev:'), storeGet('gptradar:data').catch(()=>null)]);
+  const occs=radarOccasions(settings||{}, Object.values(evDocs).filter(e=>e && e.id), gpt);
+  // идеи ChatGPT с датами — своей полосой на свой товар
+  ((gpt||{}).ideas||[]).forEach(g=>{ if(g.act==='Архив' || !(g.pubFrom || g.mockBy)) return;
+    const o=radarGptOcc(g); occs.push({...o, key:'gpt-'+g.id, name:`${g.occ} · ${g.name} (ChatGPT)`, prio:g.prio, ps:null, pids:g.pids}); });
+  return {settings:settings||{}, occs};
+}
+
 /* --- Центр решений: правила по данным Воронки --- */
 function dcSet(name){ const v=+state.settings[name]; return v>0 ? v : SETTINGS_DEFAULT[name]; }
 const DC_AREA={sales:'Продажи', ads:'Реклама', plan:'План', reorder:'Закуп', ship:'Склад', api:'API'};
@@ -7507,6 +8483,7 @@ async function computeDecisions(){
   // серединами месяцев (без скачка 31-го → 1-го). Нет группы или коэффициентов — 1 (как без сезонности).
   const seaGroups=[...new Set(prods.map(p=>p.seasonalityGroup).filter(Boolean))];
   const seaDocs={}; (await Promise.all(seaGroups.map(g=>storeGet('seasonality:'+sanitizeGroupKey(g))))).forEach((d,i)=>{ if(d && Object.values(d).some(v=>+v)) seaDocs[seaGroups[i]]=d; });
+  const seaMps=await seasonMpsGet();   // подсказка MPSTATS для правила «Заполнить сезонность»
   const seaOf=ms=>{ const g=(ms||[]).map(p=>p.seasonalityGroup).find(x=>x && seaDocs[x]); return g ? {g, d:seaDocs[g]} : null; };
   const seaMon=(s,m)=>Math.max(0.05, 1+(+s.d[((m-1+12)%12)+1]||0)/100);
   const seaDay=(s,date)=>{ if(!s) return 1;
@@ -7687,13 +8664,14 @@ async function computeDecisions(){
       if(!noGroup.length && !noCoef.length) return null;
       const parts=[]; if(noGroup.length) parts.push(`нет группы: ${[...new Set(noGroup.map(p=>MP_LABEL[p.mp]))].join(', ')}`);
       if(noCoef.length) parts.push(`не заполнены коэффициенты группы «${[...new Set(noCoef.map(p=>p.seasonalityGroup))].join('», «')}»`);
-      return {name:fm.name, txt:parts.join('; '), ids:ms.map(p=>p.id)};
+      const mps=seasonMpsFor(ms.map(p=>p.id), seaMps);
+      return {name:fm.name, txt:parts.join('; '), ids:ms.map(p=>p.id), mps:!!(mps && !mps.mixed)};
     }).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
     if(miss.length){
       const n=miss.length;
       out.push({key:'seasonfill', area:'plan', owner:'lead', go:'settings', pids:miss.flatMap(x=>x.ids), urg:'mid', dueDays:7,
         title:`Заполнить сезонность: ${n} ${n===1?'товар':n<5?'товара':'товаров'}`,
-        situation:`Сезонность не заполнена: ${miss.map(x=>`${x.name} (${x.txt})`).join('; ')}.`,
+        situation:`Сезонность не заполнена: ${miss.map(x=>`${x.name} (${x.txt})`).join('; ')}.`+(miss.some(x=>x.mps)?` Есть цифры MPSTATS для: ${miss.filter(x=>x.mps).map(x=>x.name).join(', ')} — откройте «Сезонность» у товара и нажмите «Подставить из MPSTATS» (или «Создать группу…»), проверьте и сохраните.`:''),
         why:'Без сезонности Центр решений считает сезонное падение заказов проблемой, а запас в днях — по текущему темпу, без учёта приближающегося сезона или спада; подсказка плана тоже без поправки.',
         steps:[], effect:0, metric:'Сезонность заполнена у всех товаров'});
     }
@@ -7941,7 +8919,7 @@ function dcCardHtml(x){
   const due=fmtRuDate(d.dueDate || datePlusDays((x.status==='new'? today : (s.at||'').slice(0,10)||today), d.dueDays||2)).slice(0,5);
   const k=hmEsc(d.key);
   return `<section class="panel dc-card ${d.urg}">
-    <div class="dc-top"><span class="badge ${d.urg==='high'?'b-red':'b-amber'}">${d.urg==='high'?'Срочно':'Важно'}</span><span class="badge b-violet">${DC_AREA[d.area]||''}</span>${p?`<span class="badge ${p.mp}">${MP_LABEL[p.mp]}</span>`:''}${x.status==='later'?'':`<span class="muted sm">срок: ${due}</span>`}</div>
+    <div class="dc-top"><span class="badge ${d.urg==='high'?'b-red':'b-amber'}">${d.urg==='high'?'Срочно':'Важно'}</span><span class="badge b-violet">${DC_AREA[d.area]||''}</span>${p?`${mpIcon(p.mp)}`:''}${x.status==='later'?'':`<span class="muted sm">срок: ${due}</span>`}</div>
     <h3>${hmEsc(d.title)}</h3>
     <p>${hmEsc(d.situation)}</p>
     <p class="muted"><b>Почему:</b> ${hmEsc(d.why)}</p>
@@ -8873,6 +9851,7 @@ document.getElementById('tabs').addEventListener('click', async (e)=>{
   if(e.target.dataset.tab==='home'){ renderHomeTab(); }
   if(e.target.dataset.tab==='tasks'){ renderTasksTab(); }
   if(e.target.dataset.tab==='decisions'){ renderDecisionsTab(); }
+  if(e.target.dataset.tab==='radar'){ renderRadarTab(); }
   if(e.target.dataset.tab==='analytics'){ renderAnalyticsTab(); }
   if(e.target.dataset.tab==='settings'){ renderSettingsTab(); }
   if(e.target.dataset.tab==='plan'){ syncProductSelector('plan_product_mp','plan_product'); renderPlanTab(); }
