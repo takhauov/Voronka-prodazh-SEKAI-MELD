@@ -8044,7 +8044,7 @@ function paintRadar(){
   const groups=[...g.values()].sort((a,b)=>gOrd(a.occ)-gOrd(b.occ) || a.occ.start.localeCompare(b.occ.start) || a.occ.name.localeCompare(b.occ.name,'ru'));
   const so={new:0, accepted:1, work:2, published:3, rejected:4}, po={high:0,mid:1,low:2};
   groups.forEach(gr=>gr.items.sort((a,b)=>(a.gpt&&b.gpt ? (RADAR_ACT_ORD[a.gpt.act]??5)-(RADAR_ACT_ORD[b.gpt.act]??5) || (a.occ.start).localeCompare(b.occ.start) : 0) || radarNoStock(a)-radarNoStock(b) || so[radarViewStatus(a)]-so[radarViewStatus(b)] || (po[a.prio]??1)-(po[b.prio]??1) || a.fam.name.localeCompare(b.fam.name,'ru')));
-  const nOcc=new Set(all.map(x=>x.occ.key)).size, nNew=all.filter(x=>radarViewStatus(x)==='new').length, nWork=all.filter(x=>['accepted','work'].includes(radarViewStatus(x))).length;
+  const nOcc=new Set(all.map(x=>x.gpt ? 'gpt:'+String(x.gpt.occ||'').trim().toLowerCase() : x.occ.key)).size, nNew=all.filter(x=>radarViewStatus(x)==='new').length, nWork=all.filter(x=>['accepted','work'].includes(radarViewStatus(x))).length;
   const seg=`<div class="segmented">${[2,4,6].map(n=>`<button type="button" data-rdweeks="${n}"${n===radarUi.weeks?' class="active"':''}>${n} нед.</button>`).join('')}</div>`;
   const rowHtml=x=>{ const vs=radarViewStatus(x), hs=radarHints(x);
     const arts=x.cards.map(p=>(radarData.arts[p.id]||[])[0]).filter(Boolean).slice(0,3).join(', ');
