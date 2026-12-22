@@ -7845,7 +7845,7 @@ function radarOccasions(settings, events, gptDoc){
   (events||[]).forEach(e=>{ if(e && e.id && e.start && e.end) out.push({key:'e-'+e.id, ev:e, name:e.name, t:e.t||'custom', theme:'custom', start:e.start, end:e.end, prio:e.prio||'mid', ps:null, pids:(e.pids||[]).length?e.pids:null, src:'manual'}); });
   return out;
 }
-const radarFits=(occ, p, settings)=>occ.pids ? occ.pids.includes(p.id) : (occ.ps ? occ.ps.includes(radarProfileOf(p, settings)) : true);
+const radarFits=(occ, p, settings)=>occ.skip && occ.skip.has(p.id) ? false : occ.pids ? occ.pids.includes(p.id) : (occ.ps ? occ.ps.includes(radarProfileOf(p, settings)) : true);
 function radarDraft(occ, p, settings){
   const pr=radarProfileOf(p, settings), th=occ.theme;
   // событие или свой повод без готовой темы — общая тема «чем товар полезен к событию»
@@ -8442,10 +8442,13 @@ async function radarSyncDone(tasks){
 }
 // для календаря «Задач»: поводы, к которым подходит хотя бы одна активная карточка (с фильтром площадки и товара)
 async function radarCalOccasions(){
-  const [settings, evDocs, gpt]=await Promise.all([storeGet('radar:settings'), storeListDocs('radarev:'), storeGet('gptradar:data').catch(()=>null)]);
-  const occs=radarOccasions(settings||{}, Object.values(evDocs).filter(e=>e && e.id), gpt);
+  const [settings, evDocs, gpt, ideaDocs]=await Promise.all([storeGet('radar:settings'), storeListDocs('radarev:'), storeGet('gptradar:data').catch(()=>null), storeListDocs('radaridea:').catch(()=>({}))]);
+  // отклонённые идеи в календаре не показываем: повод — без карточек этих идей, идея ChatGPT — целиком
+  const rej=Object.values(ideaDocs||{}).filter(s=>s && s.status==='rejected'), rejIds=new Set(rej.map(s=>s.id)), rejBy={};
+  rej.forEach(s=>{ if(s.occKey) (rejBy[s.occKey]=rejBy[s.occKey]||new Set()); (s.pids||[]).forEach(id=>s.occKey && rejBy[s.occKey].add(id)); });
+  const occs=radarOccasions(settings||{}, Object.values(evDocs).filter(e=>e && e.id), gpt).map(o=>rejBy[o.key] ? {...o, skip:rejBy[o.key]} : o);
   // идеи ChatGPT с датами — своей полосой на свой товар
-  ((gpt||{}).ideas||[]).forEach(g=>{ if(g.act==='Архив' || !(g.pubFrom || g.mockBy)) return;
+  ((gpt||{}).ideas||[]).forEach(g=>{ if(g.act==='Архив' || !(g.pubFrom || g.mockBy) || rejIds.has('g-'+g.id)) return;
     const o=radarGptOcc(g); occs.push({...o, key:'gpt-'+g.id, name:`${g.occ} · ${g.name} (ChatGPT)`, prio:g.prio, ps:null, pids:g.pids}); });
   return {settings:settings||{}, occs};
 }
