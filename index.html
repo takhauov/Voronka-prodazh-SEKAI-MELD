@@ -7799,7 +7799,7 @@ function radarGptBlockHtml(g){
     ${sg?`<details class="rd-gd"><summary class="sm">Сигналы: ${(g.signals||[]).length}</summary><ul class="sm">${sg}</ul></details>`:''}</div>`;
 }
 /* Проверка оффера по базе знаний товаров (копия базы знаний ботов, kb_sync.js на сервере → kb:index, kb:doc:<файл>).
-   Цифры из оффера и идеи визуала ищутся в файле товара; слова оффера сверяются с пунктами «Что нельзя писать». Это подсказка, не запрет. */
+   Цифры из оффера (только оффер — это текст на слайде) ищутся в файле товара; слова оффера сверяются с пунктами «Что нельзя писать». Это подсказка, не запрет. */
 const radarKbDocCache={};
 function radarKbFiles(x){ const ids=new Set(x.cards.map(p=>p.id)); return (((radarData||{}).kb||{}).files||[]).filter(f=>(f.pids||[]).some(id=>ids.has(id))); }
 async function radarKbDocs(x){
@@ -8342,10 +8342,10 @@ function radarIdeaEditor(x){
   $('rdiOffer').addEventListener('input', chk); chk();
   let kbDocs=null, kbRes=null;
   const kbRun=()=>{ const el=$('rdiKb'); if(!el) return; const has=radarKbFiles(x).length>0;
-    const txt=[$('rdiOffer').value, $('rdiVisual').value].join(' ');
+    const txt=$('rdiOffer').value;   // проверяем только оффер — текст на слайде; описание сцены (визуал) не проверяем
     kbRes=kbDocs ? radarKbCheck(txt, kbDocs) : null;
-    el.innerHTML=(!$('rdiOffer').value.trim() && !$('rdiVisual').value.trim()) && has ? '' : radarKbHtml(kbRes, has); };
-  if(!isNew){ $('rdiOffer').addEventListener('input', kbRun); $('rdiVisual').addEventListener('input', kbRun); kbRun();
+    el.innerHTML=!$('rdiOffer').value.trim() && has ? '' : radarKbHtml(kbRes, has); };
+  if(!isNew){ $('rdiOffer').addEventListener('input', kbRun); kbRun();
     radarKbDocs(x).then(d=>{ kbDocs=d; kbRun(); }).catch(e=>console.error('Радар: файл базы знаний не прочитался', e)); }
   m.el.querySelectorAll('[data-rdcopy]').forEach(b=>b.addEventListener('click', async ()=>{ const c=x.gpt.creatives[+b.dataset.rdcopy];
     try{ await navigator.clipboard.writeText(c.prompt); homeToast('Промт скопирован'); }catch(_){ homeToast('Не удалось скопировать — выделите текст вручную'); } }));
