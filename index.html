@@ -673,7 +673,7 @@
   .rd-tl{display:grid;gap:6px;} .rd-tr{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
   .rd-acc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
   .rd-accl{display:flex;align-items:center;gap:8px;margin:4px 0;}
-  .rd-gpt{border-left:3px solid var(--green, #2e9e5b);background:var(--row-alt);border-radius:6px;padding:8px 10px;margin:0 0 10px;} .rd-gd summary{cursor:pointer;margin-top:6px;} .rd-gcr{border-top:1px solid var(--line);padding:6px 0;} .rd-prompt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:4px;max-height:160px;overflow:auto;font-size:12px;} .rd-act{display:inline-block;border:1px solid currentColor;border-radius:10px;padding:0 6px;font-size:11px;line-height:16px;} .rd-gpts{margin:0 0 8px;} .rd-kb{margin-top:4px;} .rd-set>summary .muted{font-weight:400;} .rd-kb ul{margin:4px 0 0;padding-left:18px;} .rd-gerr ul{margin:4px 0 0;padding-left:18px;} .btn.sm-btn{padding:1px 8px;font-size:12px;min-height:0;line-height:18px;}
+  .rd-gpt{border-left:3px solid var(--green, #2e9e5b);background:var(--row-alt);border-radius:6px;padding:8px 10px;margin:0 0 10px;} .rd-gd summary{cursor:pointer;margin-top:6px;} .rd-gcr{border-top:1px solid var(--line);padding:6px 0;} .rd-prompt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:4px;max-height:160px;overflow:auto;font-size:12px;} .rd-act{display:inline-block;border:1px solid currentColor;border-radius:10px;padding:0 6px;font-size:11px;line-height:16px;} .rd-gpts{margin:0 0 8px;} .rd-kb{margin-top:4px;} .rd-set>summary .muted{font-weight:400;} .rd-kb ul,.rd-kb ol{margin:4px 0 0;padding-left:18px;} .rd-gerr ul{margin:4px 0 0;padding-left:18px;} .btn.sm-btn{padding:1px 8px;font-size:12px;min-height:0;line-height:18px;}
   .rd-konk{border-left:3px solid var(--blue);background:var(--row-alt);border-radius:6px;padding:8px 10px;margin:0 0 10px;} .rd-konk-t{white-space:pre-line;margin-top:4px;color:var(--tx2);}
   .rd-pick{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px;display:grid;gap:2px;}
   .rd-hints{margin:0 0 6px;}
@@ -7814,19 +7814,22 @@ function radarKbCheck(text, docs){
   const all=docs.map(d=>d.text).join('\n').replace(/\u00a0/g,' ');
   const nums=[...new Set((String(text||'').match(/\d+(?:[.,]\d+)?/g)||[]))];
   const miss=nums.filter(n=>{ const a=n.replace(',','.'), b=n.replace('.',','); return ![a,b].some(v=>new RegExp('(^|[^\\d.,])'+v.replace('.','\\.')+'(?![\\d]|[.,]\\d)').test(all)); });
-  const st=new Set(radarStems(text));
-  const forb=docs.flatMap(d=>d.forbid||[]).filter(f=>radarStems(f).some(w=>st.has(w)));
-  return {titles:docs.map(d=>d.title), miss, forb, rules:docs.flatMap(d=>d.forbid||[])};
+  // совпавшие слова — по основе (5 букв); показываем само слово из оффера, чтобы было видно, на что сработало
+  const words=[...new Set(String(text||'').toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]{5,}/g)||[])].filter(w=>!RADAR_KB_STOP.has(w.slice(0,5)) && !/^\d+$/.test(w));
+  const rules=docs.flatMap(d=>d.forbid||[]);
+  const forb=rules.map((f,i)=>{ const fs=new Set(radarStems(f)); return {i, words:words.filter(w=>fs.has(w.slice(0,5)))}; }).filter(x=>x.words.length);
+  return {titles:docs.map(d=>d.title), miss, forb, rules};
 }
 function radarKbHtml(r, hasFiles){
   if(!hasFiles) return '<span class="amb">Товара нет в базе знаний — проверьте оффер по характеристикам вручную.</span>';
   if(!r) return '<span class="muted">База знаний загружается…</span>';
   const parts=[];
   parts.push(r.miss.length ? `<span class="amb">Нет в базе знаний: ${r.miss.map(n=>'«'+hmEsc(n)+'»').join(', ')} — проверьте цифры.</span>` : '<span class="pos">Цифры сходятся с базой знаний.</span>');
-  if(r.forb.length) parts.push(`<span class="neg">Похоже на запрет: ${r.forb.map(hmEsc).join(' · ')}</span>`);
-  return `<div>${parts.join(' ')}</div><details class="rd-gd"><summary class="sm muted">Что нельзя писать — из базы знаний «${hmEsc(r.titles.join('», «'))}» (${r.rules.length})</summary><ul class="sm">${r.rules.map(t=>`<li>${hmEsc(t)}</li>`).join('')}</ul></details>`;
+  if(r.forb.length) parts.push(`<span class="neg">Похоже на запрет — ${r.forb.map(x=>`пункт ${x.i+1} (совпало: ${x.words.map(hmEsc).join(', ')})`).join('; ')}. Проверьте по списку ниже.</span>`);
+  const hit=new Set(r.forb.map(x=>x.i));
+  return `<div>${parts.join(' ')}</div><details class="rd-gd"${hit.size?' open':''}><summary class="sm muted">Что нельзя писать — из базы знаний «${hmEsc(r.titles.join('», «'))}» (${r.rules.length})</summary><ol class="sm">${r.rules.map((t,i)=>`<li${hit.has(i)?' class="neg"':''}>${hmEsc(t)}</li>`).join('')}</ol></details>`;
 }
-const radarKbText=r=>!r ? '' : (r.miss.length?`Нет в базе знаний: ${r.miss.join(', ')} — проверить цифры. `:'Цифры сходятся с базой знаний. ')+(r.forb.length?`Похоже на запрет: ${r.forb.join(' · ')}.`:'');
+const radarKbText=r=>!r ? '' : (r.miss.length?`Нет в базе знаний: ${r.miss.join(', ')} — проверить цифры. `:'Цифры сходятся с базой знаний. ')+(r.forb.length?`Похоже на запрет: ${r.forb.map(x=>r.rules[x.i]+' (совпало: '+x.words.join(', ')+')').join(' · ')}.`:'');
 const radarGptBack=g=>!!(g && (g.check || g.pubTo));   // вернуть прежний вариант — если у идеи есть срок «снять/проверить» или конец публикации
 function radarOccasions(settings, events, gptDoc){
   const out=[], y=+todayISO().slice(0,4), rs=(settings||{}).rules||{}, gptOn=radarGptState(gptDoc).on;
