@@ -118,6 +118,7 @@
   nav#tabs a.tab[data-tab="daily"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8zM14%202v6h6M8%2013h8M8%2017h8%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="funnel"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%204h18l-7%208.5V19l-4%202v-8.5z%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="compare"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M6%2021V11M11%2021V5M16%2021v-7M21%2021V9%27%2F%3E%3C%2Fsvg%3E");}
+  nav#tabs a.tab[data-tab="cardmon"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="warehouse"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021V9l9-5%209%205v12%27%2F%3E%3Cpath%20d%3D%27M7%2021v-8h10v8M7%2017h10%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="stock"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%207l9-4%209%204v10l-9%204-9-4zM3%207l9%204%209-4M12%2011v10%27%2F%3E%3C%2Fsvg%3E");}
   nav#tabs a.tab[data-tab="distrib"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M1%206h13v10H1zM14%2010h4l3%203v3h-7%27%2F%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2718%27%20r%3D%272%27%2F%3E%3C%2Fsvg%3E");}
@@ -618,6 +619,20 @@
   .cal-row .grow{flex:1;min-width:0;overflow-wrap:anywhere;}
   .cal-row .btn{padding:4px 10px;min-height:28px;font-size:12px;}
   .cal-row.click{cursor:pointer;} .cal-row.click:hover .grow b{color:var(--blue);}
+  /* «Цены и доставка» (24.12.2026): календарь замеров по кодам точек */
+  a.btn.secondary{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line2);color:var(--tx2);text-decoration:none;} a.btn.secondary:hover{color:var(--tx-strong);border-color:var(--blue);}
+  .mn-bar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px;} .mn-bar .segmented{margin-left:auto;}
+  .mn-info{font-size:12.5px;color:var(--tx3);margin:0 0 10px;}
+  table.mn-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+  table.mn-tbl th,table.mn-tbl td{padding:4px 3px;text-align:center;white-space:nowrap;}
+  table.mn-tbl th:first-child,table.mn-tbl td:first-child{text-align:left;padding:4px 12px 4px 8px;font-weight:600;}
+  table.mn-tbl th.we{color:var(--neg);} table.mn-tbl tr.mn-sum td{border-top:1px solid var(--line);}
+  .mn-c{display:inline-block;min-width:46px;padding:4px 7px;border-radius:6px;font-weight:600;}
+  .mn-ok{background:var(--pos-bg);color:var(--pos);} .mn-mid{background:var(--warn-bg);color:var(--warn);} .mn-bad{background:var(--neg-bg);color:var(--neg);}
+  .mn-na{background:var(--row-alt);color:var(--tx3);font-weight:500;} .mn-e{color:var(--tx3);}
+  .mn-leg{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px;font-size:12px;} .mn-leg .mn-c{font-weight:500;padding:2px 8px;} .mn-lt{margin-top:8px;color:var(--tx2);align-items:center;} .mn-lt>div:first-child{flex-basis:100%;} .mn-lt .mn-c{min-width:0;}
+  .mn-rv{padding:8px 0;border-top:1px solid var(--line2);font-size:13px;overflow-wrap:anywhere;} .mn-rv:first-of-type{border-top:none;}
+  @media (max-width:900px){ .mn-bar .segmented{margin-left:0;} }
   /* радар карточек (21.12.2026): полоса инфоповода в календаре «Задач» и вкладка «Радар карточек» */
   .cal-r{font-size:12px;line-height:16px;height:16px;padding:0 6px;margin:0 -6px 3px;background:rgba(20,184,166,.18);color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .cal-r.st{margin-left:0;border-top-left-radius:6px;border-bottom-left-radius:6px;}
@@ -1043,6 +1058,7 @@
     <a class="tab" href="#funnel" data-tab="funnel">Воронка и точки роста</a>
     <a class="tab" href="#compare" data-tab="compare">Сравнение периодов</a>
     <a class="tab" href="#analytics" data-tab="analytics">Аналитика и реклама</a>
+    <a class="tab" href="#cardmon" data-tab="cardmon">Цены и доставка</a>
     <a class="tab" href="#warehouse" data-tab="warehouse">Склад</a>
     <a class="tab" href="#distrib" data-tab="distrib">Распределение товара</a>
     <a class="tab" href="#decisions" data-tab="decisions">Центр решений</a>
@@ -1081,8 +1097,13 @@
     <div id="tasksBody"><div class="panel"><div class="empty">Загрузка…</div></div></div>
   </div>
 
+  <div id="tab-cardmon" class="tabpane" style="display:none;">
+    <div class="pg-top"><div><h1>Цены и доставка</h1><div class="sub">Ежедневные замеры карточек: срок доставки и цена для покупателя по точкам, рейтинг, новые отзывы 1–3 ★</div></div><a class="btn secondary" id="mnSheet" target="_blank" rel="noopener noreferrer" style="display:none;">Открыть Google Таблицу ↗</a></div>
+    <div id="cardmonBody"><div class="panel"><div class="empty">Загрузка…</div></div></div>
+  </div>
+
   <div id="tab-radar" class="tabpane" style="display:none;">
-    <div class="pg-top"><div><h1>Радар карточек</h1><div class="sub">Инфоповоды и идеи обновления карточек на 2–6 недель</div></div><button class="btn secondary" id="rdNewEv">+ Событие</button><button class="btn" id="rdNewIdea" style="margin-left:0;">+ Идея</button></div>
+    <div class="pg-top"><div><h1>Радар карточек</h1><div class="sub">Инфоповоды и идеи обновления карточек на 2–6 недель</div></div><button class="btn secondary" id="rdNewEv">+ Событие</button><button class="btn" id="rdNewIdea" style="margin-left:0;">+ Идея</button><a class="btn secondary" id="rdSheet" target="_blank" rel="noopener noreferrer" title="Таблица «Календарь актуализации карточек», которую ведёт ChatGPT" style="margin-left:0;display:none;">Таблица ChatGPT ↗</a></div>
     <div id="radarBody"><div class="panel"><div class="empty">Загрузка…</div></div></div>
   </div>
 
@@ -1425,6 +1446,10 @@
       <p><b>Остаток и «Хватит на»</b> — для Ozon, Яндекс Маркета и WB: остаток на складах площадки по API, обновляется каждое утро; по каждой карточке отдельно — дубли тоже отдельно, своим остатком и своими продажами. «Хватит на» = остаток ÷ средние заказы в день за 14 дней по вчера (заказы FBO и FBS). Красным — меньше половины порога «Запас мало», жёлтым — меньше порога. FBS/DBS-остаток сюда не входит: он лежит на своём складе и учтён в «Складе». В режиме «Все площадки» остаток не показывается.</p>
       <p><b>ДРР от продаж</b> — для Ozon, Яндекс Маркета и WB: расход на рекламу ÷ выкупленная сумма за период. Выкуплено: Ozon — «цена продавца» × шт по <b>дате начисления</b>, как «Финансы → Экономика магазина → Детализация начислений», тип «Выручка»; ЯМ — «Доставлено на сумму» из «Показов и продаж» по дню доставки; WB — выкупы из «Статистики продаж» по дню продажи, по цене со скидкой продавца, как отчёт «Аналитика → Отчёты → Продажи» (по API, каждое утро). Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней. В «Все площадки» — «скоро».</p>
       <p><b>Заказы по часам</b> (под таблицей) — сколько заказов (шт) пришло в каждый час за выбранный период, по Ozon, Яндекс Маркету и WB. В списке справа можно выбрать один товар (по умолчанию — все товары обоих магазинов). Цвет столбика — от красного (заказов нет или мало) к зелёному (больше всего). Под графиком — пиковый час, лучшее окно на 4 часа подряд и часы без заказов — для расписания показов и ручных ставок. <b>Время московское (МСК, UTC+3)</b>, по времени оформления заказа; отменённые позже заказы тоже считаются; склад FBS «Риал ФБС СТАНДАРТ» не учитывается. В «Все площадки» — только площадки, по которым есть API.</p>
+    </div></details>
+    <details class="panel help-sec"><summary><h2>Цены и доставка</h2></summary><div class="help-body">
+      <p>Каждый будний день ChatGPT проверяет карточки на WB, Ozon и Яндекс Маркете: срок доставки и цену в шести точках, рейтинг и новые отзывы на 1–3 звезды. Если заказы просели, посмотрите, не стала ли дольше доставка, не выросла ли цена, нет ли нового негатива.</p>
+      <p>Цена показана с оплатой WB Кошельком, Ozon Банком или Пэй. Выходные (красная дата) – расчёт, а не замер. «Н/П» – не проверено/нет замера. Те же данные есть в «Спросить»: «Почему изменились заказы» и «Что с СПП».</p>
     </div></details>
     <details class="panel help-sec"><summary><h2>Склад</h2></summary><div class="help-body">
       <p>Учёт товара на своих складах — вместо МоегоСклада. Пять вкладок: <b>Остатки</b>, <b>Остатки и динамика</b> (недельный ввод остатков WB / Ozon / ЯМ — раньше отдельный раздел меню), <b>Движения</b>, <b>В пути</b>, <b>Справочник</b>. Кнопка <b>«+ Движение»</b> (в одном движении можно указать несколько товаров — «+ Ещё товар»; каждый товар запишется отдельной строкой журнала) — внести приёмку, отгрузку (на площадку или «Сайт/Другое» — продажи с сайта и прочие отгрузки не на маркетплейс: уменьшают склад, резерв в «Поставках по площадкам» не трогают; с 30.10.2026), возврат (склад выбирается: основной или брак), перемещение между складами, списание или корректировку.</p>
@@ -5575,7 +5600,7 @@ const MONTHS_GEN=['января','февраля','марта','апреля','�
 const MONTHS_NOM=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const HOME_TABS=[
   {tab:'home',label:'Главная'},{tab:'plan',label:'План и факт'},{tab:'daily',label:'Ежедневные данные'},
-  {tab:'funnel',label:'Воронка и точки роста'},{tab:'compare',label:'Сравнение периодов'},{tab:'analytics',label:'Аналитика и реклама'},{tab:'warehouse',label:'Склад'},{tab:'stock',label:'Остатки и динамика'},
+  {tab:'funnel',label:'Воронка и точки роста'},{tab:'compare',label:'Сравнение периодов'},{tab:'analytics',label:'Аналитика и реклама'},{tab:'cardmon',label:'Цены и доставка'},{tab:'warehouse',label:'Склад'},{tab:'stock',label:'Остатки и динамика'},
   {tab:'distrib',label:'Распределение товара'},{tab:'decisions',label:'Центр решений'},{tab:'tasks',label:'Задачи'},{tab:'radar',label:'Радар карточек'},
   {tab:'settings',label:'Настройки'},{tab:'help',label:'Справка'}
 ];
@@ -6290,6 +6315,194 @@ async function renderAnalyticsTab(){
 }
 
 
+/* ---------------- ЦЕНЫ И ДОСТАВКА (решения Ольги 24.12.2026) ----------------
+   ChatGPT каждый день замеряет срок доставки, цену, рейтинг и новые отзывы и пишет их в Google Таблицу; сервер её читает
+   (cardmon_sync.js) в cardmon:index и cardmon:m:<ГГГГ-ММ>. Здесь — только показ, ничего не записывается.
+   Точки — только коды, без расшифровки. Цена — с оплатой площадки (WB Кошелёк, Ozon Банк, Пэй); в «Что с СПП» — обычная цена после СПП.
+   Суббота и воскресенье без замера — среднее пятницы и понедельника, вверх до целого; помечаются как расчётные
+   и в ответы «Спросить» не попадают. */
+const MON_POINTS=['М77','С78','Р61','К16','Е66','Н54'];
+const MON_BASE={wb:'без WB Кошелька', ozon:'с другими банками', ym:'без карты Пэй'};   // обычная цена после СПП (столбец J)
+const MON_UP=10;   // подорожание к прошлому замеру больше этого, % — красное, до него — жёлтое (решение Ольги 24.12.2026)
+const MON_PAY={wb:'с WB Кошельком', ozon:'с Ozon Банком', ym:'с Пэй'};
+const MON_STALE=4;   // дней без новых замеров (с запасом на выходные) — предупреждение
+const monUi={mp:'', k:'', month:'', mode:'delivery', pid:null};
+let monIdx=null, monDocs={};
+const monDays=n=>`${n.toLocaleString('ru-RU',{maximumFractionDigits:1})} ${Number.isInteger(n) ? ({one:'день',few:'дня'}[new Intl.PluralRules('ru-RU').select(n)]||'дней') : 'дня'}`;
+const monDDMM=iso=>fmtRuDate(iso).slice(0,5);
+const monDow=iso=>new Date(iso+'T12:00:00').getDay();
+// ссылка на Google Таблицу приходит с сервера, в коде страницы её нет
+function sheetLink(id, url){ const a=document.getElementById(id), ok=/^https:\/\/docs\.google\.com\//.test(url||''); a.style.display=ok?'':'none'; if(ok) a.href=url; }
+async function monLoadIndex(){
+  const x=await storeGet('cardmon:index');
+  if(!monIdx || !x || x.at!==monIdx.at) monDocs={};
+  monIdx=x; return x;
+}
+async function monLoadMonths(list){
+  await Promise.all([...new Set(list)].filter(m=>((monIdx||{}).months||[]).includes(m) && !monDocs[m]).map(async m=>{ monDocs[m]=(await storeGet('cardmon:m:'+m))||{cards:{}}; }));
+}
+const monCard=(k, iso)=>((monDocs[iso.slice(0,7)]||{}).cards||{})[k];
+const monSnap=(k, iso)=>((monCard(k,iso)||{}).d||{})[iso.slice(8)]||null;    // замеры дня по точкам
+const monRate=(k, iso)=>((monCard(k,iso)||{}).r||{})[iso.slice(8)]||null;
+const monNeg=(k, iso)=>((monCard(k,iso)||{}).neg||[]).filter(x=>x.d===iso.slice(8));
+const monVal=(o, f)=>o && typeof o[f]==='number' && (f!=='n' || o.s==='ok') ? o[f] : null;   // f: 'n' — срок, 'p' — цена с оплатой площадки, 'b' — обычная цена
+// расчёт выходного дня: среднее замеров пятницы и понедельника этой точки
+function monEst(k, pt, iso, f){
+  const w=monDow(iso); if(w!==6 && w!==0) return null;
+  const fri=datePlusDays(iso, w===6?-1:-2), mon=datePlusDays(iso, w===6?2:1);
+  const a=monVal((monSnap(k,fri)||{})[pt], f), b=monVal((monSnap(k,mon)||{})[pt], f);
+  return a===null||b===null ? null : Math.ceil((a+b)/2);
+}
+// предыдущий настоящий замер — не дальше 7 дней назад (понедельник сравнивается с пятницей)
+function monPrev(iso, get){ for(let i=1;i<=7;i++){ const d=datePlusDays(iso,-i), v=get(d); if(v!==null && v!==undefined) return {d, v}; } return null; }
+const monName=c=>{ const p=c.pid && state.products.find(x=>x.id===c.pid); return p ? p.name : c.name; };
+function monCards(){ const inData=new Set(Object.values(monDocs).flatMap(m=>Object.keys(m.cards||{}))); return ((monIdx||{}).cards||[]).filter(c=>c.on || inData.has(c.k)); }
+
+async function renderCardmonTab(){
+  const body=document.getElementById('cardmonBody');
+  try{
+    await monLoadIndex();
+    sheetLink('mnSheet', (monIdx||{}).sheetUrl);
+    if(!monIdx || !(monIdx.cards||[]).length){ body.innerHTML=`<div class="panel"><div class="empty">${monIdx && monIdx.lastError ? 'Таблица мониторинга пока не прочиталась: '+hmEsc(monIdx.lastError) : 'Таблица мониторинга ещё не подключена — данные появятся после первой загрузки.'}</div></div>`; return; }
+    await monPaint();
+  }catch(e){ console.error('Цены и доставка: не удалось загрузить', e); body.innerHTML='<div class="panel"><div class="empty">Не удалось загрузить данные — проверьте соединение и откройте раздел ещё раз.</div></div>'; }
+}
+async function monPaint(){
+  const token=(monPaint.token=(monPaint.token||0)+1), body=document.getElementById('cardmonBody');
+  if(!monUi.month) monUi.month=(monIdx.last||todayISO()).slice(0,7);
+  const m=monUi.month, first=m+'-01';
+  // соседние месяцы нужны для выходных и сравнений на границе месяца
+  await monLoadMonths([datePlusDays(first,-1).slice(0,7), m, datePlusDays(first,32).slice(0,7)]);
+  if(token!==monPaint.token) return;
+  const cards=monCards();
+  if(!cards.length){ body.innerHTML='<div class="panel"><div class="empty">В таблице нет карточек с флажком «Проверять».</div></div>'; return; }
+  // пришли по ссылке или выбрали товар в другом разделе — открываем его карточку
+  if(selectedProductId && selectedProductId!==monUi.pid){ const c=cards.find(x=>x.pid===selectedProductId); if(c){ monUi.k=c.k; monUi.mp=c.mp; } monUi.pid=selectedProductId; }
+  const mps=Object.keys(MP_LABEL).filter(mp=>cards.some(c=>c.mp===mp));
+  if(!mps.includes(monUi.mp)) monUi.mp=mps[0];
+  const list=cards.filter(c=>c.mp===monUi.mp).sort((a,b)=>monName(a).localeCompare(monName(b),'ru'));
+  const c=list.find(x=>x.k===monUi.k)||list[0]; monUi.k=c.k;
+  const dup=n=>list.filter(x=>monName(x)===n).length>1;
+  const [y,mm]=m.split('-').map(Number), days=Array.from({length:new Date(y,mm,0).getDate()},(_,i)=>m+'-'+pad2(i+1));
+  const today=todayISO();   // до начала мониторинга и в будущих днях ячейки пустые
+  const span=(cls,t,title)=>`<td><span class="mn-c ${cls}"${title?` title="${hmEsc(title)}"`:''}>${t}</span></td>`, none=iso=>iso>today || iso<(monIdx.first||today) ? '<td></td>' : span('mn-na','Н/П','Нет замера');
+  const price=monUi.mode==='price', f=price?'p':'n', show=v=>price ? fmt(v)+' ₽' : monDays(v);
+  const dayCls=v=>v>=5?'mn-bad':v>=3?'mn-mid':'mn-ok';
+  const pointCell=(pt,iso)=>{
+    const o=(monSnap(c.k,iso)||{})[pt];
+    if(!o){ const v=monEst(c.k,pt,iso,f); return v===null ? none(iso) : span(price?'':dayCls(v), show(v), 'Расчёт, не замер: среднее пятницы и понедельника'); }
+    if(o.s==='np') return span('mn-na','Н/П','Не проверено');
+    const v=monVal(o,f);
+    if(!price){
+      if(o.s==='no') return span('mn-bad','Нет','Доставка недоступна');
+      return v===null ? span('mn-na','Н/П','Срок не указан') : span(dayCls(v), show(v), o.to?`Площадка обещает ${v}–${o.to} дн.`:'');
+    }
+    if(v===null) return span('mn-na', o.s==='no'?'Нет':'Н/П', o.s==='no'?'Доставка недоступна, цены нет':'Цена не указана');
+    const pr=monPrev(iso, d=>monVal((monSnap(c.k,d)||{})[pt],'p')), dv=pr ? v-pr.v : 0;
+    return span(dv>0?(dv/pr.v*100>MON_UP?'mn-bad':'mn-mid'):dv<0?'mn-ok':'', show(v)+(dv>0?' ↑':dv<0?' ↓':''), dv?`${monDDMM(pr.d)}: ${fmt(pr.v)} ₽ (${askSgn(dv/pr.v*100)}%)`:'');
+  };
+  const rateCell=iso=>{ const r=monRate(c.k,iso); if(!r) return none(iso); if(r.v===undefined) return span('mn-na','Н/П','Рейтинг не проверен');
+    const pr=monPrev(iso, d=>(monRate(c.k,d)||{}).v), t=r.v.toFixed(1).replace('.',','), dv=pr ? r.v-pr.v : 0;
+    return span(dv<0?'mn-bad':dv>0?'mn-ok':'', t+(dv<0?' ↓':dv>0?' ↑':''), [r.cnt!==undefined?'всего отзывов: '+r.cnt:'', dv?`${monDDMM(pr.d)}: ${pr.v.toFixed(1).replace('.',',')}`:''].filter(Boolean).join(' · ')); };
+  const revCell=iso=>{ const r=monRate(c.k,iso); if(!r || !r.rv) return none(iso); if(r.rv==='np') return span('mn-na','Н/П','Отзывы не проверены');
+    if(r.rv==='base') return '<td><span class="mn-e" title="Первая проверка: уже существующие отзывы новыми не считаются">база</span></td>';
+    const n=monNeg(c.k,iso).length; return span(n?'mn-bad':'', n); };
+  const neg=days.flatMap(iso=>monNeg(c.k,iso).map(x=>({...x, iso}))).reverse(), revOk=days.some(iso=>(monRate(c.k,iso)||{}).rv==='ok');
+  const hasData=days.some(iso=>monSnap(c.k,iso)||monRate(c.k,iso));
+  const old=monIdx.last ? Math.round((new Date(todayISO())-new Date(monIdx.last))/864e5) : null, errs=monIdx.errors||[];
+  const url=/^https:\/\//.test(c.url||'') ? ` · <a href="${hmEsc(c.url)}" target="_blank" rel="noopener noreferrer">карточка на площадке ↗</a>` : '';
+  body.innerHTML=`<div class="panel">
+      <div class="mn-bar">
+        <div class="field"><label for="mnMp">Площадка</label><select id="mnMp">${mps.map(x=>`<option value="${x}"${x===monUi.mp?' selected':''}>${{wb:'Wildberries',ozon:'Ozon',ym:'Яндекс Маркет'}[x]}</option>`).join('')}</select></div>
+        <div class="field" style="min-width:220px;"><label for="mnCard">Товар</label><select id="mnCard">${list.map(x=>`<option value="${hmEsc(x.k)}"${x.k===c.k?' selected':''}>${hmEsc(monName(x)+(dup(monName(x))?' · '+x.art:''))}</option>`).join('')}</select></div>
+        <div class="field"><label for="mnMonth">Месяц</label><input type="month" id="mnMonth" value="${m}" min="2026-12" required></div>
+        <div class="segmented" role="group" aria-label="Показатель"><button type="button" data-mnmode="delivery" aria-pressed="${!price}"${price?'':' class="active"'}>Доставка</button><button type="button" data-mnmode="price" aria-pressed="${price}"${price?' class="active"':''}>Цена</button></div>
+      </div>
+      <p class="mn-info">Артикул ${hmEsc(c.art)}${url} · последний замер ${monIdx.last?monDDMM(monIdx.last):'—'}${old>=MON_STALE?` <span class="amb">— ${old} дн. назад, проверьте задачу ChatGPT</span>`:''}${c.on?'':' · <span class="amb">снята с проверки</span>'}${price?` · цена ${MON_PAY[c.mp]}`:''}${c.pid?'':' · <span class="amb">артикул не связан с карточкой Воронки, в «Спросить» данных не будет</span>'}
+        ${monIdx.lastError?`<br><span class="neg">Последнее чтение таблицы не удалось (${hmEsc(monIdx.lastError)}) — показаны прошлые данные.</span>`:''}</p>
+      <div class="table-scroll" id="mnScroll"><table class="mn-tbl" aria-label="${price?'Цена':'Срок доставки'} по кодам точек за месяц"><thead><tr><th scope="col">Код точки</th>${days.map(iso=>`<th scope="col" data-d="${iso}"${[0,6].includes(monDow(iso))?' class="we"':''}>${monDDMM(iso)}</th>`).join('')}</tr></thead>
+        <tbody>${MON_POINTS.map(pt=>`<tr><td>${pt}</td>${days.map(iso=>pointCell(pt,iso)).join('')}</tr>`).join('')}
+        <tr class="mn-sum"><td>Рейтинг</td>${days.map(rateCell).join('')}</tr><tr><td>Новые отзывы 1–3 ★</td>${days.map(revCell).join('')}</tr></tbody></table></div>
+      ${hasData?'':'<p class="note">За этот месяц замеров нет.</p>'}
+      <div class="mn-leg">${price?`<span class="mn-c mn-ok">↓ дешевле прошлого замера</span><span class="mn-c mn-mid">↑ дороже до ${MON_UP}%</span><span class="mn-c mn-bad">↑ дороже больше чем на ${MON_UP}%</span>`:'<span class="mn-c mn-ok">до 2 дней</span><span class="mn-c mn-mid">3–4 дня</span><span class="mn-c mn-bad">5+ дней или нет доставки</span>'}</div>
+      <div class="mn-leg mn-lt"><div>Выходные без замера - расчёт: среднее пятницы и понедельника, округление вверх</div><div><span class="mn-c mn-na">Н/П</span> - не проверено/нет замера</div></div>
+      ${canSettings() && errs.length?`<details class="rd-gerr"><summary class="amb">Ошибок в строках таблицы: ${errs.length}</summary><ul class="sm">${errs.map(e=>`<li>${hmEsc(e)}</li>`).join('')}</ul></details>`:''}
+    </div>
+    <div class="panel"><h2>Новые отзывы 1–3 ★ за месяц</h2>${neg.map(x=>`<div class="mn-rv"><b>${x.score} ★</b> <span class="muted">· ${monDDMM(x.iso)}</span> · ${hmEsc(x.topic||'без темы')}${/^https:\/\//.test(x.url||'')?` · <a href="${hmEsc(x.url)}" target="_blank" rel="noopener noreferrer">отзыв ↗</a>`:''}</div>`).join('')
+      || `<p class="note">${revOk?'Новых отзывов на 1–3 звезды нет.':'Проверок после базовой в этом месяце нет.'}</p>`}</div>`;
+  // показать последний день с замером, если он за правым краем
+  const sc=document.getElementById('mnScroll'), last=days.filter(iso=>monSnap(c.k,iso)).pop(), th=last && sc.querySelector(`th[data-d="${last}"]`);
+  const toLast=()=>{ if(th && sc.isConnected) sc.scrollLeft+=Math.max(0, th.getBoundingClientRect().right-sc.getBoundingClientRect().right+16); };
+  toLast(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>requestAnimationFrame(toLast));   // после загрузки шрифта столбцы шире
+}
+document.getElementById('cardmonBody').addEventListener('change', e=>{
+  const t=e.target;
+  if(t.id==='mnMp'){ const cur=monCards().find(c=>c.k===monUi.k); monUi.mp=t.value; const same=cur && cur.code && monCards().find(c=>c.mp===t.value && c.code===cur.code); monUi.k=same?same.k:''; }
+  else if(t.id==='mnCard') monUi.k=t.value;
+  else if(t.id==='mnMonth'){ if(!t.value || !t.validity.valid) return; monUi.month=t.value; }
+  else return;
+  monRepaint();
+});
+document.getElementById('cardmonBody').addEventListener('click', e=>{ const b=e.target.closest('[data-mnmode]'); if(b && b.dataset.mnmode!==monUi.mode){ monUi.mode=b.dataset.mnmode; monRepaint(); } });
+function monRepaint(){ monPaint().catch(e=>{ console.error('Цены и доставка: не удалось показать', e); homeToast('Не удалось загрузить данные — попробуйте ещё раз'); }); }
+
+/* Мониторинг в ответах «Спросить»: те же два периода, что и в ответе, среднее по настоящим замерам (расчётные выходные не берём).
+   kind: 'orders' — доставка, цена, рейтинг, отзывы; 'spp' — обычная цена для покупателя (столбец J) и СПП по точкам = 1 − цена ÷ цена в ЛК того же дня (решение Ольги 24.12.2026). */
+async function monAskHtml(p, P, kind){
+  try{
+    const idx=await monLoadIndex(); if(!idx) return '';
+    const cards=(idx.cards||[]).filter(c=>c.pid===p.id); if(!cards.length) return '';
+    const cur=[], prev=[]; for(let d=P.pFrom; d<=P.to; d=datePlusDays(d,1)) (d>=P.from?cur:prev).push(d);
+    await monLoadMonths(prev.concat(cur).map(d=>d.slice(0,7)));
+    const dm=kind==='spp' ? await getDailyMap(p.id) : null;
+    const withData=cards.filter(c=>cur.some(d=>monSnap(c.k,d)||monRate(c.k,d)));
+    const head='<div class="ask-h">Цены и доставка по мониторингу</div>';
+    if(!withData.length) return cards.some(c=>c.on) ? head+`<div class="ask-note">За этот период замеров нет: мониторинг идёт с ${monDDMM(idx.first||todayISO())}.</div>` : '';
+    return withData.map(c=>head+(withData.length>1?`<div class="ask-sub">Артикул ${hmEsc(c.art)}</div>`:'')+monAskCard(c, cur, prev, kind, dm)).join('');
+  }catch(e){ console.error('Спросить: мониторинг не прочитался', e); return '<div class="ask-note">Данные мониторинга цен и доставки не прочитались.</div>'; }
+}
+function monAskCard(c, cur, prev, kind, dm){
+  const avg=a=>a.length ? a.reduce((s,v)=>s+v,0)/a.length : null;
+  const vals=(ds,pt,f)=>ds.map(d=>monVal((monSnap(c.k,d)||{})[pt],f)).filter(v=>v!==null);
+  const noDel=(ds,pt)=>ds.filter(d=>((monSnap(c.k,d)||{})[pt]||{}).s==='no').length;
+  const st=MON_POINTS.map(pt=>({pt, n0:avg(vals(prev,pt,'n')), n1:avg(vals(cur,pt,'n')), p0:avg(vals(prev,pt,'p')), p1:avg(vals(cur,pt,'p')), no0:noDel(prev,pt), no1:noDel(cur,pt)}));
+  const hasPrev=st.some(x=>x.n0!==null||x.p0!==null||x.no0), pct=x=>askPct(x.p1,x.p0), pcell=x=>x.p0===null||x.p1===null ? '—' : `<span class="${askCls(pct(x),false)}">${askSgn(pct(x))}%</span>`;
+  const rub=v=>v===null?'—':fmt(v)+' ₽', pay=MON_PAY[c.mp], up=st.filter(x=>pct(x)!==null && pct(x)>=1), dn=st.filter(x=>pct(x)!==null && pct(x)<=-1);
+  const pts=a=>a.map(x=>x.pt).join(', '), out=[], nd=ds=>ds.filter(d=>monSnap(c.k,d)).length;
+  if(hasPrev){
+    if(up.length) out.push(`цена ${pay} выросла: ${pts(up)}`);
+    if(dn.length) out.push(`цена ${pay} снизилась: ${pts(dn)}`);
+  }
+  const tail=`Среднее по замерам: ${nd(prev)} дн. до и ${nd(cur)} дн. после, расчётные выходные не учитываются.`;
+  if(kind==='spp'){
+    const base=MON_BASE[c.mp], lk=d=>dm[d] && !dm[d].draft && +dm[d].priceLK>0 ? +dm[d].priceLK : null;
+    const price=(ds,pt)=>vals(ds,pt,'b'), spp=(ds,pt)=>ds.map(d=>{ const v=monVal((monSnap(c.k,d)||{})[pt],'b'), l=lk(d); return v===null||l===null ? null : (1-v/l)*100; }).filter(v=>v!==null);
+    const q=MON_POINTS.map(pt=>({pt, b0:avg(price(prev,pt)), b1:avg(price(cur,pt)), s0:avg(spp(prev,pt)), s1:avg(spp(cur,pt))}));
+    const cmp=q.filter(x=>x.s0!==null && x.s1!==null), down=cmp.filter(x=>x.s1-x.s0<=-1), more=cmp.filter(x=>x.s1-x.s0>=1);
+    const last=cur.filter(d=>MON_POINTS.some(pt=>monVal((monSnap(c.k,d)||{})[pt],'b')!==null)).pop();
+    const lp=last ? price([last],MON_POINTS[0]).concat(...MON_POINTS.slice(1).map(pt=>price([last],pt))) : [], lo=Math.min(...lp), hi=Math.max(...lp);
+    const txt=cmp.length ? ([down.length?`СПП снизилась: ${pts(down)}`:'', more.length?`СПП выросла: ${pts(more)}`:''].filter(Boolean).join('; ')||'СПП по точкам заметно не менялась (меньше 1 п.п.)')+'.' : 'Сравнить СПП по точкам пока нельзя: нет замеров или цены в ЛК в одном из периодов.';
+    const pc=v=>v===null?'—':fmt1(v)+'%';
+    return `<div class="ask-note">${txt}${lp.length?` На ${monDDMM(last)} цена ${lo===hi?`во всех точках ${fmt(lo)} ₽`:`в точках от ${fmt(lo)} до ${fmt(hi)} ₽`}.`:''}</div>`
+      +askTable(['Точка','Цена было','Стало','СПП было','Стало','Изм.'], q.map(x=>[x.pt, rub(x.b0), rub(x.b1), pc(x.s0), pc(x.s1), x.s0===null||x.s1===null?'—':Math.abs(x.s1-x.s0)<0.05?'0 п.п.':`<span class="${askCls(x.s1-x.s0)}">${askSgn(x.s1-x.s0)} п.п.</span>`]))
+      +`<div class="ask-note">Обычная цена для покупателя после СПП, ${base}. СПП в точке = 1 − цена ÷ цена в ЛК за тот же день. ${tail}</div>`;
+  }
+  const slow=st.filter(x=>x.n0!==null && x.n1!==null && x.n1-x.n0>=1), fast=st.filter(x=>x.n0!==null && x.n1!==null && x.n0-x.n1>=1), gone=st.filter(x=>x.no1>0);
+  if(fast.length) out.unshift(`доставка стала быстрее: ${pts(fast)}`);
+  if(slow.length) out.unshift(`доставка стала дольше: ${pts(slow)}`);
+  if(gone.length) out.unshift(`были дни без доставки: ${gone.map(x=>`${x.pt} (${x.no1} дн.)`).join(', ')}`);
+  const rl=ds=>{ const d=ds.filter(d=>(monRate(c.k,d)||{}).v!==undefined).pop(); return d ? monRate(c.k,d).v : null; }, r0=rl(prev), r1=rl(cur), rt=v=>v.toFixed(1).replace('.',',');
+  if(r0!==null && r1!==null && r0!==r1) out.push(`рейтинг ${rt(r0)} → ${rt(r1)}`);
+  const neg=cur.flatMap(d=>monNeg(c.k,d).map(x=>({...x,d}))), revOk=cur.some(d=>(monRate(c.k,d)||{}).rv==='ok');
+  if(neg.length) out.push(`новых отзывов 1–3 ★: ${neg.length}`);
+  const txt=(out.length ? out.join('; ').replace(/^./,ch=>ch.toUpperCase())+'.' : hasPrev ? 'Сроки доставки, цена и рейтинг заметно не менялись.' : '')+(hasPrev?'':' Сравнивать сроки и цены пока не с чем: в предыдущем периоде замеров нет.');
+  const dl=(v,no)=>v===null ? (no?'нет':'—') : fmt1(v)+' дн.'+(no?` <span class="neg">(нет: ${no})</span>`:'');
+  return `<div class="ask-note">${txt.trim()}</div>`
+    +askTable(['Точка','Доставка было','Стало','Цена было','Стало','Изм.'], st.map(x=>[x.pt, dl(x.n0,x.no0), `<span class="${x.n0!==null&&x.n1!==null&&Math.abs(x.n1-x.n0)>=1?askCls(x.n1-x.n0,false):''}">${dl(x.n1,x.no1)}</span>`, rub(x.p0), rub(x.p1), pcell(x)]))
+    +`<div class="ask-note">${r1!==null?`Рейтинг сейчас ${rt(r1)}. `:''}${neg.length?'Новые отзывы: '+neg.slice(-3).map(x=>`${monDDMM(x.d)}, ${x.score} ★ — ${hmEsc(x.topic||'без темы')}`).join('; ')+'. ':revOk?'Новых отзывов 1–3 ★ нет. ':''}Цена ${pay}. ${tail} Совпадение по дням — подсказка, где искать причину, а не доказательство.</div>`;
+}
+
+
 /* ---------------- ПОМОЩНИК «СПРОСИТЬ» ----------------
    Готовые вопросы, ответы считаются формулами по «Ежедневным данным» и плану (без ИИ, ничего не записывает).
    Отложено: «Просроченные задачи» — с разделом «Задачи»; «Что с остатками» — с ежедневными остатками из API;
@@ -6426,7 +6639,7 @@ const ASK_CALC={
     const startS = a.orders<b.orders ? findDropStart(dm, P.pFrom, P.to) : null;   // «с какого дня началось» (27.11.2026)
     const startHtml = startS ? `<div class="ask-note"><b>С какого дня началось:</b> ${hmEsc(dropStartText(startS))}</div>` : '';
     const daysNote = perDay ? `<div class="ask-note">Заполнено дней: ${b.days} до и ${a.days} после — поэтому показы, заказы и сумма сравниваются в среднем за день.</div>` : '';
-    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>${askTable(['', 'Было', 'Стало', 'Изменение'], rows)}${daysNote}${startHtml}${contribHtml}`, links:[['daily','Ежедневные данные',p.id],['funnel','Воронка и точки роста',p.id]]};
+    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>${askTable(['', 'Было', 'Стало', 'Изменение'], rows)}${daysNote}${startHtml}${contribHtml}${await monAskHtml(p, P, 'orders')}`, links:[['daily','Ежедневные данные',p.id],['funnel','Воронка и точки роста',p.id],['cardmon','Цены и доставка',p.id]]};
   },
   // 2. Как изменение цены повлияло: последняя смена цены в ЛК за 60 дней, 7 дней до против 7 дней после
   async price(p, opt={}){
@@ -6463,7 +6676,7 @@ const ASK_CALC={
     const days=Object.keys(dm).filter(d=>!dm[d].draft && d>=P.pFrom && d<=P.to).sort();
     const pts=days.map(d=>({d, lk:+dm[d].priceLK||0, cu:+dm[d].priceCustomer||0, o:+dm[d].orders||0})).filter(x=>x.lk>0 && x.cu>0).map(x=>({...x, spp:(1-x.cu/x.lk)*100}));
     const title=`Что с СПП — ${askPLabel(p)}`;
-    if(pts.length<2) return {title, lead:'Мало дней с заполненными ценой в ЛК и ценой для покупателя.', html:''};
+    if(pts.length<2) return {title, lead:'Мало дней с заполненными ценой в ЛК и ценой для покупателя.', html:await monAskHtml(p, P, 'spp')};
     const cur=pts.filter(x=>x.d>=P.from), prev=pts.filter(x=>x.d<P.from);
     const avg=(arr,f)=>arr.length? arr.reduce((s,x)=>s+x[f],0)/arr.length : null;
     const last=pts[pts.length-1];
@@ -6473,7 +6686,7 @@ const ASK_CALC={
     if(aS!==null && bS!==null) lead+=` В среднем за период ${fmt1(aS)}% против ${fmt1(bS)}% раньше (${askSgn(aS-bS)} п.п.); заказы в день ${askSgn(askPct(aO,bO))}%.`;
     lead += jumps.length ? ` Заметных скачков СПП (от 3 п.п. за день): ${jumps.length}.` : ' Резких скачков СПП не было.';
     const rows=jumps.slice(-6).reverse().map(j=>[fmtRuDate(j.d).slice(0,5), fmt1(j.prevSpp)+'% → '+fmt1(j.spp)+'%', `<span class="${askCls(j.dv)}">${askSgn(j.dv)} п.п.</span>`, fmt(j.cu)+' ₽']);
-    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>`+(rows.length? askTable(['Дата','СПП','Изменение','Цена для покупателя'], rows, [0]) : '')+'<div class="ask-note">Рост СПП снижает цену для покупателя и обычно поднимает конверсию; падение — наоборот. Если заказы изменились вместе с СПП, причина скорее в скидке площадки, а не в карточке.</div>', links:[['daily','Ежедневные данные',p.id]]};
+    return {title, lead, html:`<div class="ask-sub">${askLbl(P)}</div>`+(rows.length? askTable(['Дата','СПП','Изменение','Цена для покупателя'], rows, [0]) : '')+'<div class="ask-note">Рост СПП снижает цену для покупателя и обычно поднимает конверсию; падение — наоборот. Если заказы изменились вместе с СПП, причина скорее в скидке площадки, а не в карточке.</div>'+await monAskHtml(p, P, 'spp'), links:[['daily','Ежедневные данные',p.id],['cardmon','Цены и доставка',p.id]]};
   },
   // 4. Где карточка теряет покупателей: этапы воронки против норм товара («Пороги» в «Настройках»)
   async funnel(p){
@@ -8033,6 +8246,7 @@ function radarCardsHtml(x){
 }
 function paintRadar(){
   const body=document.getElementById('radarBody'); if(!body || !radarData) return;
+  sheetLink('rdSheet', (radarData.gpt||{}).sheetUrl);
   const lead=canSettings(), today=todayISO(), end=radarEnd();
   const fams=radarFams();
   if(radarUi.prod && !fams.some(f=>f.key===radarUi.prod)) radarUi.prod='';
@@ -9858,6 +10072,7 @@ document.getElementById('tabs').addEventListener('click', async (e)=>{
   if(e.target.dataset.tab==='tasks'){ renderTasksTab(); }
   if(e.target.dataset.tab==='decisions'){ renderDecisionsTab(); }
   if(e.target.dataset.tab==='radar'){ renderRadarTab(); }
+  if(e.target.dataset.tab==='cardmon'){ renderCardmonTab(); }
   if(e.target.dataset.tab==='analytics'){ renderAnalyticsTab(); }
   if(e.target.dataset.tab==='settings'){ renderSettingsTab(); }
   if(e.target.dataset.tab==='plan'){ syncProductSelector('plan_product_mp','plan_product'); renderPlanTab(); }
