@@ -8169,11 +8169,16 @@ function radarIdeas(){
     const d={topic:g.title||'', offer:'', visual:'', fmt:'cover', prio:TASK_PRIO[g.prio]?g.prio:'mid'};
     out.push(radarItem(s ? {...d, ...s, konk:s.konk||konk} : {id, ...d, konk, status:'new'}, occ, fam, new Set(fam.cards.map(p=>p.id)), !!s));
   });
-  // идеи ChatGPT: одна строка таблицы = один товар; карточки — площадки из таблицы (пусто — все); архив не показываем
+  // идеи ChatGPT: одна строка таблицы = один товар; карточки — площадки из таблицы (пусто — все); архив не показываем.
+  // Окно 2/4/6 недель (замечание Ольги 24.12.2026): идея видна, если её первая дата (макет, публикация, снятие) не позже конца окна;
+  // без дат — видна всегда, принятая — видна всегда, пока не завершена
   ((radarData.gpt||{}).ideas||[]).forEach(g=>{
     if(g.act==='Архив') return;
     const fam=fams.find(f=>(g.pids||[]).some(id=>f.ids.has(id))); if(!fam) return;
-    const id='g-'+g.id, s=saved.find(q=>q.id===id); if(s) used.add(id);
+    const id='g-'+g.id, s=saved.find(q=>q.id===id);
+    const from=[g.mockBy,g.pubFrom,g.pubTo,g.check].filter(Boolean).sort()[0];
+    if(from && from>end && !(s && s.status==='accepted')){ if(s) used.add(id); return; }
+    if(s) used.add(id);
     const cr=(g.creatives||[]).find(c=>c.fmt==='cover') || (g.creatives||[])[0] || {};
     const occ=radarGptOcc(g), d={topic:`Повод «${g.occ}»`, offer:cr.offer||'', visual:cr.utp||'', fmt:RADAR_FORMATS[cr.fmt]?cr.fmt:'cover', prio:g.prio||'mid'};
     if(!s){ const sp=radarSeasonPeak(radarSeasonFam(fam), occ); if(sp && sp.v>=RADAR_SEASON_PEAK) d.prio='high'; }
