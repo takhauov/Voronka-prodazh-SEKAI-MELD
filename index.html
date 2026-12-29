@@ -305,6 +305,8 @@
 
   .growth-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--inset);}
   .growth-card:last-child{margin-bottom:0;}
+  .gp-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:12.5px;line-height:1.5;} .gp-est{cursor:help;border-bottom:1px dotted var(--tx3);} .gp-per{color:var(--tx3);font-size:12px;} .gp-first{background:var(--warn);color:var(--card,#fff);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;}
+  .gf-none{font-size:12px;color:var(--tx3);margin:4px 0;} .gf-list{margin:4px 0;padding-left:18px;font-size:13px;line-height:1.6;} .diag-card.gray{border-left-color:var(--tx3);background:var(--info-bg);}
   .growth-card.warn{border-color:rgba(255,184,77,.35);border-left:3px solid var(--amber);background:var(--warn-bg);}
   .growth-card.ok{background:var(--inset);border-left:3px solid var(--green);}
   .growth-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -726,6 +728,15 @@
   .tke-sbr:last-child{border-bottom:0;} .tke-sbr .sb-t{flex:1;min-width:240px;line-height:1.4;}
   .tke-sbr button.btn{padding:5px 12px;font-size:12.5px;} .tke-sbr button.btn.sb-on{border-color:var(--blue);color:var(--blue);}
   .tke-ckr{display:flex;align-items:center;gap:8px;}
+  /* задача «Проверьте цели в «Точках роста»» — таблица вместо подпунктов */
+  .gl-mp{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;} .gl-mp>summary{cursor:pointer;padding:9px 12px;font-size:13px;font-weight:600;background:var(--inset);} .gl-mp>summary .muted{font-weight:400;}
+  .gl-t{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;} .gl-t th{font-size:11.5px;font-weight:500;color:var(--tx3);text-align:left;padding:7px 8px;border-top:1px solid var(--line);} .gl-t td{padding:8px;border-top:1px solid var(--line);vertical-align:middle;}
+  .gl-t .c0{width:34px;padding-right:0;} .gl-t .c1{width:36%;} .gl-t .c5{width:112px;padding:0;text-align:right;white-space:nowrap !important;} .gl-k{border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--tx3);cursor:pointer;font-size:11.5px;padding:4px 8px;} .gl-k:hover{color:var(--ink);} .gl-k[aria-pressed=true]{color:var(--ink);background:var(--inset);font-weight:600;} .gl-d .gl-k{display:none;margin-top:6px;} .gl-t th,.gl-t td{white-space:normal !important;text-transform:none;letter-spacing:0;} .md-f .gl-t td.c1 label{cursor:pointer;display:block;margin:0;font-size:13px;font-weight:500;line-height:1.35;color:var(--ink);text-transform:none;letter-spacing:0;white-space:normal;overflow-wrap:break-word;} .gl-s{font-size:11px;color:var(--tx3);border:1px solid var(--line2);border-radius:6px;padding:0 5px;margin-left:4px;white-space:nowrap;}
+  .gl-v{white-space:nowrap;} .gl-v .old{color:var(--tx3);} .gl-v .up{color:var(--pos);font-weight:600;} .gl-v .dn{color:var(--warn);font-weight:600;} .gl-no{color:var(--tx3);font-size:12px;}
+  .gl-t tr.done td{opacity:.5;} .gl-b{border:0;background:transparent;color:var(--tx3);cursor:pointer;width:32px;height:32px;font-size:12px;} .gl-b[aria-expanded=true]{transform:rotate(180deg);}
+  .gl-t tr.gl-d td{border-top:0;padding:0 8px 10px 34px;font-size:12px;line-height:1.7;color:var(--tx2,var(--ink-2));}
+.gl-mob{display:none;} .gl-leg{font-size:12px;color:var(--tx3);margin:0 0 8px;line-height:1.5;} .gl-few{font-size:12.5px;} .gl-few summary{cursor:pointer;color:var(--tx3);} .gl-few div{padding:6px 0 0 14px;line-height:1.7;}
+  @media(max-width:600px){.gl-mob{display:inline;} .gl-t{font-size:12px;} .gl-t th,.gl-t td{padding:7px 4px;} .gl-t .c0{width:26px;} .gl-t .c1{width:30%;} .gl-t .c5{width:26px;} .gl-t .c5 .gl-k{display:none;} .gl-d .gl-k{display:inline-block;font-size:12.5px;padding:8px 12px;} .gl-b{width:26px;} .gl-v{white-space:normal;} .gl-v>span{display:block;white-space:nowrap;} .md-f .gl-t td.c1 label{font-size:12px;} .gl-t tr.gl-d td{padding-left:12px;} .gl-t input[type=checkbox]{width:18px;height:18px;}}
   /* «Настройки закупа»: ровная таблица */
   .zstable{width:100%;border-collapse:collapse;} .zstable th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--tx3);text-align:left;padding:8px;border-bottom:1px solid var(--line2);white-space:nowrap;}
   .zstable td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:middle;} .zstable tr.pg-off td{opacity:.55;}
@@ -1207,7 +1218,7 @@
     </div>
     <div class="panel">
       <h2>Точки роста</h2>
-      <p class="hint">Разбор по каждому этапу воронки отдельно. Показаны только показатели ниже порога — если пункта здесь нет, он в норме. Выкупы и отмены не участвуют в оценке, если не заполнялись больше недели. % выкупа не учитывает заказы младше 7 дней — им ещё физически не хватило времени дойти до покупателя</p>
+      <p class="hint">Разбор по каждому этапу воронки за последние 30 дней. Если за 30 дней данных мало, берём последние 60 или 90 дней. Показаны только показатели ниже порога — если пункта здесь нет, он в норме. Этапы, по которым данных пока мало, перечислены отдельно в конце блока. Выкупы и отмены не участвуют в оценке, если не заполнялись больше недели. % выкупа не учитывает заказы младше 7 дней — им ещё физически не хватило времени дойти до покупателя</p>
       <div id="growthWrap"><div class="empty">Нет данных за выбранный период</div></div>
     </div>
     <div class="panel">
@@ -1390,7 +1401,7 @@
       <p><b>Показатели вверху:</b> «Заказано, ₽» и «Заказано, шт» — сумма заказов за период; «ДРР» — расход на рекламу ÷ заказано ₽; «Выполнение плана месяца» — заказано ₽ по товарам, у которых есть план на этот месяц, ÷ план ₽ (как на «План и факт»); продажи товаров без плана в выполнение не входят. Стрелка — изменение к прошлому месяцу (у ДРР рост считается плохим). Мини-график — последние 14 дней по вчера; у плана — выполнение плана дня (заказы дня ÷ план месяца ÷ дней в месяце).</p>
       <p><b>План месяца</b> — факт по товарам с планом, план и полоса выполнения; ниже серым — продажи товаров без плана на этот месяц (в выполнение, прогноз и «Нужно в день» не входят). Вертикальная черта показывает, где нужно быть сегодня при ровном темпе. Прогноз на конец месяца считается как Run-rate на «План и факт» (факт шт в день × дней в месяце × текущая цена). «Нужно в день» — сколько осталось до плана, делённое на оставшиеся дни.</p>
       <p><b>По площадкам</b> — заказано ₽, ДРР и выполнение плана площадки. Цвет полосы — темп: зелёный — идём по плану или быстрее, жёлтый — 85–99% нужного темпа, красный — меньше 85%.</p>
-      <p><b>Заказы по дням</b> — итог последнего заполненного дня (есть хоть один не черновой день) и столбики за 14 дней; наведите на столбик, чтобы увидеть цифры.</p>
+      <p><b>Заказы по дням</b> — итог последнего заполненного дня (есть хоть один не черновой день) и столбики за 14 дней; наведите на столбик, чтобы увидеть цифры. Ссылка «По площадкам и брендам» открывает подробный график в «Аналитике и рекламе».</p>
       <p><b>Запас на площадках</b> — товары с наименьшим запасом в днях: остаток ÷ средние заказы в день за 14 дней. По карточке: дубль — отдельной строкой со своим остатком. Если на площадку за текущий месяц ещё не внесён план поставок (обычно первые дни месяца), показываются все товары. Когда план внесён, показываются только товары, которые ещё планируют везти на эту площадку: у их строки в «Распределение товара → Поставки по площадкам» текущего месяца «Остаток» (План − Отгружено − Резерв) больше нуля; нет плана или всё уже отгружено — товар здесь не показывается. Если остаток по API не обновлялся больше суток — в «Подсказках» появится «⚠ Остатки … устарели».</p>
       <p><b>Поставки на площадки</b> — по Ozon (API, каждое утро): заявки на поставку FBO со статусом — «заполнение данных», «готова к отгрузке» (жёлтым: товар ещё у вас, в резерве), «принята на точке отгрузки», «в пути», «приёмка на складе», «согласование актов», «завершена»; по Яндекс Маркету (API, каждое утро) — заявки на поставку FBY: «создана», «подтверждена» и т. п. (жёлтым: товар ещё у вас, в резерве), «прибыла на транзитный склад», «прибыла на склад», «приёмка», «завершена». Вверху — сколько штук ещё не сдано и сколько сдано, но не принято складом площадки; дата — слот сдачи (ЯМ — дата поставки в заявке).</p>
       <p>Ниже — <b>FBS</b>: заказы покупателей, которые ждут сборки или отгрузки со своего склада (итог по складам — Склад Казань, Караван; до 4 ближайших заказов, срок отгрузки «до дд.мм», красным — сегодня или уже прошёл; заказы склада «Риал ФБС СТАНДАРТ» не показываются; заказы FBS/DBS Яндекс Маркета пока не показываются — их почти нет, списываются вручную; WB  — поставки на склады WB со статусом («запланирована», «отгрузка разрешена» — жёлтым, в резерве; «идёт приёмка», «принята») и заказы FBS, которые ждут сборки, — со склада Караван). Данные — на момент последней загрузки (утром или «Обновить сейчас»). План распределения товара по-прежнему ведётся в «Поставках по площадкам».</p>
@@ -1437,10 +1448,12 @@
     <details class="panel help-sec"><summary><h2>Воронка и точки роста</h2></summary><div class="help-body">
       <p><b>Графики</b> — на линиях отмечены точки по дням: наведите курсор на точку (или на вертикальную линию в нужном дне), чтобы увидеть значения за этот день.</p>
       <p><b>Метки изменений на графиках</b> — в дни, когда в «Ежедневных данных» заполнены «Тип изменения» или «Комментарий», на графиках «Динамика по дням» точка на линии показателя, на который влияет изменение, закрашена цветом линии: главное фото и заголовок — CTR, доп. фото и порядок фото — CR в корзину, цена и описание — CR в заказ, реклама — ДРР, «Другое» и запись без типа — CR в заказ. Наведите на этот день — под графиками появится, что меняли. Так видно, после какой правки пошёл скачок показов, CTR, конверсий или ДРР.</p>
-      <p><b>Воронка за месяц</b> — показы → клики → корзины → заказы → выкупы, с процентом перехода на каждом этапе.</p>
-      <p><b>Диагноз воронки</b> — один общий вывод о том, что сейчас главная проблема (или что всё в порядке), плюс вероятные причины с примерной значимостью каждой. Сравнивает последние 2 недели фактических (не черновых) дней — неделю перед этим с самой последней неделей, а не половины выбранного месяца, поэтому работает даже в начале месяца.</p>
-      <p><b>Точки роста</b> — подробный разбор по каждому этапу воронки отдельно: показывается только то, что ниже нормы, с причинами и что проверить. Пороги нормы можно настроить под конкретный товар в «Настройках» (раздел «Товары»). % выкупа считается без учёта заказов младше 7 дней — время на доставку, иначе процент был бы искусственно занижен свежими, ещё не доехавшими заказами.</p>
-      <p><b>Рекомендации</b> — про темп плана, ДРР и динамику конверсии, с конкретными цифрами.</p>
+      <p><b>Воронка за месяц</b> — показы → клики → корзины → заказы → выкупы, с процентом перехода на каждом этапе. Наведите на название этапа: появятся норма и лучший месяц этого товара.</p>
+      <p><b>Диагноз воронки</b> — один общий вывод о том, что сейчас главная проблема (или что всё в порядке). Показатели берутся за последние 30 дней, а если данных мало — за 60 или 90 дней. Стрелки сравнивают последнюю неделю с предыдущей. Поэтому диагноз работает и в начале месяца.</p>
+      <p><b>Точки роста</b> — разбор этапов, которые хуже нормы, за последние 30 дней (если данных мало — за 60 или 90 дней). «Найдено в данных» — что изменилось за последнюю неделю: цена, доставка, рейтинг, отзывы, акция, остаток, правки карточки. Это совпадение по времени, а не доказанная причина. Если в данных ничего не нашлось, показан стандартный список, что проверить. «Примерно + заказов в месяц» — сколько заказов добавится, если вернуть лучший результат за последние 3 месяца; это ориентир. Нормы можно настроить для каждого товара в «Настройках» (раздел «Товары»). % выкупа считается без заказов младше 7 дней: они ещё не доехали.</p>
+      <p><b>Задача «Проверьте цели в «Точках роста»»</b> приходит руководителю 3-го числа каждого месяца, срок — 5 дней. В ней таблица товаров, у которых стоит пересмотреть цели: слева текущая цель, справа предлагаемая. ▲ — поднять, ▼ — снизить, ✓ — цель уже достигнута, можно выше. Предлагаемая цель — средний из трёх лучших месяцев за последние полгода. По стрелке справа видны результат сейчас, лучшие месяцы и выполнение плана в них.</p>
+      <p>Сами цели не меняются: новую вводят в «Настройках» → «Товары» → «Пороги». Если менять не нужно, нажмите «Оставить», и эти цели не будут предлагаться 3 месяца. Раньше они вернутся, только если предложение заметно изменится или вы сами поменяете цель. После отметок нажмите «Сохранить». Старые задачи «Проверьте цели» не удаляйте: в них хранятся ваши решения.</p>
+      <p><b>Рекомендации</b> — темп плана, ДРР и конверсия. Если план выполнен или темпа хватает, про трафик не пишем. Если отстаём — видно, чего не хватает: показов, конверсии или того и другого.</p>
       <p><b>Печать / PDF</b> — кнопка рядом с выбором товара и месяца открывает окно печати браузера только с этой вкладкой (воронка, графики, диагноз, точки роста, рекомендации, журнал). Чтобы получить файл, выберите принтер «Сохранить как PDF».</p>
       <p><b>Журнал изменений</b> — оценивает, помогло ли конкретное изменение карточки: сравнивает нужный показатель до/после, с поправкой на то, сколько дней нужно подождать для честной оценки этого типа правки. Период «после» — не больше 7 дней и только до следующего изменения карточки (любого типа): иначе эффекты разных правок смешиваются. Изменение без типа, но с комментарием оценивается как «Другое». Конверсии и ДРР за период считаются по суммам (с 09.11.2026): например, CR корзина→заказ = все заказы периода ÷ все корзины периода — так один день с «1 заказ из 1 корзины = 100%» не искажает итог. Рядом — заказов в день до и после: если показатель просел, а заказов не меньше, оценка ⚪, а не ❌. Если в этот день было несколько изменений, это отмечено — влияние каждого по отдельности не разделить.</p>
     </div></details>
@@ -1449,10 +1462,11 @@
     </div></details>
     <details class="panel help-sec"><summary><h2>Аналитика и реклама</h2></summary><div class="help-body">
       <p>Таблица по карточкам одной площадки (кнопки WB / Ozon / Я.Маркет) или всех сразу («Все площадки» — одна строка на товар: сумма всех его карточек на WB, Ozon и Я.Маркете вместе с дублями; карточки по отдельности — на кнопках площадок; итоги сверху — по всем площадкам) из «Ежедневных данных». <b>Период</b> — «С начала месяца», 7, 14 или 28 дней (по умолчанию 7), всегда <b>по вчера включительно</b>. Тренд сравнивает период с таким же периодом перед ним, а «С начала месяца» — с теми же днями прошлого месяца; даты сравнения написаны вверху. Сверху: заказано ₽ (и штуки, с прошлым периодом), тренд, расход на рекламу, ДРР. В таблице под «Заказано, ₽» и «Заказано, шт» серым — «было» за период для сравнения; «Тренд, ₽» и «Тренд, шт» — разница со стрелкой ▲/▼ и процентом под ней.</p>
-      <p><b>Одна таблица по каждой карточке:</b> заказано ₽, тренд (процент — при наведении), заказано шт, расход на рекламу (все типы вместе), ДРР (красным — выше предела), ДРР от продаж (скоро), CPO (расход ÷ заказы), CPC (расход ÷ клики), оценка «В норме / Выше предела / Нет заказов / Нет рекламы», остаток на складах площадки (скоро) и «хватит на» — остаток ÷ средние заказы в день за 14 дней (скоро).</p>
+      <p><b>Одна таблица по каждой карточке:</b> заказано ₽, тренд (процент — при наведении), заказано шт, расход на рекламу (все типы вместе), ДРР (красным — выше предела), ДРР от продаж, CPO (расход ÷ заказы), CPC (расход ÷ клики), оценка «В норме / Выше предела / Нет заказов / Нет рекламы», остаток на складах площадки и «хватит на» — остаток ÷ средние заказы в день за 14 дней.</p>
       <p><b>Одна строка — одна карточка</b>, в том числе у карточек одной «Группы плана». Скрытые товары не показываются. Сортировка — по клику на заголовок, клик по товару открывает его в «Ежедневных данных».</p>
-      <p><b>Остаток и «Хватит на»</b> — для Ozon, Яндекс Маркета и WB: остаток на складах площадки по API, обновляется каждое утро; по каждой карточке отдельно — дубли тоже отдельно, своим остатком и своими продажами. «Хватит на» = остаток ÷ средние заказы в день за 14 дней по вчера (заказы FBO и FBS). Красным — меньше половины порога «Запас мало», жёлтым — меньше порога. FBS/DBS-остаток сюда не входит: он лежит на своём складе и учтён в «Складе». В режиме «Все площадки» остаток не показывается.</p>
-      <p><b>ДРР от продаж</b> — для Ozon, Яндекс Маркета и WB: расход на рекламу ÷ выкупленная сумма за период. Выкуплено: Ozon — «цена продавца» × шт по <b>дате начисления</b>, как «Финансы → Экономика магазина → Детализация начислений», тип «Выручка»; ЯМ — «Доставлено на сумму» из «Показов и продаж» по дню доставки; WB — выкупы из «Статистики продаж» по дню продажи, по цене со скидкой продавца, как отчёт «Аналитика → Отчёты → Продажи» (по API, каждое утро). Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней. В «Все площадки» — «скоро».</p>
+      <p><b>Остаток и «Хватит на»</b> — для Ozon, Яндекс Маркета и WB: остаток на складах площадки по API, обновляется каждое утро; по каждой карточке отдельно — дубли тоже отдельно, своим остатком и своими продажами. «Хватит на» = остаток ÷ средние заказы в день за 14 дней по вчера (заказы FBO и FBS). Красным — меньше половины порога «Запас мало», жёлтым — меньше порога. FBS/DBS-остаток сюда не входит: он лежит на своём складе и учтён в «Складе». В режиме «Все площадки» остаток — сумма по WB, Ozon и Я.Маркету (по площадкам — при наведении), а под «Хватит на» — площадка, где товар закончится раньше; цвет — по ней.</p>
+      <p><b>ДРР от продаж</b> — для Ozon, Яндекс Маркета и WB: расход на рекламу ÷ выкупленная сумма за период. Выкуплено: Ozon — «цена продавца» × шт по <b>дате начисления</b>, как «Финансы → Экономика магазина → Детализация начислений», тип «Выручка»; ЯМ — «Доставлено на сумму» из «Показов и продаж» по дню доставки; WB — выкупы из «Статистики продаж» по дню продажи, по цене со скидкой продавца, как отчёт «Аналитика → Отчёты → Продажи» (по API, каждое утро). Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней. В «Все площадки» столбцов рекламы и «Оценки» нет — смотрите их на кнопках площадок.</p>
+      <p><b>Заказы по дням</b> (под таблицей) — график заказов за выбранный период. Если вверху выбраны «Все площадки», в блоке можно выбрать бренд, SEKAI или MELD: линии покажут его заказы на WB, Ozon и Я.Маркете. Если выбрана одна площадка, линии — SEKAI и MELD на ней. Переключатель ₽ / шт — сумма или количество. Под графиком — итог за период, доля и сравнение с прошлым периодом. Наведите на день, чтобы увидеть цифры.</p>
       <p><b>Заказы по часам</b> (под таблицей) — сколько заказов (шт) пришло в каждый час за выбранный период, по Ozon, Яндекс Маркету и WB. В списке справа можно выбрать один товар (по умолчанию — все товары обоих магазинов). Цвет столбика — от красного (заказов нет или мало) к зелёному (больше всего). Под графиком — пиковый час, лучшее окно на 4 часа подряд и часы без заказов — для расписания показов и ручных ставок. <b>Время московское (МСК, UTC+3)</b>, по времени оформления заказа; отменённые позже заказы тоже считаются; склад FBS «Риал ФБС СТАНДАРТ» не учитывается. В «Все площадки» — только площадки, по которым есть API.</p>
     </div></details>
     <details class="panel help-sec"><summary><h2>Цены и доставка</h2></summary><div class="help-body">
@@ -4728,8 +4742,8 @@ async function renderFunnelTab(){
   const entries=await monthEntries(productId, month);
   if(entries.length===0){
     wrap.innerHTML='<div class="empty">Нет данных за выбранный месяц</div>';
-    growthWrap.innerHTML='<div class="empty">Нет данных за выбранный период</div>';
-    diagWrap.innerHTML='<div class="empty">Нет данных за выбранный период</div>';
+    if(month===monthNow()){ await renderFunnelDiagnosis(product, productId); await renderGrowthPoints(product, productId, month); }
+    else { growthWrap.innerHTML='<div class="empty">Нет данных за выбранный период</div>'; diagWrap.innerHTML='<div class="empty">Нет данных за выбранный период</div>'; }
     document.getElementById('recsWrap').innerHTML='<div class="empty">Нет данных для анализа</div>';
     document.getElementById('changesTableWrap').innerHTML='<div class="empty">За этот месяц изменений не отмечено</div>';
     if(drrChart){drrChart.destroy();drrChart=null;} if(crChart){crChart.destroy();crChart=null;}
@@ -4746,11 +4760,12 @@ async function renderFunnelTab(){
     {name:'Отменили',v:sums.cancellations},
     {name:'Выкупы',v:sums.buyouts}
   ];
+  const bestHints=funnelBestHints(await getDailyMap(productId), month, product);
   const maxV=Math.max(...stages.map(s=>s.v),1);
   const ordersV=stages.find(s=>s.name==='Заказы')?.v||0;
   wrap.innerHTML='<div class="funnel">'+stages.map((s,i)=>{
     const w=Math.max(4, s.v/maxV*100);
-    const hint = STAGE_HINTS[s.name]||'';
+    const hint = hmEsc([STAGE_HINTS[s.name], bestHints[s.name]].filter(Boolean).join('\n'));
     let dropPct='';
     if(s.name==='Выкупы'){
       dropPct = ordersV>0 ? fmt1(s.v/ordersV*100)+'%' : '';
@@ -4816,7 +4831,7 @@ async function renderFunnelTab(){
   }); ch.update('none'); });
 
   await renderFunnelDiagnosis(product, productId);
-  await renderGrowthPoints(product, productId, month, entries, sums);
+  await renderGrowthPoints(product, productId, month);
   await renderRecs(productId, month, entries);
   await renderChangesJournal(productId, product, month, entries);
 }
@@ -5062,16 +5077,130 @@ async function renderChangesJournal(productId, product, month, entries){
   chWrap.innerHTML=cards.join('');
 }
 
-function growthCard(title, valueText, isWarn, causes, actions){
+/* facts — найденное в данных (growthFacts); пусто — стандартные причины, чтобы было видно, на что смотреть (решение Ольги 29.12.2026) */
+function growthCard(title, valueText, isWarn, causes, actions, facts, top){
   if(!isWarn) return '';
+  const all=facts||[], weak=all.filter(f=>f.weak), has=all.length>weak.length, ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<div class="growth-card warn">
-    <div class="growth-head"><div class="gt">${title}</div><div class="gv warn">${valueText}</div></div>
+    <div class="growth-head"><div class="gt">${title}</div><div class="gv warn">${valueText}</div></div>${top||''}
     <div class="growth-body">
-      <div><h4>Возможные причины</h4><ul>${causes.map(c=>`<li>${c}</li>`).join('')}</ul></div>
-      <div><h4>Что проверить / сделать</h4><ul>${actions.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+      <div><h4>${has ? 'Найдено в данных' : 'Возможные причины'}</h4>${has ? '' : '<div class="gf-none">В данных явной причины нет — проверьте вручную:</div>'}${ul(has ? all.map(f=>f.text) : [...weak.map(f=>f.text), ...causes])}</div>
+      <div><h4>Что проверить / сделать</h4>${ul(has ? [...new Set(all.map(f=>f.act))] : [...weak.map(f=>f.act), ...actions])}</div>
     </div>
   </div>`;
 }
+/* Минимум данных для вывода: меньше — «данных мало», а не точка роста (решение Ольги 29.12.2026) */
+const GROWTH_MIN={ctr:1000, cr1:100, cr2:30, buyout:10, cancel:10};
+const GROWTH_MIN_LBL={ctr:['CTR','показов'], cr1:['Клик → корзина','кликов'], cr2:['Корзина → заказ','корзин'], buyout:['Выкуп','заказов старше 7 дней'], cancel:['Отмены','заказов']};
+function funnelRates(dm, from, to, mp){
+  const s={impressions:0,uniqueVisitors:0,clicks:0,carts:0,orders:0,buyouts:0,cancellations:0};
+  for(const d in dm){ if(d<from || d>to || dm[d].draft) continue; for(const k in s) s[k]+=+dm[d][k]||0; }
+  s.base=(mp==='ozon' && s.uniqueVisitors) ? s.uniqueVisitors : s.impressions;
+  s.ctr=pct(s.clicks,s.base); s.cr1=pct(s.carts,s.clicks); s.cr2=pct(s.orders,s.carts);
+  return s;
+}
+/* Период для вывода — не календарный месяц, а последние 30 дней до end; мало данных — 60, потом 90 (решение Ольги 29.12.2026).
+   У каждого этапа период свой: показов хватает быстро, корзин — дольше. */
+const GROWTH_WINDOWS=[30,60,90], GROWTH_VOL={ctr:'base', cr1:'clicks', cr2:'carts'};
+const plOrders=n=>({one:'заказ',few:'заказа'}[new Intl.PluralRules('ru-RU').select(n)]||'заказов');
+function growthWindow(calc, min){ let w; for(const n of GROWTH_WINDOWS){ w={...calc(n), days:n}; w.ok=w.vol>=min; if(w.ok) break; } return w; }
+function growthStage(dm, end, k, mp){ return growthWindow(n=>{ const r=funnelRates(dm, dateMinusDays(end,n-1), end, mp); return {r, v:r[k], vol:r[GROWTH_VOL[k]]}; }, GROWTH_MIN[k]); }
+/* «Цена проблемы»: сколько заказов в месяц добавится, если вернуть этап к лучшему месяцу самого товара (не к норме: общая норма бывает недостижимой).
+   Трафик и остальные этапы — как сейчас (последние 30 дней; мало данных — период этапа). null — сейчас на уровне лучшего месяца; none — нет месяца, где хватает данных. */
+function growthGain(dm, k, w, end, mp){
+  const from=dateToISO(new Date(+end.slice(0,4), +end.slice(5,7)-4, 1, 12)).slice(0,7);   // не раньше трёх месяцев назад — иначе мешает сезон (проверка на базе 29.12.2026)
+  const ms=[...new Set(Object.keys(dm).filter(d=>!dm[d].draft && d<=end && d.slice(0,7)>=from).map(d=>d.slice(0,7)))];
+  const best=ms.map(m=>({m, r:funnelRates(dm, m+'-01', m+'-31', mp)})).filter(x=>x.r[GROWTH_VOL[k]]>=GROWTH_MIN[k] && x.r[k]!==null).sort((a,b)=>b.r[k]-a.r[k])[0];
+  if(!best) return {none:true, orders:0};
+  if(best.r[k]<=w.v*1.05) return null;
+  const t=funnelRates(dm, dateMinusDays(end,29), end, mp), vol=t[GROWTH_VOL[k]];
+  if(!(vol>0)) return {idle:true, orders:0};
+  const c1=(w.r.cr1||0)/100, c2=(w.r.cr2||0)/100, tail=k==='ctr' ? c1*c2 : k==='cr1' ? c2 : 1;
+  return {orders:vol*(best.r[k]-w.v)/100*tail, best:best.r[k], m:best.m};
+}
+/* «Лучший месяц товара» — для подсказок в «Воронке за месяц». Месяцы, где данных меньше минимума, не берём. */
+function funnelBestHints(dm, month, product){
+  const th=getThresholds(product), ms=[...new Set(Object.keys(dm).filter(d=>!dm[d].draft).map(d=>d.slice(0,7)))].sort();
+  const R=ms.map(m=>({m, r:funnelRates(dm, m+'-01', m+'-31', product.mp)}));
+  const DEF={ 'Показы':[r=>r.impressions, r=>1, 1, 1, null], 'Клики':[r=>r.ctr, r=>r.base, GROWTH_MIN.ctr, 1, th.ctr, 'CTR'], 'Корзины':[r=>r.cr1, r=>r.clicks, GROWTH_MIN.cr1, 1, th.cr1, 'Клик → корзина'],
+    'Заказы':[r=>r.cr2, r=>r.carts, GROWTH_MIN.cr2, 1, th.cr2, 'Корзина → заказ'], 'Отменили':[r=>pct(r.cancellations,r.orders), r=>r.orders, GROWTH_MIN.cancel, -1, th.cancel, 'Доля отмен'],
+    'Выкупы':[r=>pct(r.buyouts,r.orders), r=>r.orders, GROWTH_MIN.buyout, 1, th.buyout, 'Доля выкупа'] };
+  const mName=m=>new Date(m+'-15T12:00:00').toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');
+  const out={};
+  for(const [name,[val,vol,min,dir,norm,lbl]] of Object.entries(DEF)){
+    const show=v=>lbl ? fmt1(v)+'%' : fmt(v), cur=R.find(x=>x.m===month), lines=[];
+    const filled=name!=='Отменили' && name!=='Выкупы' || Object.keys(dm).some(d=>d.startsWith(month) && !dm[d].draft && dm[d][name==='Выкупы'?'buyouts':'cancellations']!=null);
+    if(!filled){ out[name]='За месяц не заполнено'; continue; }
+    if(lbl && cur && val(cur.r)!==null) lines.push(`${lbl}: ${show(val(cur.r))}, норма ${dir>0?'от':'до'} ${norm}%${name==='Выкупы' && month===monthNow() ? ' (часть заказов ещё в пути)' : ''}`);
+    // текущий месяц не закончен: выкупы ещё не дозрели, показы не набраны — «лучшим» он быть не может
+    const ok=R.filter(x=>val(x.r)!==null && val(x.r)>0 && vol(x.r)>=min && !(['Показы','Выкупы'].includes(name) && x.m===monthNow()));
+    const top=ok.slice().sort((a,b)=>(val(b.r)-val(a.r))*dir)[0], same=top && ok.find(x=>x.m===month && show(val(x.r))===show(val(top.r))), best=same||top;
+    if(best && ok.some(x=>x.m!==month)) lines.push(best.m===month ? 'Это лучший месяц товара' : `Лучший месяц товара: ${show(val(best.r))} (${mName(best.m)})`);
+    else lines.push('Лучший месяц товара: пока не с чем сравнить');
+    out[name]=lines.join('\n');
+  }
+  return out;
+}
+/* Факты для «Точек роста» и «Диагноза»: последние 7 дней против 7 дней до них (end — последний заполненный день).
+   Это совпадения по времени, а не доказанные причины — так и подписано. m — на какие показатели влияет. */
+async function growthFacts(product, dm, end){
+  const F=[], add=(m,text,act,weak)=>F.push({m,text,act,weak});   // weak — обстоятельство, а не изменение: стандартные причины показываем рядом
+  const bF=dateMinusDays(end,6), aT=dateMinusDays(end,7), aF=dateMinusDays(end,13);
+  const avg=a=>a.length ? a.reduce((s,v)=>s+v,0)/a.length : null;
+  const dayVals=(f,from,to)=>Object.keys(dm).filter(d=>d>=from && d<=to && !dm[d].draft && +dm[d][f]>0).map(d=>+dm[d][f]);
+  // замеры цен и доставки (вкладка «Цены и доставка»)
+  let mon=null;
+  try{ await monLoadIndex(); await monLoadMonths([aF.slice(0,7), end.slice(0,7)]);
+    const ks=((monIdx||{}).cards||[]).filter(c=>c.pid===product.id).map(c=>c.k);
+    if(ks.length){ const days=(from,to)=>{ const r=[]; for(let d=from; d<=to; d=datePlusDays(d,1)) r.push(d); return r; };
+      const get=(from,to,f)=>{ const v=[]; let n=0; days(from,to).forEach(d=>{ const x=ks.flatMap(k=>MON_POINTS.map(pt=>monVal((monSnap(k,d)||{})[pt],f))).filter(y=>y!==null); if(x.length){ n++; v.push(...x); } }); return n>=2 ? avg(v) : null; };
+      const rate=(from,to)=>{ const v=days(from,to).flatMap(d=>ks.map(k=>(monRate(k,d)||{}).v)).filter(x=>typeof x==='number'); return v.length ? v[v.length-1] : null; };
+      const neg=days(aF,end).flatMap(d=>ks.flatMap(k=>monNeg(k,d)));
+      const lastDay=days(bF,end).reverse().find(d=>ks.some(k=>monSnap(k,d)));
+      const no=lastDay ? MON_POINTS.filter(pt=>ks.some(k=>((monSnap(k,lastDay)||{})[pt]||{}).s==='no')) : [];
+      mon={pA:get(aF,aT,'p'), pB:get(bF,end,'p'), nA:get(aF,aT,'n'), nB:get(bF,end,'n'), rA:rate(aF,aT), rB:rate(bF,end), neg, no, lastDay}; }
+  }catch(e){ console.error('Точки роста: замеры цен не прочитались', e); }
+  // цена для покупателя: замеры, а если их мало — «Ежедневные данные»
+  let pA=mon&&mon.pA, pB=mon&&mon.pB; if(!pA || !pB){ pA=avg(dayVals('priceCustomer',aF,aT)); pB=avg(dayVals('priceCustomer',bF,end)); }
+  const lA=avg(dayVals('priceLK',aF,aT)), lB=avg(dayVals('priceLK',bF,end));
+  if(pA && pB && pB/pA>=1.03){
+    const own=lA && lB && lB/lA>=1.02;
+    add(['ctr','cr1','cr2'], `Цена для покупателя выросла на <b>${fmt1((pB/pA-1)*100)}%</b>: ${fmt(pA)} → ${fmt(pB)} ₽${lA&&lB ? (own ? ` (цена в ЛК: ${fmt(lA)} → ${fmt(lB)} ₽)` : ' (цена в ЛК почти не менялась — снизилась скидка площадки)') : ''}`,
+      own ? 'Сравнить новую цену с конкурентами в выдаче и решить, оставлять ли её' : 'Проверить СПП и акции: цену подняла площадка, а не вы');
+  }
+  if(mon && mon.nA && mon.nB && mon.nB-mon.nA>=1) add(['cr1','cr2','buyout','cancel'], `Доставка стала дольше: <b>${fmt1(mon.nA)} → ${fmt1(mon.nB)} дн.</b> в среднем по точкам`, 'Посмотреть «Цены и доставка» по точкам и довезти товар туда, где срок вырос');
+  if(mon && mon.no.length) add(['cr1','cr2'], `Нет доставки в точках: <b>${mon.no.join(', ')}</b> (замер ${monDDMM(mon.lastDay)})`, 'Проверить остаток на складах площадки для этих точек');
+  if(mon && mon.rB!==null && mon.rA!==null && mon.rA-mon.rB>=0.1) add(['ctr','cr1'], `Рейтинг снизился: <b>${fmt1(mon.rA)} → ${fmt1(mon.rB)}</b>`, 'Разобрать последние отзывы и ответить на них');
+  else if(mon && mon.rB!==null && mon.rB<4.5) add(['ctr','cr1'], `Рейтинг ниже 4,5: <b>${fmt1(mon.rB)}</b>`, 'Разобрать отзывы: что ругают чаще всего');
+  if(mon && mon.neg.length) add(['cr1','cr2','buyout'], `Новых плохих отзывов за 2 недели: <b>${mon.neg.length}</b>${mon.neg.some(x=>x.topic) ? ' — '+[...new Set(mon.neg.map(x=>x.topic).filter(Boolean))].slice(0,3).map(hmEsc).join('; ') : ''}`, 'Ответить на плохие отзывы и закрыть частые претензии в описании и на слайдах');
+  // вышли из акции
+  const promo=(from,to,v)=>Object.keys(dm).some(d=>d>=from && d<=to && dm[d].promo===v);
+  const lastPromo=Object.keys(dm).filter(d=>d>=aF && d<=end && ['yes','no'].includes(dm[d].promo)).sort().map(d=>dm[d].promo).pop();
+  if(lastPromo==='no' && promo(aF,end,'yes')) add(['ctr','cr2'], 'Товар <b>вышел из акции</b> за последние 2 недели', 'Проверить, стоит ли вернуться в акцию: пропал бейдж и могла вырасти цена');
+  // остаток на площадке — только для «сейчас», прошлые месяцы по нему не судим
+  if(end>=dateMinusDays(todayISO(),4)) try{
+    await loadApiSync(); const st=stockApiMp(product.mp) ? await loadStockCard(product.mp) : null;
+    if(st && product.id in st){ const q=+st[product.id]||0, v=sumDays(dm,dateMinusDays(end,13),end,'orders')/14, days=v>0 ? q/v : null;
+      if(q<=0) add(['cr1','cr2','cancel'], 'На складах площадки (FBO) <b>товара нет</b>', 'Если продаёте со своего склада (FBS) — проверить срок доставки, он обычно дольше; если нет — запланировать поставку', true);
+      else if(days!==null && days<stockLowDays()) add(['cr1','cr2','cancel'], `Товар заканчивается: <b>${fmt(q)} шт</b> на складах площадки, хватит на ${fmt1(days)} дн.`, 'Запланировать поставку: при малом остатке срок доставки растёт'); }
+  }catch(e){ console.error('Точки роста: остаток не прочитался', e); }
+  // показы выросли, а кликают реже
+  const A=funnelRates(dm,aF,aT,product.mp), B=funnelRates(dm,bF,end,product.mp);
+  if(A.base>=500 && B.base>=500 && B.base/A.base>=1.3 && A.ctr>0 && B.ctr/A.ctr<=0.9) add(['ctr'], `Показов стало больше на <b>${fmt1((B.base/A.base-1)*100)}%</b>, а CTR снизился: ${fmt1(A.ctr)}% → ${fmt1(B.ctr)}%`, 'Проверить рекламу: возможно, карточку показывают по менее подходящим запросам');
+  // изменения карточки, после которых показатель стал хуже
+  const HALF={ctr:['base',500], cr1:['clicks',50], cr2:['carts',15]}, NAME={ctr:'CTR', cr1:'клик → корзина', cr2:'корзина → заказ'}, done=new Set();
+  Object.keys(dm).filter(d=>d>=aF && d<end && !dm[d].draft).sort().reverse().forEach(d=>dayChangeTypes(dm[d]).forEach(t=>{
+    const c=CHANGE_TYPES[t]; if(!c) return;
+    (c.metric==='crf' ? ['cr1','cr2'] : c.metric==='drr' ? ['ctr'] : [c.metric]).forEach(k=>{
+      if(!HALF[k] || done.has(t+k)) return;
+      const x=funnelRates(dm,dateMinusDays(d,7),dateMinusDays(d,1),product.mp), to=datePlusDays(d,7), y=funnelRates(dm,datePlusDays(d,1),to<end?to:end,product.mp), [vf,min]=HALF[k];
+      if(x[vf]<min || y[vf]<min || !(x[k]>0) || y[k]/x[k]>0.9) return;
+      done.add(t+k); add([k], `${monDDMM(d)} меняли «${c.label}», после этого ${NAME[k]}: <b>${fmt1(x[k])}% → ${fmt1(y[k])}%</b>`, `Проверить изменение «${c.label}» от ${monDDMM(d)}: возможно, вернуть прежний вариант`);
+    });
+  }));
+  return F;
+}
+
 function staleFieldCard(title, staleDays){
   const daysText = staleDays===Infinity ? 'ни разу не заполнялся' : `не заполнялся ${staleDays} дн.`;
   return `<div class="growth-card" style="background:var(--info-bg);">
@@ -5091,10 +5220,6 @@ function trendDir(oldVal, newVal, thresholdRel){
   return 'flat';
 }
 const DIR_ARROW={up:'▲',down:'▼',flat:'≈',null:'—'};
-
-function causeRankRow(label, pct){
-  return `<div class="cause-rank"><div style="flex:0 0 220px;">${label}</div><div class="cr-bar"><div style="width:${pct}%"></div></div><div class="cr-pct">${pct}%</div></div>`;
-}
 
 async function renderFunnelDiagnosis(product, productId){
   const wrap=document.getElementById('diagnosisWrap');
@@ -5125,17 +5250,15 @@ async function renderFunnelDiagnosis(product, productId){
   const dirCr1 = enoughClicks ? trendDir(A.cr1, B.cr1) : null;
   const dirCr2 = enoughCarts ? trendDir(A.cr2, B.cr2) : null;
 
-  // абсолютные уровни (за те же 2 недели) — для диагноза используем текущее состояние, не только тренд
-  const sums={impressions:0,uniqueVisitors:0,clicks:0,carts:0,orders:0};
-  [...prev,...recent].forEach(([,e])=>{ sums.impressions+=+e.impressions||0; sums.uniqueVisitors+=+e.uniqueVisitors||0; sums.clicks+=+e.clicks||0; sums.carts+=+e.carts||0; sums.orders+=+e.orders||0; });
-  const ctrBaseAll=(product.mp==='ozon'&&sums.uniqueVisitors)?sums.uniqueVisitors:sums.impressions;
-  const ctrAbs=pct(sums.clicks, ctrBaseAll);
-  const cr1Abs=pct(sums.carts, sums.clicks);
-  const cr2Abs=pct(sums.orders, sums.carts);
+  // уровни — за последние 30/60/90 дней, как в «Точках роста»; тренд — неделя к неделе
+  const lv={}; ['ctr','cr1','cr2'].forEach(k=>{ lv[k]=growthStage(dm, lastDate, k, product.mp); });
   const th=getThresholds(product);
-  const ctrOk = ctrAbs!==null && ctrAbs>=th.ctr;
-  const cr1Ok = cr1Abs!==null && cr1Abs>=th.cr1;
-  const cr2Ok = cr2Abs!==null && cr2Abs>=th.cr2;
+  // мало данных (или показы не внесены) — этап не оцениваем: раньше пустой CTR считался низким
+  const okOf=k=>!lv[k].ok || lv[k].v>=th[k];
+  const ctrOk=okOf('ctr'), cr1Ok=okOf('cr1'), cr2Ok=okOf('cr2');
+  const few=Object.keys(lv).filter(k=>!lv[k].ok);
+  const facts=await growthFacts(product, dm, lastDate);
+  if(document.getElementById('funnel_product').value!==productId) return;
 
   let diag;
   if(dirImpr==='down' && dirCtr==='down' && dirCr1==='down'){
@@ -5146,6 +5269,8 @@ async function renderFunnelDiagnosis(product, productId){
     diag={cls:'orange', badge:'🟠', title:'Карточка не убеждает', desc:'В выдаче карточка работает хорошо (кликают охотно), но после перехода не хватает аргументов для добавления в корзину. Нужно переработать контент карточки.'};
   } else if(!cr2Ok){
     diag={cls:'red', badge:'🔴', title:'Проблема на этапе покупки', desc:'До корзины покупатели доходят нормально, а вот оформить заказ — нет. Проверьте цену в корзине, доставку и акции конкурентов.'};
+  } else if(few.length===3 || (few.length && dirImpr!=='down')){
+    diag={cls:'gray', badge:'⚪', title:few.length===3 ? 'Данных мало для вывода' : 'Явных проблем не видно, но данных мало', desc:'Даже за 90 дней не хватает: '+few.map(k=>`${GROWTH_MIN_LBL[k][0]} — ${fmt(lv[k].vol)} из ${fmt(GROWTH_MIN[k])} ${GROWTH_MIN_LBL[k][1]}`).join('; ')+'. Эти этапы не оцениваем.'};
   } else if(dirImpr==='down'){
     diag={cls:'yellow', badge:'🟡', title:'Недостаточный объём трафика', desc:'Конверсии в норме, но показы снижаются — карточка «хорошая», её просто стали меньше показывать. Усильте SEO и рекламу.'};
   } else {
@@ -5169,25 +5294,11 @@ async function renderFunnelDiagnosis(product, productId){
   }
 
   // Вероятные причины — ранжированный список
-  if(dirCtr==='down' || !ctrOk){
-    html+=`<div class="rule-box"><div class="rb-label">Вероятные причины низкого CTR</div>
-      ${causeRankRow('Главное фото', 90)}
-      ${causeRankRow('Цена выше конкурентов', 80)}
-      ${causeRankRow('Заголовок', 70)}
-      ${causeRankRow('Потеря бейджа (акция/новинка)', 60)}
-      ${causeRankRow('SEO / позиции', 40)}
-      ${causeRankRow('Реклама привела менее целевой трафик', 35)}
-    </div>`;
-  }
-  if(dirCr1==='down' || !cr1Ok){
-    html+=`<div class="rule-box"><div class="rb-label">Вероятные причины низкой конверсии в корзину</div>
-      ${causeRankRow('Цена', 95)}
-      ${causeRankRow('Отзывы / рейтинг', 85)}
-      ${causeRankRow('Инфографика', 80)}
-      ${causeRankRow('Комплектация / характеристики', 70)}
-      ${causeRankRow('Появился более сильный конкурент', 65)}
-    </div>`;
-  }
+  const causeBox=(label, k, std)=>{ const ff=facts.filter(x=>x.m.includes(k)), f=ff.some(x=>!x.weak) ? ff : []; if(!f.length) std=[...ff.map(x=>x.text), ...std];
+    return `<div class="rule-box"><div class="rb-label">${label}</div>${f.length ? `<ul class="gf-list">${f.map(x=>`<li>${x.text}</li>`).join('')}</ul><div class="gf-none">Сравниваем последние 7 дней с 7 днями до них. Это совпало по времени, но не доказывает причину.</div>`
+      : `<div class="gf-none">В данных явной причины нет. На что обычно стоит посмотреть:</div><ul class="gf-list">${std.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div>`; };
+  if(dirCtr==='down' || !ctrOk) html+=causeBox(`Вероятные причины низкого CTR`, 'ctr', ['Главное фото','Цена выше конкурентов','Заголовок','Потеря бейджа (акция/новинка)','SEO / позиции','Реклама привела менее целевой трафик']);
+  if(dirCr1==='down' || !cr1Ok) html+=causeBox(`Вероятные причины низкой конверсии в корзину`, 'cr1', ['Цена','Отзывы / рейтинг','Инфографика','Комплектация / характеристики','Появился более сильный конкурент']);
 
   html+=`<div class="note">Сравнение: ${prevStart} – ${prevEnd} → ${recentStart} – ${recentEnd}. Показы: ${DIR_ARROW[dirImpr]}${dirImpr==='down'?' падают':dirImpr==='up'?' растут':dirImpr==='flat'?' без изменений':' недостаточно данных'} · CTR: ${dirCtr===null?'недостаточно кликов для тренда':(fmt1(A.ctr)+'% → '+fmt1(B.ctr)+'%')} · CR в корзину: ${dirCr1===null?'недостаточно данных':(fmt1(A.cr1)+'% → '+fmt1(B.cr1)+'%')} · CR в заказ: ${dirCr2===null?'недостаточно данных':(fmt1(A.cr2)+'% → '+fmt1(B.cr2)+'%')}</div>`;
 
@@ -5201,17 +5312,14 @@ function daysSinceLastFilled(dm, field, refDate){
   return daysBetweenInclusive(lastFilled, refDate)-1;
 }
 
-async function renderGrowthPoints(product, productId, month, entries, sums){
+async function renderGrowthPoints(product, productId, month){
   const wrap=document.getElementById('growthWrap');
-  const ctrBase = (product.mp==='ozon' && sums.uniqueVisitors) ? sums.uniqueVisitors : sums.impressions;
-  const ctr=pct(sums.clicks, ctrBase);
-  const cr1=pct(sums.carts, sums.clicks);
-  const cr2=pct(sums.orders, sums.carts);
-
   // выкупы/отмены — считаем только по дням, где поле реально заполнено, и проверяем давность заполнения
   const dm=await getDailyMap(productId);
   const realDates=Object.keys(dm).filter(d=>!dm[d].draft).sort();
-  const refDate=realDates.length? realDates[realDates.length-1] : todayISO();
+  const inMonth=realDates.filter(d=>d<=month+'-31');
+  if(!inMonth.length){ wrap.innerHTML='<div class="empty">Нет данных за выбранный период</div>'; return; }
+  const refDate=inMonth[inMonth.length-1];   // последний заполненный день: текущий месяц — вчера, прошлый — его конец
   const buyoutStaleDays=daysSinceLastFilled(dm,'buyouts',refDate);
   const cancelStaleDays=daysSinceLastFilled(dm,'cancellations',refDate);
   const BUYOUT_STALE = buyoutStaleDays>7;
@@ -5222,18 +5330,31 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
   const BUYOUT_MATURITY_DAYS=7;
   const buyoutMaturityCutoff=dateMinusDays(refDate, BUYOUT_MATURITY_DAYS);
 
-  let ordersForBuyout=0, buyoutsSum=0, ordersForCancel=0, cancelSum=0;
-  entries.forEach(([d,e])=>{
-    if(e.buyouts!==null && e.buyouts!==undefined) buyoutsSum+=+e.buyouts;
-    if(d<=buyoutMaturityCutoff) ordersForBuyout+=+e.orders||0;
-    if(e.cancellations!==null && e.cancellations!==undefined){ cancelSum+=+e.cancellations; ordersForCancel+=+e.orders||0; }
-  });
-  const buyoutRate = (!BUYOUT_STALE && ordersForBuyout>0) ? buyoutsSum/ordersForBuyout*100 : null;
-  const cancelRate = (!CANCEL_STALE && ordersForCancel>0) ? cancelSum/ordersForCancel*100 : null;
+  const stg={}; ['ctr','cr1','cr2'].forEach(k=>{ stg[k]=growthStage(dm, refDate, k, product.mp); });
+  const span=(n,f)=>inMonth.filter(d=>d>=dateMinusDays(refDate,n-1)).forEach(d=>f(d,dm[d]));
+  stg.buyout=growthWindow(n=>{ let o=0,b=0; span(n,(d,e)=>{ if(e.buyouts!==null && e.buyouts!==undefined) b+=+e.buyouts; if(d<=buyoutMaturityCutoff) o+=+e.orders||0; }); return {v:pct(b,o), vol:o}; }, GROWTH_MIN.buyout);
+  stg.cancel=growthWindow(n=>{ let o=0,c=0; span(n,(d,e)=>{ if(e.cancellations!==null && e.cancellations!==undefined){ c+=+e.cancellations; o+=+e.orders||0; } }); return {v:pct(c,o), vol:o}; }, GROWTH_MIN.cancel);
+  const ctr=stg.ctr.v, cr1=stg.cr1.v, cr2=stg.cr2.v, buyoutRate=BUYOUT_STALE ? null : stg.buyout.v, cancelRate=CANCEL_STALE ? null : stg.cancel.v;
   const th=getThresholds(product);
+  const en=k=>stg[k].ok;
+  const facts=await growthFacts(product, dm, refDate);
+  if(document.getElementById('funnel_product').value!==productId || document.getElementById('funnel_month').value!==month) return;
+  const fx=k=>facts.filter(f=>f.m.includes(k));
+  // цена проблемы — только у этапов, которые хуже нормы; карточки — от самой дорогой
+  const gain={}; ['ctr','cr1','cr2'].forEach(k=>{ if(en(k) && stg[k].v!==null && stg[k].v<th[k]) gain[k]=growthGain(dm,k,stg[k],refDate,product.mp); });
+  const lead=Object.keys(gain).filter(k=>gain[k] && gain[k].orders>=1).sort((a,b)=>gain[b].orders-gain[a].orders);
+  const mName=m=>new Date(m+'-15T12:00:00').toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');
+  const top=k=>{ const w=stg[k], g=gain[k], per=`<span class="gp-per">Показатель ${month===monthNow() ? `за последние ${w.days} дней` : `за ${w.days} дней до ${monDDMM(refDate)}`}${w.days===30 ? '' : ' — за меньший срок данных мало'}</span>`;
+    if(!(k in gain)) return `<div class="gp-row">${per}</div>`;
+    const t=!g ? 'Показатель сейчас на уровне лучшего за последние 3 месяца, поэтому прибавку в заказах не считаем.'
+      : g.idle ? 'За последние 30 дней на этом этапе не было покупателей, поэтому прибавку в заказах не считаем.'
+      : g.none ? 'Прибавку в заказах не считаем: ни за один из последних 3 месяцев не набралось достаточно данных для сравнения.'
+      : `Если вернуть лучший результат за последние месяцы (${fmt1(g.best)}%, ${mName(g.m)}): ${g.orders>=1 ? `<b class="gp-est" tabindex="0" title="Это ориентир, а не обещание: расчёт верен, если показы и остальные этапы не изменятся. Прибавки по разным этапам не складываются.">примерно +${fmt(Math.round(g.orders))} ${plOrders(Math.round(g.orders))} в месяц</b>` : 'меньше 1 заказа в месяц'}`;
+    return `<div class="gp-row">${lead.length>1 && lead[0]===k ? '<span class="gp-first">Начните с этого</span>' : ''}<span>${t}</span>${per}</div>`; };
+  const cards={};
 
   let html='';
-  html+=growthCard('Низкая кликабельность', ctr!==null? `${fmt1(ctr)}% / ${th.ctr}%`:'—', ctr!==null && ctr<th.ctr, [
+  cards.ctr=growthCard('Низкая кликабельность', ctr!==null? `${fmt1(ctr)}% / ${th.ctr}%`:'—', en('ctr') && ctr!==null && ctr<th.ctr, [
     'Главное фото/обложка не выделяется среди конкурентов в выдаче',
     'Цена в карточке выше, чем у аналогичных товаров рядом',
     'Низкий рейтинг или недостаточно отзывов',
@@ -5243,8 +5364,8 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
     'Сверить цену с топ-5 конкурентов в выдаче по тому же запросу',
     'Поработать над количеством и качеством отзывов',
     'Проверить, что заголовок закрывает частотные поисковые запросы'
-  ]);
-  html+=growthCard('Не доходят до корзины', cr1!==null? `${fmt1(cr1)}% / ${th.cr1}%`:'—', cr1!==null && cr1<th.cr1, [
+  ], fx('ctr'), top('ctr'));
+  cards.cr1=growthCard('Не доходят до корзины', cr1!==null? `${fmt1(cr1)}% / ${th.cr1}%`:'—', en('cr1') && cr1!==null && cr1<th.cr1, [
     'Карточка не раскрывает преимущества товара — мало доп. фото или инфографики',
     'Цена при переходе оказывается выше, чем ожидалось по обложке',
     'Недостаточно отзывов/рейтинга, чтобы решиться на добавление в корзину',
@@ -5254,8 +5375,8 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
     'Проверить, совпадает ли цена на карточке с тем, что обещано в обложке/рекламе',
     'Ответить в описании на вопросы, которые чаще всего задают в разделе «Вопросы и ответы»',
     'Добавить видео в карточку, если его ещё нет'
-  ]);
-  html+=growthCard('Бросают корзину, не доходят до заказа', cr2!==null? `${fmt1(cr2)}% / ${th.cr2}%`:'—', cr2!==null && cr2<th.cr2, [
+  ], fx('cr1'), top('cr1'));
+  cards.cr2=growthCard('Бросают корзину, не доходят до заказа', cr2!==null? `${fmt1(cr2)}% / ${th.cr2}%`:'—', en('cr2') && cr2!==null && cr2<th.cr2, [
     'Долгий или дорогой способ доставки',
     'Цена в корзине оказалась выше, чем ожидал покупатель',
     'Конкуренты предлагают тот же товар дешевле или с более быстрой доставкой',
@@ -5265,8 +5386,9 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
     'Сравнить сроки и стоимость доставки с конкурентами',
     'Рассмотреть участие в акции, чтобы ускорить решение о покупке',
     'Проверить, что товара физически достаточно на складе МП'
-  ]);
-  html+=BUYOUT_STALE ? staleFieldCard('Низкий процент выкупа', buyoutStaleDays) : growthCard('Низкий процент выкупа', buyoutRate!==null? `${fmt1(buyoutRate)}% / ${th.buyout}%`:'—', buyoutRate!==null && buyoutRate<th.buyout, [
+  ], fx('cr2'), top('cr2'));
+  html+=[...lead, ...['ctr','cr1','cr2'].filter(k=>!lead.includes(k))].map(k=>cards[k]).join('');
+  html+=BUYOUT_STALE ? staleFieldCard('Низкий процент выкупа', buyoutStaleDays) : growthCard('Низкий процент выкупа', buyoutRate!==null? `${fmt1(buyoutRate)}% / ${th.buyout}%`:'—', en('buyout') && buyoutRate!==null && buyoutRate<th.buyout, [
     'Фото/описание создают ожидания, которые не совпадают с реальным товаром',
     'Брак или повреждение при хранении/доставке',
     'Долгая доставка — покупатель передумал или купил в другом месте'
@@ -5274,8 +5396,8 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
     'Сверить фото и описание с реальным товаром, обновить при расхождениях',
     'Проверить качество упаковки, чтобы товар не терял вид при хранении и перевозке',
     'Посмотреть отзывы и причины возвратов — что покупатели пишут чаще всего'
-  ]);
-  html+=CANCEL_STALE ? staleFieldCard('Много отмен', cancelStaleDays) : growthCard('Много отмен', cancelRate!==null? `${fmt1(cancelRate)}% / ${th.cancel}%`:'—', cancelRate!==null && cancelRate>th.cancel, [
+  ], fx('buyout'), top('buyout'));
+  html+=CANCEL_STALE ? staleFieldCard('Много отмен', cancelStaleDays) : growthCard('Много отмен', cancelRate!==null? `${fmt1(cancelRate)}% / ${th.cancel}%`:'—', en('cancel') && cancelRate!==null && cancelRate>th.cancel, [
     'Товар физически закончился на складе МП, а заказ всё равно оформился',
     'Цена изменилась после оформления заказа',
     'Покупатель передумал или оформил заказ по ошибке (дубль)',
@@ -5284,7 +5406,11 @@ async function renderGrowthPoints(product, productId, month, entries, sums){
     'Проверить фактические остатки на складе МП — не уходит ли карточка в минус',
     'Не менять цену резко, пока есть уже оформленные, но ещё не собранные заказы',
     'Посмотреть, не совпадают ли отмены с датами конкретных изменений в журнале ниже'
-  ]);
+  ], fx('cancel'), top('cancel'));
+  if(html.includes('Найдено в данных')) html+='<div class="note">«Найдено в данных» — что изменилось за последние 7 дней по сравнению с 7 днями до них. Это совпало по времени, но не доказывает причину.</div>';
+  const few=Object.keys(GROWTH_MIN).filter(k=>!en(k) && !(k==='buyout' && BUYOUT_STALE) && !(k==='cancel' && CANCEL_STALE));
+  const fewHtml=few.length ? `<div class="growth-card" style="background:var(--info-bg);"><div class="growth-head"><div class="gt">Данных мало даже за 90 дней — не оцениваем</div></div><ul class="gf-list" style="margin-top:8px;">${few.map(k=>`<li>${GROWTH_MIN_LBL[k][0]}: ${fmt(stg[k].vol)} из ${fmt(GROWTH_MIN[k])} ${GROWTH_MIN_LBL[k][1]}</li>`).join('')}</ul></div>` : '';
+  if(fewHtml) html = html ? html+fewHtml : (few.length<5 ? '<div class="rec ok"><div class="dot"></div><div>По этапам, где данных хватает, проблем нет.</div></div>' : '')+fewHtml;
   wrap.innerHTML = html || `<div class="rec ok"><div class="dot"></div><div>Явных проблемных точек не найдено — все показатели воронки в пределах нормы.</div></div>`;
 }
 
@@ -5298,67 +5424,69 @@ async function renderRecs(productId, month, entries){
   const factRub=product.planGroup? planFact.factRub : sumField(entries,'ordersRub');
   const dim=daysInMonth(month);
   const isCurrentMonth=month===monthNow();
-  const dayOfMonth=new Date().getDate();
-  const daysElapsed=isCurrentMonth?dayOfMonth:dim;
-  const daysRemaining=isCurrentMonth?Math.max(1,dim-dayOfMonth):0;
+  // дни считаем по последний заполненный день: сегодняшний ещё не закончен
+  const filled=entries.filter(([,e])=>!e.draft).map(([d])=>d), lastFilled=filled[filled.length-1];
+  const daysElapsed=isCurrentMonth ? (lastFilled ? +lastFilled.slice(8) : 0) : dim;
+  const daysRemaining=isCurrentMonth ? dim-daysElapsed : 0;
   const actualUnitsPerDay=daysElapsed>0?factUnits/daysElapsed:0;
-  const neededUnitsPerDay=(isCurrentMonth && plan.planUnits>0)? Math.max(0,(plan.planUnits-factUnits))/daysRemaining : null;
 
-  const {prev,recent}=splitHalves(entries);
+  const {prev,recent}=splitHalves(entries.filter(([,e])=>!e.draft));   // незаконченный сегодняшний день не сравниваем
   const recs=[];
   const groupNote = product.planGroup ? ` (план и факт общие на группу «${product.planGroup}», не только на эту карточку)` : '';
 
-  if(neededUnitsPerDay!==null){
-    if(actualUnitsPerDay < neededUnitsPerDay*0.9){
-      const gap=Math.round((neededUnitsPerDay-actualUnitsPerDay)*daysRemaining);
-      recs.push({level:'critical', text:`Темп продаж отстаёт от плана${groupNote}: нужно ${fmt1(neededUnitsPerDay)} шт/день, факт — ${fmt1(actualUnitsPerDay)} шт/день. При таком темпе к концу месяца не хватит примерно ${gap} шт. Варианты: краткосрочное промо на этот товар, проверить и точечно поднять ставку в рекламе именно по нему, либо пересмотреть план, если причина не в спросе.`});
-    } else {
-      recs.push({level:'ok', text:`Темп продаж соответствует плану${groupNote}: нужно ${fmt1(neededUnitsPerDay)} шт/день, факт — ${fmt1(actualUnitsPerDay)} шт/день.`});
-    }
-  } else if(plan.planUnits>0){
-    const p2=factUnits/plan.planUnits*100;
-    recs.push({level: p2>=100?'ok':'warn', text:`План на месяц выполнен на ${fmt1(p2)}%.`});
-  }
-
-  const trafficPlanTotal=computeTrafficPlan(product, plan.planUnits);
-  if(trafficPlanTotal!==null){
-    const trafficBaseLabel = product.mp==='ozon' ? 'уникальных посетителей' : 'показов';
-    const sumTrafficField = product.mp==='ozon' ? 'uniqueVisitors' : 'impressions';
-    const factTrafficSoFar=sumField(entries, sumTrafficField);
-    const actualTrafficPerDay = daysElapsed>0 ? factTrafficSoFar/daysElapsed : 0;
-    const neededTrafficPerDay = isCurrentMonth ? trafficPlanTotal/dim : null;
-    if(neededTrafficPerDay!==null){
-      if(actualTrafficPerDay < neededTrafficPerDay*0.85){
-        const trafficGapPct=Math.round((1-actualTrafficPerDay/neededTrafficPerDay)*100);
-        recs.push({level:'warn', text:`Трафика недостаточно для выполнения плана при текущих пороговых конверсиях: нужно ~${fmt(Math.round(neededTrafficPerDay))} ${trafficBaseLabel}/день, факт — ${fmt(Math.round(actualTrafficPerDay))}/день (на ${trafficGapPct}% меньше). Даже при хорошей конверсии просто не хватает охвата — усильте рекламу/продвижение или проверьте позиции в поиске.`});
-      } else {
-        recs.push({level:'ok', text:`Трафика достаточно для плана при текущих пороговых конверсиях: нужно ~${fmt(Math.round(neededTrafficPerDay))} ${trafficBaseLabel}/день, факт — ${fmt(Math.round(actualTrafficPerDay))}/день. Если план всё равно не выполняется — смотрите не на охват, а на конверсии (раздел «Точки роста»).`});
+  /* План и трафик (замечание Ольги 29.12.2026): план выполнен или темп хватает — про трафик не пишем.
+     Отстаём — ищем, чего не хватает: показов или конверсии; считаем от остатка плана, а не от всего плана. */
+  const unitsDone=plan.planUnits>0 && factUnits>=plan.planUnits, rubDone=plan.planRub>0 && factRub>=plan.planRub;
+  if(plan.planUnits>0 && (unitsDone || rubDone)){
+    const parts=[`${fmt(factUnits)} из ${fmt(plan.planUnits)} шт (${fmt1(factUnits/plan.planUnits*100)}%)`];
+    if(plan.planRub>0) parts.push(`${fmt(factRub)} из ${fmt(plan.planRub)} ₽ (${fmt1(factRub/plan.planRub*100)}%)`);
+    const what=plan.planRub>0 && unitsDone!==rubDone ? (unitsDone ? 'План в штуках выполнен, в рублях — ещё нет' : 'План в рублях выполнен, в штуках — ещё нет') : 'План на месяц выполнен';
+    recs.push({level:'ok', text:`${what}${groupNote}: ${parts.join(', ')}.`});
+  } else if(plan.planUnits>0 && isCurrentMonth && daysElapsed>0 && daysRemaining>0){
+    const need=(plan.planUnits-factUnits)/daysRemaining;
+    const gap=Math.round((need-actualUnitsPerDay)*daysRemaining);
+    if(actualUnitsPerDay>=need*0.9 || gap<1) recs.push({level:'ok', text:`Темп продаж соответствует плану${groupNote}: нужно ${fmt1(need)} шт/день, факт — ${fmt1(actualUnitsPerDay)} шт/день.`});
+    else {
+      recs.push({level:'critical', text:`Темп продаж отстаёт от плана${groupNote}: нужно ${fmt1(need)} шт/день, факт — ${fmt1(actualUnitsPerDay)} шт/день. При таком темпе к концу месяца не хватит примерно ${gap} шт.`});
+      if(product.planGroup) recs.push({level:'warn', text:'План общий на группу, поэтому по одной карточке не видно, чего не хватает — показов или конверсии. Откройте «Точки роста» по каждой карточке группы.'});
+      else {
+        const th=getThresholds(product), dm=await getDailyMap(productId);
+        const w=growthWindow(n=>{ const r=funnelRates(dm, dateMinusDays(lastFilled,n-1), lastFilled, product.mp); return {r, vol:Math.min(r.base/GROWTH_MIN.ctr, r.clicks/GROWTH_MIN.cr1, r.carts/GROWTH_MIN.cr2)}; }, 1);
+        const lbl=product.mp==='ozon' && w.r.uniqueVisitors ? 'уникальных посетителей' : 'показов';
+        const norm=th.ctr*th.cr1*th.cr2/1e6, real=w.r.base ? w.r.orders/w.r.base : 0, week=funnelRates(dm, dateMinusDays(lastFilled,6), lastFilled, product.mp), now=week.base/7;
+        if(!w.ok || !(norm>0) || !(real>0)) recs.push({level:'warn', text:'Чего не хватает — показов или конверсии, — пока не сказать: данных мало даже за 90 дней.'});
+        else if(need/Math.max(real,norm)>now*3) recs.push({level:'warn', text:`Нагнать план за оставшиеся ${daysRemaining} дн. нереально: даже при конверсии в норме показов нужно больше примерно в ${fmt(Math.round(need/Math.max(real,norm)/Math.max(now,1)))} раз. ${real>=norm*0.9 ? 'Конверсия в норме — на следующий месяц закладывайте больше трафика или меньший план.' : 'На следующий месяц: сначала поднять конверсию («Точки роста» выше), потом трафик.'}`});
+        else if(real>=norm*0.9) recs.push({level:'warn', text:`Конверсия в норме, не хватает трафика: чтобы успеть за планом, нужно ~${fmt(Math.round(need/real))} ${lbl}/день, за последние 7 дней — ${fmt(Math.round(now))}/день. Усильте рекламу или проверьте позиции в поиске.`});
+        else if(now>=need/norm*0.9) recs.push({level:'warn', text:`Трафика хватает (${fmt(Math.round(now))} ${lbl}/день), не хватает конверсии: она ниже нормы. Смотрите «Точки роста» выше — там видно, на каком этапе теряются покупатели.`});
+        else recs.push({level:'warn', text:`Не хватает и конверсии, и трафика. Сначала конверсия («Точки роста» выше): при норме хватило бы ~${fmt(Math.round(need/norm))} ${lbl}/день, а при нынешней нужно ~${fmt(Math.round(need/real))}. Сейчас — ${fmt(Math.round(now))}/день.`});
       }
     }
-  }
+  } else if(plan.planUnits>0) recs.push({level:'warn', text:`План на месяц выполнен на ${fmt1(factUnits/plan.planUnits*100)}%${groupNote}.`});
 
   let drrPrev=null, drrRecent=null, crPrev=null, crRecent=null;
   if(prev.length>=2 && recent.length>=2){
-    const prevRange=`${prev[0][0]} – ${prev[prev.length-1][0]}`;
-    const recentRange=`${recent[0][0]} – ${recent[recent.length-1][0]}`;
+    const prevRange=`${monDDMM(prev[0][0])}–${monDDMM(prev[prev.length-1][0])}`;
+    const recentRange=`${monDDMM(recent[0][0])}–${monDDMM(recent[recent.length-1][0])}`;
     const periodNote=` (первая половина месяца ${prevRange} → вторая половина ${recentRange})`;
     const revPrev=sumField(prev,'ordersRub'), revRecent=sumField(recent,'ordersRub');
     const adPrev=sumField(prev,'adspend'), adRecent=sumField(recent,'adspend');
     drrPrev=revPrev>0?adPrev/revPrev*100:0; drrRecent=revRecent>0?adRecent/revRecent*100:0;
     const ordersPrev=sumField(prev,'orders'), ordersRecent=sumField(recent,'orders');
-    if(drrRecent > drrPrev*1.15 && ordersRecent <= ordersPrev*1.05){
-      recs.push({level:'warn', text:`ДРР выросла с ${fmt1(drrPrev)}% до ${fmt1(drrRecent)}%${periodNote}, а заказы почти не изменились (${fmt(ordersPrev)} → ${fmt(ordersRecent)} шт). Вероятно, снизилась эффективность части кампаний или выросла ставка за клик из-за конкуренции. Проверьте CTR по кампаниям, отключите наименее эффективные, пересмотрите ставки по ключевым запросам.`});
+    const enoughOrd=ordersPrev+ordersRecent>=10;   // на 1–5 заказах половины месяца сравнивать нельзя
+    if(enoughOrd && drrRecent > drrPrev*1.15 && drrRecent-drrPrev>=2 && ordersRecent <= ordersPrev*1.05){
+      recs.push({level:'warn', text:`ДРР выросла с ${fmt1(drrPrev)}% до ${fmt1(drrRecent)}%${periodNote}, а заказы ${ordersRecent<ordersPrev*0.9 ? 'снизились' : 'почти не изменились'} (${fmt(ordersPrev)} → ${fmt(ordersRecent)} шт). Вероятно, снизилась эффективность части кампаний или выросла ставка за клик из-за конкуренции. Проверьте CTR по кампаниям, отключите наименее эффективные, пересмотрите ставки по ключевым запросам.`});
     }
     const clicksPrev=sumField(prev,'clicks'), clicksRecent=sumField(recent,'clicks');
     crPrev=clicksPrev>0?ordersPrev/clicksPrev*100:0; crRecent=clicksRecent>0?ordersRecent/clicksRecent*100:0;
-    if(crPrev>0 && crRecent < crPrev*0.9){
+    const enoughCr=enoughOrd && clicksPrev>=100 && clicksRecent>=100;
+    if(enoughCr && crPrev>0 && crRecent < crPrev*0.9){
       recs.push({level:'warn', text:`Конверсия в заказ снизилась с ${fmt1(crPrev)}% до ${fmt1(crRecent)}%${periodNote}. Смотрите раздел «Точки роста» выше — там разобрано, на каком именно этапе (корзина или оформление) теряются покупатели, с гипотезами и рекомендациями.`});
-    } else if(crPrev>0 && crRecent > crPrev*1.1){
+    } else if(enoughCr && crPrev>0 && crRecent > crPrev*1.1){
       recs.push({level:'ok', text:`Конверсия в заказ выросла с ${fmt1(crPrev)}% до ${fmt1(crRecent)}%${periodNote}.`});
     }
   }
 
-  if(recs.length===0) recs.push({level:'ok', text:'Явных отклонений не обнаружено — показатели в норме.'});
+  if(recs.length===0) recs.push({level:'ok', text:'По плану, ДРР и конверсии за месяц замечаний нет.'});
   wrap.innerHTML = recs.map(r=>`<div class="rec ${r.level}"><div class="dot"></div><div>${r.text}</div></div>`).join('');
 }
 
@@ -6166,7 +6294,7 @@ function ordCardHtml(prods, dmById, P){
       <div class="row" style="margin-left:auto;gap:10px;flex-wrap:wrap;">
         ${pickBrand ? `<div class="segmented">${ORD_BRANDS.map(b=>btn('data-ordbrand',b,b,ordUi.brand)).join('')}</div>` : ''}
         <div class="segmented">${btn('data-ordunit','rub','₽',ordUi.unit)}${btn('data-ordunit','units','шт',ordUi.unit)}</div></div></div>
-    ${list.length ? `<div style="position:relative;height:280px;"><canvas id="ordChart" role="img" aria-label="Заказы по дням: ${list.map(x=>x.name).join(', ')}"></canvas></div>` : `<div class="empty">Нет товаров ${ordUi.brand}</div>`}
+    ${list.length ? `<div style="position:relative;height:240px;"><canvas id="ordChart" role="img" aria-label="Заказы по дням: ${list.map(x=>x.name).join(', ')}"></canvas></div>` : `<div class="empty">Нет товаров ${ordUi.brand}</div>`}
     <div class="ord-sums">${list.map(x=>{ const d=x.total-x.prev, p=x.prev>0?d/x.prev*100:null;
       return `<div class="ord-sum"><div class="ord-n"><i style="background:var(--ord-${x.key});"></i>${x.name}${list.length>1 ? `<span title="Доля в заказах за период">${all>0?fmt1(x.total/all*100)+'%':'—'}</span>` : ''}</div>
         <div class="ord-v">${fmt(x.total)}${u}</div><div class="sm"><span class="an-trend ${d>0?'up':d<0?'down':'flat'}">${p!==null?(d>0?'▲ +':d<0?'▼ ':'')+fmt1(p)+'%':'—'}</span> <span class="muted">было ${fmt(x.prev)}${u}</span></div></div>`; }).join('')}</div>
@@ -6178,17 +6306,19 @@ function ordDraw(prods, dmById, P){
   const {days, list}=ordSeries(prods, dmById, P), u=ordUi.unit==='rub'?' ₽':' шт';
   const line={id:'ordLine',afterDatasetsDraw(c){ const a=c.tooltip&&c.tooltip.getActiveElements(); if(!a||!a.length) return; const g=c.ctx, x=a[0].element.x; g.save(); g.beginPath(); g.moveTo(x,c.chartArea.top); g.lineTo(x,c.chartArea.bottom); g.lineWidth=1; g.strokeStyle='rgba(154,162,199,.45)'; g.setLineDash([4,3]); g.stroke(); g.restore(); }};
   ordChart=new Chart(el,{type:'line', plugins:[line],
-    data:{labels:days.map(d=>fmtRuDate(d).slice(0,5)), datasets:list.map(x=>{ const c=themeVar('--ord-'+x.key); return {label:x.name, data:x.data, borderColor:c, borderWidth:2, pointRadius:days.length>14?0:3, pointHoverRadius:6, pointBackgroundColor:themeVar('--chart-point'), pointHoverBackgroundColor:c, pointBorderWidth:1.5, tension:0}; })},
+    data:{labels:days.map(d=>fmtRuDate(d).slice(0,5)), datasets:list.map(x=>{ const c=themeVar('--ord-'+x.key); return {label:x.name, data:x.data, borderColor:c, borderWidth:2, pointRadius:3, pointHoverRadius:6, pointBackgroundColor:themeVar('--chart-point'), pointBorderWidth:1.5, cubicInterpolationMode:'monotone', tension:.3}; })},
     options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:false}, tooltip:{callbacks:{
+      plugins:{legend:{display:true, position:'bottom', labels:{boxWidth:10, font:{size:10.5}}}, tooltip:{callbacks:{
         label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)+u,
         footer:it=>it.length>1 ? 'Всего: '+fmt(it.reduce((s,i)=>s+i.parsed.y,0))+u : ''}, footerColor:themeVar('--chart-tip-tx')}},
-      scales:{y:{beginAtZero:true, ticks:{callback:v=>fmt(v), maxTicksLimit:6, precision:0}, grid:{color:themeVar('--chart-grid')}}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkipPadding:12}}}}});
+      scales:{y:{beginAtZero:true, ticks:{callback:v=>fmt(v), maxTicksLimit:6, precision:0}, grid:{color:themeVar('--chart-grid')}}, x:{grid:{display:false}}}}});
 }
 async function renderAnalyticsTab(){
   const my=++anRenderToken;
   const body=document.getElementById('anBody');
   const mp=anState.mp;
+  // «Все площадки» — короткая таблица без рекламы, с остатком (решение Ольги 29.12.2026); сортировка по столбцу, которого в этом режиме нет, — снова по сумме
+  if((mp==='all' ? ['ad','drr','drrS','cpo','cpc','mark'] : ['stock','days']).includes(anState.sort)){ anState.sort='rub'; anState.dir=-1; }
   const P=anPeriod(), yest=yesterdayISO(), from14=dateMinusDays(yest,13);
   document.getElementById('anPeriod').textContent=`${fmtRuDate(P.from)} — ${fmtRuDate(P.to)} · сравнение с ${fmtRuDate(P.pFrom)} — ${fmtRuDate(P.pTo)}`;
   // «Все площадки» — все карточки сразу, у названия — значок площадки
@@ -6216,6 +6346,8 @@ async function renderAnalyticsTab(){
   try{ hoursDocs=await Promise.all(hoursProds.map(p=>storeGet('orderhours:'+p.id))); }catch(e){ console.error('Аналитика: заказы по часам не прочитались', e); hoursDocs=null; }
   let stockDoc={};
   if(stockReady){ try{ stockDoc=(await latestStockDoc(mp)).doc||{}; }catch(e){ console.error('Аналитика: остаток не прочитался', e); stockDoc=null; } }
+  const allSt={};   // «Все площадки»: остаток по карточкам каждой площадки, где он приходит по API
+  if(mp==='all') await Promise.all(['wb','ozon','ym'].filter(stockApiMp).map(async m=>{ const d=await loadStockCard(m); if(d) allSt[m]=d; }));
   const cardSt = stockReady ? await loadStockCard(mp) : null;   // по карточке, если загрузка его пишет
   if(my!==anRenderToken) return;
   const derive=x=>{
@@ -6260,12 +6392,18 @@ async function renderAnalyticsTab(){
       const f=k=>cs.reduce((s,c)=>s+c[k],0);
       const x={id:cs[0].id, fam:fm.key, name:fm.name, cards:cs,
         rub:f('rub'), units:f('units'), ad:f('ad'), clicks:f('clicks'), prev:f('prev'), prevU:f('prevU'), hasData:cs.some(c=>c.hasData)};
+      // остаток по площадкам: карточки (с дублями) этой площадки; скорость — их заказы за 14 дней по вчера
+      x.byMp=['wb','ozon','ym'].map(m=>{ const k=cs.filter(c=>c.mp===m && allSt[m] && c.id in allSt[m]); if(!k.length) return null;
+        const stock=k.reduce((s,c)=>s+(+allSt[m][c.id]||0),0), v=k.reduce((s,c)=>s+sumDays(dmById[c.id],from14,yest,'orders'),0)/14;
+        return {mp:m, stock, v, days:v>0 ? stock/v : null}; }).filter(Boolean);
+      if(x.byMp.length){ x.stock=x.byMp.reduce((s,b)=>s+b.stock,0); x.stockV=x.byMp.reduce((s,b)=>s+b.v,0); x.stockDays = x.stockV>0 ? x.stock/x.stockV : null;
+        x.worst=x.byMp.filter(b=>b.days!==null).sort((a,b)=>a.days-b.days)[0]||null; }
       return derive(x);
     }).filter(Boolean);
   }
   const tot=cards.reduce((s,r)=>({rub:s.rub+r.rub, units:s.units+r.units, ad:s.ad+r.ad, clicks:s.clicks+r.clicks, prev:s.prev+r.prev, prevU:s.prevU+r.prevU}),{rub:0,units:0,ad:0,clicks:0,prev:0,prevU:0});
   const totDrr = tot.rub>0 ? tot.ad/tot.rub*100 : null, totTrend=tot.rub-tot.prev, totTrendPct = tot.prev>0 ? totTrend/tot.prev*100 : null;
-  const sk={name:r=>r.name.toLowerCase(), rub:r=>r.rub, trend:r=>r.trend, units:r=>r.units, trendU:r=>r.trendU, ad:r=>r.ad, drr:r=>r.drr??-1, cpo:r=>r.cpo??-1, cpc:r=>r.cpc??-1, drrS:r=>r.drrS??-1, mark:r=>({bad:0,none:1,ok:2,off:3})[r.mark]};
+  const sk={name:r=>r.name.toLowerCase(), rub:r=>r.rub, trend:r=>r.trend, units:r=>r.units, trendU:r=>r.trendU, ad:r=>r.ad, drr:r=>r.drr??-1, cpo:r=>r.cpo??-1, cpc:r=>r.cpc??-1, drrS:r=>r.drrS??-1, stock:r=>r.stock??-1, days:r=>r.worst ? r.worst.days : Infinity, mark:r=>({bad:0,none:1,ok:2,off:3})[r.mark]};
   const key=sk[anState.sort]||sk.rub;
   const sorter=(a,b)=>{ const x=key(a), y=key(b); return (x<y?-1:x>y?1:0)*anState.dir || b.rub-a.rub; };
   rows.sort(sorter);
@@ -6276,6 +6414,14 @@ async function renderAnalyticsTab(){
     if(r.stock===undefined) return '<td class="num" style="color:var(--tx3);" title="Остаток по этому товару не пришёл (не привязан в «Склад → Справочник → Артикулы площадок»)">—</td><td class="num" style="color:var(--tx3);">—</td>';
     const d=r.stockDays, cls = d===null ? '' : d<lowDays/2 ? 'neg' : d<lowDays ? 'amb' : 'pos';
     return `<td class="num">${fmt(r.stock)} шт${r.group && !r.stockOwn?'<span class="an-was">на группу</span>':''}</td><td class="num ${cls}" title="${fmt(r.stock)} шт ÷ ${fmt1(r.stockV)} шт/день">${d===null ? (r.stock>0?'нет продаж':'—') : (d>=999?'999+':fmt1(d))+' дн.'}</td>`;
+  };
+  // «Все площадки»: «Хватит на» — в сумме, ниже — площадка, где закончится раньше; цвет — по ней
+  const daysTxt=d=>(d>=999?'999+':fmt1(d))+' дн.';
+  const stockAllTds=r=>{
+    if(!r.byMp || !r.byMp.length) return '<td class="num" style="color:var(--tx3);" title="Остаток по этому товару не пришёл">—</td><td class="num" style="color:var(--tx3);">—</td>';
+    const tip=r.byMp.map(b=>`${MP_LABEL[b.mp]} — ${fmt(b.stock)} шт${b.days!==null ? ', хватит на '+daysTxt(b.days) : ', заказов за 14 дней нет'}`).join('\n');
+    const w=r.worst, cls = !w ? '' : w.days<lowDays/2 ? 'neg' : w.days<lowDays ? 'amb' : 'pos';
+    return `<td class="num" title="${tip}">${fmt(r.stock)} шт</td><td class="num ${cls}" title="${tip}">${r.stockDays===null ? (r.stock>0?'нет продаж':'—') : daysTxt(r.stockDays)}${w && r.byMp.length>1 ? `<span class="an-was">${MP_LABEL[w.mp]} — ${daysTxt(w.days)}</span>` : ''}</td>`;
   };
   const drrTd=v=>`<td class="num${drrOver(v)?' neg':''}">${v!==null? fmt1(v)+'%' : '—'}</td>`;
   // тренд: стрелка и разница, под ней — процент к прошлому периоду; u — в штуках
@@ -6289,9 +6435,9 @@ async function renderAnalyticsTab(){
   };
   const wasHtml=(v,unit)=>`<span class="an-was" title="За период для сравнения">было ${fmt(v)}${unit}</span>`;
   const MARK={ok:['ok','В норме'], bad:['bad','Выше предела'], none:['none','Нет заказов'], off:['off','Нет рекламы']};
-  const thead=`${th('name','Товар')}${th('rub','Заказано, ₽',1)}${th('trend','Тренд, ₽',1)}${th('units','Заказано, шт',1)}${th('trendU','Тренд, шт',1)}${th('ad','Расход на рекламу, ₽',1)}${th('drr','ДРР',1)}${buyReady ? `<th class="an-sort num${anState.sort==='drrS'?' on':''}" data-ansort="drrS" title="Расход на рекламу ÷ выкупленная сумма за период. Выкуплено — «цена продавца» по дате начисления, как «Финансы → Детализация начислений», тип «Выручка». Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней">ДРР от продаж${anState.sort==='drrS'?(anState.dir<0?' ▼':' ▲'):''}</th>` : soonTh}${th('cpo','CPO, ₽',1)}${th('cpc','CPC, ₽',1)}${th('mark','Оценка')}${stockReady
+  const thead=`${th('name','Товар')}${th('rub','Заказано, ₽',1)}${th('trend','Тренд, ₽',1)}${th('units','Заказано, шт',1)}${th('trendU','Тренд, шт',1)}${mp==='all' ? th('stock','Остаток',1)+th('days','Хватит на',1) : `${th('ad','Расход на рекламу, ₽',1)}${th('drr','ДРР',1)}${buyReady ? `<th class="an-sort num${anState.sort==='drrS'?' on':''}" data-ansort="drrS" title="Расход на рекламу ÷ выкупленная сумма за период. Выкуплено — «цена продавца» по дате начисления, как «Финансы → Детализация начислений», тип «Выручка». Выкуп приходит через дни после заказа, поэтому за короткий период этот ДРР завышен — смотрите его за 28 дней">ДРР от продаж${anState.sort==='drrS'?(anState.dir<0?' ▼':' ▲'):''}</th>` : soonTh}${th('cpo','CPO, ₽',1)}${th('cpc','CPC, ₽',1)}${th('mark','Оценка')}${stockReady
     ? `<th class="num" title="Остаток на складах площадки по API (Ozon — FBO, ЯМ — FBY, WB — склады WB РФ (ПФЦ и по округам)), обновлён ${stockApiAtText(mp)}. У товаров группы плана — общий остаток группы">Остаток</th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней (по вчера)">Хватит на</th>`
-    : `<th class="num" title="Появится вместе с API: остатки будут обновляться ежедневно по каждой карточке. Сейчас остаток вносится раз в неделю, и расчёт был бы неточным.">Остаток<span class="an-soon-h">СКОРО</span></th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней. Появится вместе с ежедневными остатками из API.">Хватит на<span class="an-soon-h">СКОРО</span></th>`}<th></th>`;
+    : `<th class="num" title="Появится вместе с API: остатки будут обновляться ежедневно по каждой карточке. Сейчас остаток вносится раз в неделю, и расчёт был бы неточным.">Остаток<span class="an-soon-h">СКОРО</span></th><th class="num" title="Остаток ÷ средние заказы в день за последние 14 дней. Появится вместе с ежедневными остатками из API.">Хватит на<span class="an-soon-h">СКОРО</span></th>`}`}<th></th>`;
   const nameTd=r=>{
     // «Все площадки»: название товара не открывает «Ежедневные данные» и не подсвечивается
     if(r.cards) return `<td class="an-name an-fam">${hmEsc(r.name)}${r.hasData?'':' <span class="badge b-gray">нет данных</span>'}</td>`;
@@ -6300,10 +6446,10 @@ async function renderAnalyticsTab(){
   const rowHtml=r=>`<tr>
     ${nameTd(r)}
     <td class="num">${fmt(r.rub)} ₽${wasHtml(r.prev,' ₽')}</td><td class="num">${trendHtml(r)}</td><td class="num">${fmt(r.units)}${wasHtml(r.prevU,'')}</td><td class="num">${trendHtml(r,1)}</td>
-    <td class="num">${fmt(r.ad)} ₽</td>${drrTd(r.drr)}${buyReady ? (r.drrS!==undefined && r.drrS!==null ? `<td class="num${drrOver(r.drrS)?' neg':''}" title="${fmt(r.ad)} ₽ ÷ выкуплено ${fmt(r.buyRub)} ₽">${fmt1(r.drrS)}%</td>` : `<td class="num" style="color:var(--tx3);" title="${r.ad>0?'Выкупов за период нет':'Нет расхода и выкупов'}">—</td>`) : soonTd}
+    ${mp==='all' ? stockAllTds(r) : `<td class="num">${fmt(r.ad)} ₽</td>${drrTd(r.drr)}${buyReady ? (r.drrS!==undefined && r.drrS!==null ? `<td class="num${drrOver(r.drrS)?' neg':''}" title="${fmt(r.ad)} ₽ ÷ выкуплено ${fmt(r.buyRub)} ₽">${fmt1(r.drrS)}%</td>` : `<td class="num" style="color:var(--tx3);" title="${r.ad>0?'Выкупов за период нет':'Нет расхода и выкупов'}">—</td>`) : soonTd}
     <td class="num">${r.cpo!==null? fmt(r.cpo)+' ₽' : '—'}</td><td class="num">${r.cpc!==null? fmt1(r.cpc)+' ₽' : '—'}</td>
     <td><span class="ad-mark ${MARK[r.mark][0]}">${MARK[r.mark][1]}</span></td>
-    ${stockReady ? stockTds(r) : soonTd+soonTd}
+    ${stockReady ? stockTds(r) : soonTd+soonTd}`}
     <td class="an-askcell"><button type="button" class="an-ask" data-anask="${r.id}" title="Спросить про этот товар"><svg class="hm-qi" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Спросить</span></button></td>
   </tr>`;
   const rowsHtml=rows.map(r=>rowHtml(r)).join('');
@@ -6359,8 +6505,8 @@ async function renderAnalyticsTab(){
     </div>
     <div class="panel">
       <div class="table-scroll"><table class="antable"><thead><tr>${thead}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
-      <div class="an-explain">${mp==='all' ? 'Одна строка — товар целиком: сумма его карточек на WB, Ozon и Я.Маркете вместе с дублями (одинаковое название без «дубль» или общая «Группа плана»). Карточки по отдельности (и переход в «Ежедневные данные» по названию) — на кнопках площадок.' : 'Одна строка — одна карточка, в том числе у карточек одной «Группы плана».'} Скрытые товары не показываются. Нажмите на заголовок столбца, чтобы отсортировать, на товар — чтобы открыть его в «Ежедневных данных».<br>
-        <b>Заказано, ₽ / шт</b> — сумма заказов за период. Под значением серым — <b>«было»</b>: сколько заказали за период для сравнения (указан вверху). <b>Тренд, ₽ / шт</b> — разница с периодом для сравнения; ▲ — рост, ▼ — падение, под ней — изменение в процентах (если в периоде для сравнения заказов не было, процента нет). <b>Расход на рекламу</b> — за период (все типы рекламы вместе). <b>Оценка:</b> «В норме» — ДРР не выше предела; «Выше предела» — ДРР выше; «Нет заказов» — расход есть, заказов нет; «Нет рекламы» — расхода не было. <b>Остаток</b> — на складах этой площадки. <b>Хватит на</b> — остаток ÷ средние заказы в день за последние 14 дней; красным — меньше ${lowDays} дн.</div>
+      <div class="an-explain">${mp==='all' ? 'Одна строка — товар целиком: сумма его карточек на WB, Ozon и Я.Маркете вместе с дублями (одинаковое название без «дубль» или общая «Группа плана»). Карточки по отдельности (и переход в «Ежедневные данные» по названию) — на кнопках площадок.' : 'Одна строка — одна карточка, в том числе у карточек одной «Группы плана».'} Скрытые товары не показываются. Нажмите на заголовок столбца, чтобы отсортировать${mp==='all' ? '' : ', на товар — чтобы открыть его в «Ежедневных данных»'}.<br>
+        <b>Заказано, ₽ / шт</b> — сумма заказов за период. Под значением серым — <b>«было»</b>: сколько заказали за период для сравнения (указан вверху). <b>Тренд, ₽ / шт</b> — разница с периодом для сравнения; ▲ — рост, ▼ — падение, под ней — изменение в процентах (если в периоде для сравнения заказов не было, процента нет). ${mp==='all' ? `<b>Остаток</b> — на складах WB, Ozon и Я.Маркета вместе, без своего склада; по площадкам — при наведении. <b>Хватит на</b> — остаток ÷ средние заказы в день за последние 14 дней по всем площадкам; ниже — площадка, где товар закончится раньше. Цвет — по ней: красный — меньше ${fmt1(lowDays/2)} дн., жёлтый — меньше ${lowDays} дн. Реклама по товарам — на кнопках площадок.` : `<b>Расход на рекламу</b> — за период (все типы рекламы вместе). <b>Оценка:</b> «В норме» — ДРР не выше предела; «Выше предела» — ДРР выше; «Нет заказов» — расход есть, заказов нет; «Нет рекламы» — расхода не было. <b>Остаток</b> — на складах этой площадки. <b>Хватит на</b> — остаток ÷ средние заказы в день за последние 14 дней; красным — меньше ${lowDays} дн.`}</div>
     </div>
     ${ordCardHtml(prods, dmById, P)}
     ${hoursCard}`;
@@ -7735,6 +7881,29 @@ function taskLinksHtml(v){
   if(!ps.length && TASK_GO_BY_RULE[rule]) btns.push(`<button type="button" class="btn secondary" data-tkgo="${TASK_GO_BY_RULE[rule]}">Открыть раздел</button>`);
   return btns.length ? `<div class="row tke-links">${btns.join('')}</div>` : '';
 }
+/* Таблица целей (задача kind 'goals', server/goals_check.js; вид — просьба Ольги 29.12.2026): карточка — строка, лучшие месяцы — по нажатию.
+   keep — «Оставить как есть»: goals_check.js не предлагает эти цели 3 месяца или пока предлагаемая не изменится на четверть.
+   ck — подпункты задачи: { text, done, keep, g:{ mp, name, season, ctr|cr1|cr2: 'few' | { cur, goal, now, hit, best:[[ГГГГ-ММ, %, план %|null]] } } } */
+function goalsTable(box, ck, few){
+  const K=[['ctr','CTR'],['cr1','В корзину'],['cr2','В заказ']], n=v=>(+v).toLocaleString('ru-RU',{maximumFractionDigits:1});
+  const mon=m=>new Date(m+'-15T12:00:00').toLocaleDateString('ru-RU',{month:'long'});
+  const cell=x=>x==='few' ? '<span class="gl-no" title="Меньше трёх месяцев с достаточными данными">мало данных</span>' : !x ? '<span class="gl-no" title="Цель близка к результатам — менять не нужно">в норме</span>'
+    : `<span class="gl-v"><span class="old">${x.hit?'<span class="up" title="Текущая цель уже достигнута — можно выше">✓</span> ':''}${n(x.cur)} →</span> <span class="${x.goal>x.cur?'up':'dn'}">${n(x.goal)}% ${x.goal>x.cur?'▲':'▼'}</span></span>`;
+  const keepB=(c,i)=>`<button type="button" class="gl-k" data-glk="${i}" aria-pressed="${!!c.keep}" title="Не предлагать 3 месяца. Вернётся раньше, если предлагаемая цель заметно изменится">${c.keep?'Оставлено':'Оставить'}</button>`;
+  const row=(c,i)=>{ const g=c.g; return `<tr class="${c.done?'done':''}"><td class="c0"><input type="checkbox" id="glc${i}" data-gl="${i}"${c.done?' checked':''} aria-label="Проверено: ${hmEsc(g.name)}"></td><td class="c1"><label for="glc${i}">${hmEsc(g.name)}${g.season?' <span class="gl-s" title="Спрос зависит от времени года: сверьте, подходят ли лучшие месяцы">сезон</span>':''}</label></td>${K.map(([k])=>`<td>${cell(g[k])}</td>`).join('')}<td class="c5">${keepB(c,i)}<button type="button" class="gl-b" data-glb aria-expanded="false" title="Сейчас и лучшие месяцы">▼</button></td></tr>
+    <tr class="gl-d" hidden><td colspan="6">${K.filter(([k])=>g[k] && g[k]!=='few').map(([k,l])=>`<div><b>${l}</b>${g[k].now==null ? '' : ` — сейчас ${n(g[k].now)}%${g[k].hit?', цель достигнута':''}`}. Лучшие месяцы: ${g[k].best.map(b=>`${mon(b[0])} ${n(b[1])}% <span class="muted">(${b[2]===null?'без плана':'план выполнен на '+n(b[2])+'%'})</span>`).join(', ')}</div>`).join('')}${keepB(c,i)}</td></tr>`; };
+  const cnt=mp=>{ const a=ck.filter(c=>c.g && c.g.mp===mp); return `проверено ${a.filter(c=>c.done).length} из ${a.length}`; };
+  box.innerHTML='<p class="gl-leg">Текущая цель → предлагаемая. ▲ поднять, ▼ снизить, ✓ цель уже достигнута — можно выше. Стрелка справа — результат сейчас и лучшие месяцы. Проверили карточку — поставьте галочку. Не хотите менять цель — нажмите «Оставить»<span class="gl-mob"> (под стрелкой)</span>: эти цели не будем предлагать 3 месяца или пока предложение заметно не изменится.</p>'
+    +['wb','ozon','ym'].filter(mp=>ck.some(c=>c.g && c.g.mp===mp)).map(mp=>`<details class="gl-mp" open><summary>${MP_LABEL[mp]} <span class="muted" data-glcnt="${mp}">· ${cnt(mp)}</span></summary><table class="gl-t"><thead><tr><th class="c0"></th><th class="c1">Товар</th>${K.map(([,l])=>`<th>${l}</th>`).join('')}<th class="c5"></th></tr></thead><tbody>${ck.map((c,i)=>c.g && c.g.mp===mp ? row(c,i) : '').join('')}</tbody></table></details>`).join('')
+    +((few||[]).length ? `<details class="gl-few"><summary>Пока не оценить — мало данных: ${few.length}</summary><div>${few.map(hmEsc).join('<br>')}</div></details>` : '');
+  const mark=(i, done, keep)=>{ const c=ck[i]; c.done=done; if(keep) c.keep=true; else delete c.keep;
+    const inp=box.querySelector(`[data-gl="${i}"]`); inp.checked=done; inp.closest('tr').classList.toggle('done', done);
+    box.querySelectorAll(`[data-glk="${i}"]`).forEach(b=>{ b.setAttribute('aria-pressed', String(!!keep)); b.textContent=keep?'Оставлено':'Оставить'; });
+    box.querySelector(`[data-glcnt="${c.g.mp}"]`).textContent='· '+cnt(c.g.mp); };
+  box.addEventListener('change', e=>{ const i=e.target.dataset.gl; if(i!==undefined) mark(+i, e.target.checked, e.target.checked && ck[+i].keep); });
+  box.addEventListener('click', e=>{ const b=e.target.closest('[data-glk]'); if(b){ const i=+b.dataset.glk, k=!ck[i].keep; mark(i, k, k); } });
+  box.addEventListener('click', e=>{ const b=e.target.closest('[data-glb]'); if(!b) return; const d=b.closest('tr').nextElementSibling; d.hidden=!d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); });
+}
 function openTaskEditor(t, preset){
   const isNew=!t;
   const v=t || {title:'', desc:'', prio:'mid', due:'', pid:'', assignees: myEmail() && staffCache.some(s=>(s.email||'').toLowerCase()===myEmail()) ? [{email:myEmail(), status:'todo', doneAt:null}] : [], ...(preset||{})};
@@ -7749,6 +7918,7 @@ function openTaskEditor(t, preset){
     <div class="md-f"><label>Что сделать</label><input id="tkeTitle" value="${hmEsc(v.title)}" placeholder="Например, проверить ставки после акции"></div>
     <div class="md-f"><label>Описание</label><textarea id="tkeDesc" rows="2">${hmEsc(v.desc||'')}</textarea></div>
     ${(v.copy||[]).length?`<div class="md-f tke-copy">${v.copy.map((c,i)=>`<button type="button" class="btn secondary" data-tkcopy="${i}">${hmEsc(c.label)}</button>`).join(' ')}</div>`:''}
+    ${v.kind==='goals' && canSettings() ? '<div class="md-f"><a class="btn secondary" href="#settings" target="_blank" rel="noopener" title="Откроется в новой вкладке — задача останется на месте">Открыть «Настройки → Товары»</a></div>' : ''}
     ${isNew || v.src==='api' ? '' : taskLinksHtml(v)}
     <div class="md-row">
       <div class="md-f"><label>Приоритет</label><select id="tkePrio">${Object.entries(TASK_PRIO).map(([k,x])=>`<option value="${k}"${v.prio===k?' selected':''}>${x[0]}</option>`).join('')}</select></div>
@@ -7785,8 +7955,10 @@ function openTaskEditor(t, preset){
   // подпункты: галочки, × — удалить, Enter в поле — добавить
   let ck=(v.checklist||[]).map(x=>({...x}));
   const paintCk=()=>{ $('tkeCk').innerHTML=ck.map((x,i)=>`<div class="tke-ckr"><label class="tk-chk"><input type="checkbox" data-cki="${i}"${x.done?' checked':''}> <span class="${x.done?'muted':''}">${hmEsc(x.text)}</span></label><button type="button" data-ckdel="${i}" title="Удалить">×</button></div>`).join(''); };
-  paintCk();
-  $('tkeCk').addEventListener('change', e=>{ const i=e.target.dataset.cki; if(i!==undefined){ ck[+i].done=e.target.checked; paintCk(); } });
+  const glOn=v.kind==='goals' && ck.length && ck.every(x=>x.g);
+  if(glOn){ const f=$('tkeCk').closest('.md-f'); f.querySelector('label').textContent='Карточки'; $('tkeCkNew').style.display='none'; $('tkeProds').closest('.md-f').style.display='none'; f.parentElement.insertBefore(f, $('tkePrio').closest('.md-row')); goalsTable($('tkeCk'), ck, v.few); }
+  else paintCk();
+  if(!glOn) $('tkeCk').addEventListener('change', e=>{ const i=e.target.dataset.cki; if(i!==undefined){ ck[+i].done=e.target.checked; paintCk(); } });
   $('tkeCk').addEventListener('click', e=>{ const b=e.target.closest('[data-ckdel]'); if(b){ ck.splice(+b.dataset.ckdel,1); paintCk(); } });
   $('tkeCkNew').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); const tx=e.target.value.trim(); if(tx){ ck.push({text:tx, done:false}); e.target.value=''; paintCk(); } } });
   // самовыкупы (задача от загрузки API): решение по каждому заказу сохраняется сразу; решено по всем — задача выполнена
